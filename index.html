@@ -191,6 +191,7 @@ button{font:600 16px Barlow,sans-serif;color:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg button .katex{font-size:1.05em}
 .btn.pri{background:var(--b);border-color:var(--b);color:var(--onb)}
+button:disabled{opacity:.45;cursor:default}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .hero :focus-visible{outline-color:#151515}
@@ -261,10 +262,10 @@ footer a{color:var(--ink);text-underline-offset:2px}
 .sp-days b{font:700 24px/1 'Barlow Condensed',Barlow,sans-serif}
 .sp-days span{font-size:12px;font-weight:500;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-days button.done{background:var(--y);border-color:var(--y);color:#151515}.sp-days button.done span{color:#151515}
-.sp-days button[aria-selected=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.sp-days button[aria-selected=true]{outline:3px solid var(--ink);outline-offset:-3px}.sp-days button.done[aria-selected=true]{outline-color:#151515}.sp-days button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 @media(max-width:520px){.sp-days{grid-template-columns:repeat(6,minmax(0,1fr))}.sp-days span{display:none}.sp-days button{min-height:48px}}
 .sp-prog{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:15px;color:var(--mute)}
-.sp-prog .bar{flex:1;max-width:420px;height:10px;background:var(--line)}.sp-prog .bar i{display:block;height:100%;width:0;background:var(--y)}
+.sp-prog .bar{flex:1;max-width:420px;height:10px;background:var(--line);box-shadow:inset 0 0 0 1px var(--mute)}.sp-prog .bar i{display:block;height:100%;width:0;background:var(--y)}
 .sp-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(16px,3vw,40px)}
 @media(max-width:880px){.sp-g{grid-template-columns:minmax(0,1fr)}}
 #sp-d h3{margin-top:10px}#sp-d h4{font:700 18px 'Barlow Condensed',Barlow,sans-serif;margin:16px 0 6px}
@@ -340,7 +341,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 
 <section class="band alt" id="pfad"><div class="wrap">
 <h2>Samstagspfad</h2>
-<p>Rund 140 Stunden an 18 Samstagen mit je 8 Unterrichtsstunden. Jeder Samstag hat ein Ziel, die passenden Abschnitte dieser Seite, die Seiten aus dem Handout und ein Training nur mit seinen Themen. Der letzte Samstag ist Puffer und Prüfungstraining. Wähle einen Samstag; was du abhakst, merkt sich dieser Browser.</p>
+<p>18 Samstage mit je 8 Unterrichtseinheiten (UE), zusammen 144 UE. Jeder Samstag hat ein Ziel, die passenden Abschnitte dieser Seite, die Seiten aus dem Handout und ein Training nur mit seinen Themen. Der letzte Samstag ist Puffer und Prüfungstraining. Wähle einen Samstag; was du abhakst, merkt sich dieser Browser.</p>
 <div class="sp-days" id="sp-days" role="tablist" aria-label="Samstage"></div>
 <div class="sp-prog"><div class="bar"><i id="sp-bar"></i></div><span id="sp-c" aria-live="polite"></span></div>
 <div class="panel" id="sp-d" role="tabpanel"></div>
@@ -1059,14 +1060,14 @@ $('rt-next').addEventListener('click',rtNew);
 const SP=[
 {k:'Start',t:'Ankommen und Rechenhandwerk',z:'Jeder weiß, wo er steht, und bedient den Taschenrechner sicher.',
  i:['Eingangstest: 30 Minuten, 15 Aufgaben aus Cheat-Sheet 1 und 2','Brüche, Dreisatz, Prozentrechnung','Zehnerpotenzen und Vorsätze: \\(\\mathrm{k}\\), \\(\\mathrm{M}\\), \\(\\mathrm{m}\\), \\(\\text{µ}\\)','Taschenrechner: EXP-Taste, Klammern, Speicher','Einstieg mit dem Ohmschen Gesetz \\(U = R \\cdot I\\)'],
- s:['start','umstellen'],h:['Cheat-Sheet 1: Allgemeines Rechnen'],g:['Ohmsches Gesetz','Energiekosten'],
+ s:['start','umstellen'],h:['Cheat-Sheet 1: Allgemeines Rechnen'],g:['Ohmsches Gesetz'],
  w:['Formelspiel: zweimal 15 Minuten','Selbsttest von Cheat-Sheet 1']},
 {k:'Umstellen',t:'Formeln umstellen',z:'Jede Formel nach jeder Größe auflösen, auch mit Bruch und Quadrat.',
  i:['Grundregel: Was links passiert, passiert auch rechts','Gesuchte Größe im Nenner, im Quadrat, unter der Wurzel','Größe kommt zweimal vor: ausklammern','Leiterwiderstand \\(R = \\dfrac{l}{\\gamma \\cdot A}\\) und warmer Widerstand \\(R_\\mathrm{w} = R_{20} \\cdot (1 + \\alpha \\cdot \\Delta\\vartheta)\\)','Lösungsschema: Gegeben, Gesucht, Formel, umstellen, einsetzen, prüfen'],
  s:['umstellen'],h:['Cheat-Sheet 2: Gleichungen'],g:['Leiterwiderstand','Ohmsches Gesetz'],
  w:['Formelspiel, bis 10 Runden in Folge stimmen','Selbsttest von Cheat-Sheet 2']},
 {k:'Leistung',t:'Arbeit, Leistung, Wirkungsgrad',z:'Leistung und Energie berechnen und in Euro umrechnen.',
- i:['\\(P = U \\cdot I = I^2 \\cdot R = \\dfrac{U^2}{R}\\)','Arbeit in \\(\\mathrm{kWh}\\), Energiekosten, Standby','Wirkungsgrad und Wirkungsgradkette \\(\\eta = \\eta_1 \\cdot \\eta_2\\)','Drehzahl, Drehmoment, \\(P = 2\\pi \\cdot n \\cdot M\\)','Flächen und Leiterquerschnitte'],
+ i:['\\(P = U \\cdot I = I^2 \\cdot R = \\dfrac{U^2}{R}\\)','Arbeit in \\(\\mathrm{kWh}\\), Energiekosten, Standby','Wirkungsgrad und Wirkungsgradkette \\(\\eta = \\eta_1 \\cdot \\eta_2\\)','Drehzahl, Drehmoment, \\(P = 2\\pi \\cdot n \\cdot M\\) mit \\(n\\) in \\(\\mathrm{s}^{-1}\\): \\(\\mathrm{min}^{-1}\\) vom Typenschild durch 60 teilen','Flächen und Leiterquerschnitte'],
  s:['start'],h:['Cheat-Sheet 5: Technisches Rechnen'],g:['Wirkungsgrad','Energiekosten'],
  w:['Die eigene Stromrechnung nachrechnen: Verbrauch mal Preis','Aufgaben von Cheat-Sheet 5']},
 {k:'Gleichstrom',t:'Gleichstromkreise',z:'Reihen-, Parallel- und gemischte Schaltungen sicher berechnen.',
@@ -1074,7 +1075,7 @@ const SP=[
  s:['schaltungen'],h:['Cheat-Sheet 6: Anwendung in der E-Technik'],g:['Ohmsches Gesetz'],
  w:['Auf der Seite erst das Ergebnis schätzen, dann den Schieber prüfen','Eine gemischte Schaltung aus dem Handout rechnen']},
 {k:'Leitung',t:'Leitungen: Widerstand und Spannungsfall',z:'Den Spannungsfall einer Leitung berechnen und bewerten.',
- i:['Hin- und Rückleiter: der Faktor 2','Wechselstrom mit \\(2\\), Drehstrom mit \\(\\sqrt{3}\\), dazu \\(\\cos\\varphi\\)','In Prozent umrechnen, Grenzwerte: \\(3\\,\\%\\) ab Zähler (DIN 18015-1)','Mindestquerschnitt rechnen und auf den Normquerschnitt aufrunden','Verlustleistung in der Leitung'],
+ i:['Hin- und Rückleiter: der Faktor 2','Wechselstrom mit ohmscher Last, \\(\\cos\\varphi = 1\\); Drehstrom folgt beim Bemessen','In Prozent umrechnen, Grenzwerte: \\(3\\,\\%\\) ab Zähler (DIN 18015-1)','Mindestquerschnitt rechnen und auf den Normquerschnitt aufrunden','Verlustleistung in der Leitung'],
  s:['spannungsfall'],h:['Cheat-Sheet 6: Anwendung in der E-Technik','Cheat-Sheet 7, Seite 2: Spannungsfall'],g:['Spannungsfall','Leiterwiderstand'],
  w:['Drei Leitungen aus dem eigenen Betrieb nachrechnen','Rechentrainer: Spannungsfall']},
 {k:'Kondensator',t:'Kondensator und Magnetfeld',z:'Laden und Entladen verstehen, Induktion qualitativ erklären.',
@@ -1085,20 +1086,20 @@ const SP=[
  i:['Scheitelwert, Effektivwert, \\(f\\), \\(T\\), \\(\\omega\\)','Rechtwinkliges Dreieck: \\(\\sin\\), \\(\\cos\\), \\(\\tan\\), Pythagoras','\\(X_L = 2\\pi f L\\), \\(X_C = \\dfrac{1}{2\\pi f C}\\), Scheinwiderstand \\(Z\\)','Phasenverschiebung bei R, L und C','R-L-Reihenschaltung: Motor, Vorschaltgerät'],
  s:['sinus'],h:['Cheat-Sheet 3: Trigonometrie','Cheat-Sheet 6: Wechselstrom'],g:['Effektivwert'],
  w:['Selbsttest von Cheat-Sheet 3','Zeigerbild für einen Motor mit \\(\\cos\\varphi = 0{,}8\\) skizzieren']},
-{k:'Blindleistung',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen, eine typische Prüfungsaufgabe.',
- i:['Schein-, Wirk- und Blindleistung, \\(\\cos\\varphi\\)','Blindstrom belastet Leitungen und Trafo','\\(Q_C = P \\cdot (\\tan\\varphi_1 - \\tan\\varphi_2)\\)','Kondensator je Strang in Stern und Dreieck, mit \\(U = 400\\,\\mathrm{V}\\)','Einzel-, Gruppen-, Zentralkompensation; Selbsterregung bei Einzelkompensation'],
- s:['kompensation'],h:['Cheat-Sheet 6: Kompensation'],g:['Kompensation'],
- w:['Typenschild eines Motors fotografieren, \\(\\cos\\varphi\\) und \\(Q\\) ausrechnen','Rechentrainer: Kompensation']},
 {k:'Drehstrom',t:'Drehstrom: Stern und Dreieck',z:'Strang- und Leitergrößen in Stern und Dreieck sicher unterscheiden.',
  i:['Erzeugung, \\(120^\\circ\\), Außenleiter- und Strangspannung, \\(\\sqrt{3}\\)','Stern: \\(U = \\sqrt{3} \\cdot U_\\mathrm{Str}\\); Dreieck: \\(I = \\sqrt{3} \\cdot I_\\mathrm{Str}\\)','\\(P = \\sqrt{3} \\cdot U \\cdot I \\cdot \\cos\\varphi\\), \\(P_\\Delta = 3 \\cdot P_\\mathrm{Y}\\)','Unsymmetrische Last und Neutralleiterstrom (Überblick)'],
  s:['drehstrom'],h:['Cheat-Sheet 6: Drehstrom'],g:['Drehstrom','Stern und Dreieck'],
  w:['Auf der Seite zwischen Stern und Dreieck wechseln und die Leistung vorher schätzen','Rechentrainer: Stern und Dreieck']},
+{k:'Blindleistung',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen, eine typische Prüfungsaufgabe.',
+ i:['Schein-, Wirk- und Blindleistung, \\(\\cos\\varphi\\)','Blindstrom belastet Leitungen und Trafo','\\(Q_C = P \\cdot (\\tan\\varphi_1 - \\tan\\varphi_2)\\)','Kondensator je Strang in Stern und Dreieck, mit \\(U = 400\\,\\mathrm{V}\\)','Einzel-, Gruppen-, Zentralkompensation; Selbsterregung bei Einzelkompensation'],
+ s:['kompensation'],h:['Cheat-Sheet 6: Kompensation'],g:['Kompensation'],
+ w:['Typenschild eines Motors fotografieren, \\(\\cos\\varphi\\) und \\(Q\\) ausrechnen','Rechentrainer: Kompensation']},
 {k:'Motor',t:'Motor und Transformator',z:'Ein Typenschild lesen und daraus Strom und Kurzschlussstrom abschätzen.',
- i:['Drehfeld, \\(n_\\mathrm{s} = \\dfrac{60 \\cdot f}{p}\\) mit \\(p\\) = Polpaarzahl, Schlupf','Typenschild: Wellenleistung, \\(\\eta\\), \\(\\cos\\varphi\\), Bemessungsstrom','Anlaufstrom, Stern-Dreieck-Anlauf, Sanftanlauf, Frequenzumrichter (Prinzip)','Transformator: Übersetzung, Verluste, \\(u_\\mathrm{k}\\) und Kurzschlussstrom','Kennlinien und logarithmische Skalen lesen'],
+ i:['Drehfeld, \\(n_\\mathrm{s} = \\dfrac{60 \\cdot f}{p}\\) in \\(\\mathrm{min}^{-1}\\) mit \\(p\\) = Polpaarzahl, Schlupf','Typenschild: Wellenleistung, \\(\\eta\\), \\(\\cos\\varphi\\), Bemessungsstrom','Anlaufstrom, Stern-Dreieck-Anlauf, Sanftanlauf, Frequenzumrichter (Prinzip)','Transformator: Übersetzung, Verluste, \\(u_\\mathrm{k}\\) und Kurzschlussstrom','Kennlinien und logarithmische Skalen lesen'],
  s:['drehstrom'],h:['Cheat-Sheet 4: Diagramme','Cheat-Sheet 7, Seite 2: Kurzschlussstrom'],g:['Drehstrom','Wirkungsgrad'],
  w:['Ein Motortypenschild aus dem Betrieb: Strom aus \\(P\\), \\(\\eta\\) und \\(\\cos\\varphi\\) nachrechnen','Selbsttest von Cheat-Sheet 4']},
-{k:'Bemessen',t:'Leitungen bemessen',z:'Einen Querschnitt mit Tabellenbuch und allen vier Prüfungen festlegen.',
- i:['Verlegearten A1, B2, C, E','Strombelastbarkeit aus dem Tabellenbuch, Umrechnung für Temperatur und Häufung','\\(I_\\mathrm{b} \\le I_\\mathrm{n} \\le I_\\mathrm{z}\\) und \\(I_2 \\le 1{,}45 \\cdot I_\\mathrm{z}\\)','Leitungsschutzschalter B, C, D','Der ganze Ablauf an einem Beispiel'],
+{k:'Bemessen',t:'Leitungen bemessen',z:'Einen Querschnitt mit dem Tabellenbuch nach Strombelastbarkeit, Überlastschutz und Spannungsfall festlegen.',
+ i:['Verlegearten A1, B2, C, E','Strombelastbarkeit aus dem Tabellenbuch, Umrechnung für Temperatur und Häufung','\\(I_\\mathrm{b} \\le I_\\mathrm{n} \\le I_\\mathrm{z}\\) und \\(I_2 \\le 1{,}45 \\cdot I_\\mathrm{z}\\)','Leitungsschutzschalter B, C, D','Spannungsfall bei Drehstrom mit \\(\\sqrt{3}\\) und \\(\\cos\\varphi\\)','Der Ablauf an einem Beispiel; die Abschaltbedingung kommt am nächsten Samstag dazu'],
  s:['spannungsfall'],h:['Cheat-Sheet 7: Leitungen bemessen und schützen'],g:['Spannungsfall','Drehstrom'],
  w:['Selbsttest von Cheat-Sheet 7, Aufgaben 1, 2 und 5','Mit dem eigenen Tabellenbuch die Tabelle auf Cheat-Sheet 7 vergleichen']},
 {k:'Schutz',t:'Schutz durch Abschaltung',z:'Die Abschaltbedingung rechnen und einen Messwert richtig bewerten.',
@@ -1136,7 +1137,7 @@ let spDone=store.get('gET.spDone',[]),spSel=store.get('gET.spSel',0);
 if(!Array.isArray(spDone))spDone=[];if(!(spSel>=0&&spSel<SP.length))spSel=0;
 const spEsc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const spList=a=>'<ul class="sp-l">'+a.map(x=>`<li>${tx(x)}</li>`).join('')+'</ul>';
-const spDays=()=>{$('sp-days').innerHTML=SP.map((d,n)=>`<button type="button" role="tab" id="sp-t${n}" aria-controls="sp-d" aria-selected="${n===spSel}" class="${spDone.includes(n)?'done':''}" title="Samstag ${n+1}: ${spEsc(d.t)}"><b>${n+1}</b><span>${spEsc(d.k)}</span></button>`).join('');
+const spDays=()=>{$('sp-days').innerHTML=SP.map((d,n)=>`<button type="button" role="tab" id="sp-t${n}" aria-controls="sp-d" aria-selected="${n===spSel}" tabindex="${n===spSel?0:-1}" class="${spDone.includes(n)?'done':''}" title="Samstag ${n+1}: ${spEsc(d.t)}" aria-label="Samstag ${n+1}: ${spEsc(d.t)}${spDone.includes(n)?', erledigt':''}"><b>${n+1}</b><span>${spEsc(d.k)}</span></button>`).join('');
   const c=spDone.length;$('sp-c').textContent=`${c} von ${SP.length} Samstagen erledigt`;$('sp-bar').style.width=(c/SP.length*100).toFixed(1)+'%'};
 const spShow=()=>{const d=SP[spSel],n=spSel,done=spDone.includes(n);
   const links=d.s.map(id=>`<a class="sp-a" href="#${id}">${spEsc(SPN[id]||id)}${SPQ[id]?` · Frage ${SPQ[id]}`:''}</a>`).join('');
@@ -1149,7 +1150,7 @@ const spShow=()=>{const d=SP[spSel],n=spSel,done=spDone.includes(n);
   <h4>Aus dem Handout</h4>${spList(d.h)}
   <h4>Üben</h4><p>Rechentrainer mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
   <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button><button class="btn" type="button" id="sp-ok" aria-pressed="${done}">${done?'Erledigt ✓':'Als erledigt markieren'}</button></div>
-  <div class="btns"><button class="btn" type="button" id="sp-prev" ${n?'':'disabled'}>← Samstag ${n}</button><button class="btn" type="button" id="sp-next" ${n<SP.length-1?'':'disabled'}>Samstag ${n+2} →</button></div></div></div>`;
+  <div class="btns">${n?`<button class="btn" type="button" id="sp-prev">← Samstag ${n}</button>`:''}${n<SP.length-1?`<button class="btn" type="button" id="sp-next">Samstag ${n+2} →</button>`:''}</div></div></div>`;
   $('sp-d').setAttribute('aria-labelledby','sp-t'+n)};
 const spPick=n=>{spSel=n;store.set('gET.spSel',n);spDays();spShow()};
 $('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)spPick([...b.parentNode.children].indexOf(b))});
@@ -1178,7 +1179,7 @@ const CODE={
 "spannungsfall": {
 "py": "# Spannungsfall bei Wechselstrom und kleinster Querschnitt, der 3 % einhält\ngamma = 56        # Leitfähigkeit Kupfer in m/(Ohm·mm²)\nU_N = 230         # Netzspannung in V\nl = 25            # Leitungslänge in m\nI = 16            # Strom in A\ncos_phi = 1.0\n\ndef spannungsfall(A):\n    return 2 * l * I * cos_phi / (gamma * A)    # in V\n\nfor A in [1.5, 2.5, 4, 6, 10, 16, 25]:\n    dU = spannungsfall(A)\n    du = dU / U_N * 100                          # in Prozent\n    print(f\"{A:>4} mm²: {dU:5.2f} V = {du:4.2f} %\")\n    if du <= 3:\n        print(\"Kleinster Querschnitt mit höchstens 3 %:\", A, \"mm²\")\n        break",
 "out": " 1.5 mm²:  9.52 V = 4.14 %\n 2.5 mm²:  5.71 V = 2.48 %\nKleinster Querschnitt mit höchstens 3 %: 2.5 mm²",
-"st": "(* Spannungsfall bei Wechselstrom in V *)\nFUNCTION Spannungsfall : REAL\nVAR_INPUT\n    l : REAL;        (* Länge in m *)\n    I : REAL;        (* Strom in A *)\n    cosPhi : REAL;\n    A : REAL;        (* Querschnitt in mm² *)\nEND_VAR\nVAR CONSTANT\n    gamma : REAL := 56.0;   (* Kupfer *)\nEND_VAR\n\nSpannungsfall := 2.0 * l * I * cosPhi / (gamma * A);\nEND_FUNCTION\n\nPROGRAM Querschnitt\nVAR\n    Normquerschnitte : ARRAY[1..7] OF REAL := [1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0];\n    k : INT;\n    du : REAL;               (* Spannungsfall in Prozent *)\n    A_min : REAL := 0.0;     (* bleibt 0, wenn kein Querschnitt reicht *)\nEND_VAR\n\nFOR k := 1 TO 7 DO\n    du := Spannungsfall(l := 25.0, I := 16.0, cosPhi := 1.0, A := Normquerschnitte[k]) / 230.0 * 100.0;\n    IF du <= 3.0 THEN\n        A_min := Normquerschnitte[k];      (* hier: 2,5 mm² *)\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_PROGRAM"
+"st": "(* Spannungsfall bei Wechselstrom in V *)\nFUNCTION Spannungsfall : REAL\nVAR_INPUT\n    l : REAL;        (* Länge in m *)\n    I : REAL;        (* Strom in A *)\n    cosPhi : REAL;\n    A : REAL;        (* Querschnitt in mm² *)\nEND_VAR\nVAR CONSTANT\n    gamma : REAL := 56.0;   (* Kupfer *)\nEND_VAR\n\nSpannungsfall := 2.0 * l * I * cosPhi / (gamma * A);\nEND_FUNCTION\n\nPROGRAM Querschnitt\nVAR\n    Normquerschnitte : ARRAY[1..7] OF REAL := [1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0];\n    k : INT;\n    du : REAL;               (* Spannungsfall in Prozent *)\n    A_min : REAL;            (* 0, wenn kein Querschnitt reicht *)\nEND_VAR\n\nA_min := 0.0;     (* in jedem Zyklus neu, sonst bliebe der alte Wert stehen *)\nFOR k := 1 TO 7 DO\n    du := Spannungsfall(l := 25.0, I := 16.0, cosPhi := 1.0, A := Normquerschnitte[k]) / 230.0 * 100.0;\n    IF du <= 3.0 THEN\n        A_min := Normquerschnitte[k];      (* hier: 2,5 mm² *)\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_PROGRAM"
 },
 "kondensator": {
 "py": "# Kondensator laden: Spannung nach 0 bis 5 Zeitkonstanten\nimport math\n\nU0 = 24           # Ladespannung in V\nR = 10_000        # Widerstand in Ohm (10 kOhm)\nC = 100e-6        # Kapazität in F (100 µF)\n\ntau = R * C       # Zeitkonstante in s\nprint(f\"tau = {tau:.2f} s\")\n\nfor n in range(6):\n    t = n * tau\n    u_C = U0 * (1 - math.exp(-t / tau))\n    print(f\"nach {n} tau: u_C = {u_C:5.2f} V = {u_C / U0 * 100:5.1f} %\")",
@@ -1201,14 +1202,14 @@ const CODE={
 "st": "(* Leistung dreier gleicher Widerstände an 400 V *)\nFUNCTION Leistung_Drehstrom : REAL     (* Ergebnis in W *)\nVAR_INPUT\n    U : REAL;          (* Außenleiterspannung in V *)\n    R : REAL;          (* Widerstand je Strang in Ohm *)\n    Dreieck : BOOL;    (* TRUE = Dreieck, FALSE = Stern *)\nEND_VAR\nVAR\n    U_Str : REAL;\nEND_VAR\n\nIF Dreieck THEN\n    U_Str := U;                (* jeder Strang liegt an 400 V *)\nELSE\n    U_Str := U / SQRT(3.0);    (* 231 V *)\nEND_IF;\nLeistung_Drehstrom := 3.0 * U_Str * U_Str / R;\nEND_FUNCTION\n\n(* R := 53.0: Stern 3,02 kW, Dreieck 9,06 kW *)"
 },
 "abschaltung": {
-"py": "# Abschaltbedingung im TN-System prüfen, mit der 2/3-Regel für den Messwert\nimport math\n\nU0 = 230          # Spannung gegen Erde in V\nI_n = 16          # Nennstrom des LS in A\nfaktor = 5        # Typ B: 5 · I_n, Typ C: 10 · I_n\nA = 2.5           # Querschnitt in mm²\nl = 40            # Leitungslänge in m\nZ_V = 0.30        # Impedanz bis zum Verteiler in Ohm\ngamma = 56        # Kupfer\n\nI_a = faktor * I_n\nZ_max = U0 / I_a\nZ_mess_max = math.floor(2 / 3 * Z_max * 100) / 100   # abrunden: sichere Seite\nZ_S = Z_V + 2 * l / (gamma * A)                       # Leiter kalt, wie gemessen\n\nprint(f\"Z_S = {Z_S:.3f} Ohm, gemessen zulässig {Z_mess_max:.2f} Ohm\")\nprint(\"Messung besteht\" if Z_S <= Z_mess_max else \"Messung fällt durch\")\n\nl_max = math.floor((Z_mess_max - Z_V) * gamma * A / 2)\nprint(f\"größte Länge: {l_max} m\")",
+"py": "# Abschaltbedingung im TN-System prüfen, mit der 2/3-Regel für den Messwert\nimport math\n\nU0 = 230          # Spannung gegen Erde in V\nI_n = 16          # Nennstrom des LS in A\nfaktor = 5        # Typ B: 5 · I_n, Typ C: 10 · I_n\nA = 2.5           # Querschnitt in mm²\nl = 40            # Leitungslänge in m\nZ_V = 0.30        # Impedanz bis zum Verteiler in Ohm\ngamma = 56        # Kupfer\n\nI_a = faktor * I_n\nZ_max = U0 / I_a\nZ_mess_max = math.floor(2 / 3 * Z_max * 100) / 100   # abrunden: sichere Seite\nZ_S = Z_V + 2 * l / (gamma * A)                       # Leiter kalt, wie gemessen\n\nprint(f\"Z_S = {Z_S:.3f} Ohm, gemessen zulässig {Z_mess_max:.2f} Ohm\")\nprint(\"Messung besteht\" if Z_S <= Z_mess_max else \"Messung fällt durch\")\n\nif Z_V < Z_mess_max:\n    l_max = math.floor((Z_mess_max - Z_V) * gamma * A / 2)\n    print(f\"größte Länge: {l_max} m\")\nelse:\n    print(\"größte Länge: keine, schon Z_V ist zu groß\")",
 "out": "Z_S = 0.871 Ohm, gemessen zulässig 1.91 Ohm\nMessung besteht\ngrößte Länge: 112 m",
-"st": "(* Abschaltbedingung im TN-System: besteht die Messung? *)\nFUNCTION_BLOCK Abschaltung\nVAR_INPUT\n    I_n : REAL;        (* Nennstrom des LS in A *)\n    Faktor : REAL;     (* Typ B: 5.0, Typ C: 10.0 *)\n    A : REAL;          (* Querschnitt in mm² *)\n    l : REAL;          (* Länge in m *)\n    Z_V : REAL;        (* Impedanz bis zum Verteiler in Ohm *)\nEND_VAR\nVAR_OUTPUT\n    Z_S : REAL;            (* Ohm, Leiter kalt *)\n    Z_mess_max : REAL;     (* zulässiger Messwert in Ohm *)\n    besteht : BOOL;\n    l_max : REAL;          (* m *)\nEND_VAR\nVAR CONSTANT\n    U0 : REAL := 230.0;\n    gamma : REAL := 56.0;\nEND_VAR\n\nZ_S := Z_V + 2.0 * l / (gamma * A);\n(* 2/3-Regel, auf 0,01 Ohm abgerundet *)\nZ_mess_max := DINT_TO_REAL(TRUNC(2.0 / 3.0 * U0 / (Faktor * I_n) * 100.0)) / 100.0;\nbesteht := Z_S <= Z_mess_max;\nl_max := DINT_TO_REAL(TRUNC((Z_mess_max - Z_V) * gamma * A / 2.0));\nEND_FUNCTION_BLOCK\n\n(* B16, 2,5 mm², 40 m, Z_V 0,30 Ohm: Z_S = 0,871 Ohm, besteht, l_max = 112 m *)"
+"st": "(* Abschaltbedingung im TN-System: besteht die Messung? *)\nFUNCTION_BLOCK Abschaltung\nVAR_INPUT\n    I_n : REAL;        (* Nennstrom des LS in A *)\n    Faktor : REAL;     (* Typ B: 5.0, Typ C: 10.0 *)\n    A : REAL;          (* Querschnitt in mm² *)\n    l : REAL;          (* Länge in m *)\n    Z_V : REAL;        (* Impedanz bis zum Verteiler in Ohm *)\nEND_VAR\nVAR_OUTPUT\n    Z_S : REAL;            (* Ohm, Leiter kalt *)\n    Z_mess_max : REAL;     (* zulässiger Messwert in Ohm *)\n    besteht : BOOL;\n    l_max : REAL;          (* m *)\nEND_VAR\nVAR CONSTANT\n    U0 : REAL := 230.0;\n    gamma : REAL := 56.0;\nEND_VAR\n\nZ_S := Z_V + 2.0 * l / (gamma * A);\n(* 2/3-Regel, auf 0,01 Ohm abgerundet *)\nZ_mess_max := DINT_TO_REAL(TRUNC(2.0 / 3.0 * U0 / (Faktor * I_n) * 100.0)) / 100.0;\nbesteht := Z_S <= Z_mess_max;\nIF Z_V < Z_mess_max THEN\n    l_max := DINT_TO_REAL(TRUNC((Z_mess_max - Z_V) * gamma * A / 2.0));\nELSE\n    l_max := 0.0;      (* keine Länge reicht, schon Z_V ist zu groß *)\nEND_IF;\nEND_FUNCTION_BLOCK\n\n(* B16, 2,5 mm², 40 m, Z_V 0,30 Ohm: Z_S = 0,871 Ohm, besteht, l_max = 112 m *)"
 },
 "led": {
 "py": "# Vorwiderstand einer LED, aufgerundet auf die E12-Reihe\nimport math\n\nU_B = 12          # Betriebsspannung in V\nU_F = 1.9         # Flussspannung rote LED in V\nI_F = 0.010       # gewünschter Strom in A (10 mA)\n\nR = (U_B - U_F) / I_F\n\nE12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2]\ndekade = 10 ** math.floor(math.log10(R))\nR_E12 = next((w * dekade for w in E12 if w * dekade >= R * 0.9999), 10 * dekade)\n\nI = (U_B - U_F) / R_E12\nP = I**2 * R_E12\nprint(f\"R berechnet {R:.0f} Ohm, gewählt {R_E12:.0f} Ohm\")\nprint(f\"Strom dann {I * 1000:.1f} mA, Leistung im Widerstand {P * 1000:.0f} mW\")",
 "out": "R berechnet 1010 Ohm, gewählt 1200 Ohm\nStrom dann 8.4 mA, Leistung im Widerstand 85 mW",
-"st": "(* Vorwiderstand einer LED, aufgerundet auf die E12-Reihe *)\nFUNCTION LED_Vorwiderstand : REAL      (* Ohm *)\nVAR_INPUT\n    U_B : REAL;    (* Betriebsspannung in V *)\n    U_F : REAL;    (* Flussspannung in V *)\n    I_F : REAL;    (* Strom in A *)\nEND_VAR\nVAR\n    E12 : ARRAY[1..12] OF REAL := [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];\n    R, Dekade : REAL;\n    k : INT;\nEND_VAR\n\nR := (U_B - U_F) / I_F;\nDekade := EXPT(10.0, DINT_TO_REAL(TRUNC(LOG(R))));\nLED_Vorwiderstand := 10.0 * Dekade;            (* falls kein Wert der Dekade reicht *)\nFOR k := 1 TO 12 DO\n    IF E12[k] * Dekade >= R * 0.9999 THEN\n        LED_Vorwiderstand := E12[k] * Dekade;\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_FUNCTION\n\n(* LED_Vorwiderstand(U_B := 12.0, U_F := 1.9, I_F := 0.010) ergibt 1200 Ohm *)"
+"st": "(* Vorwiderstand einer LED, aufgerundet auf die E12-Reihe *)\nFUNCTION LED_Vorwiderstand : REAL      (* Ohm *)\nVAR_INPUT\n    U_B : REAL;    (* Betriebsspannung in V *)\n    U_F : REAL;    (* Flussspannung in V *)\n    I_F : REAL;    (* Strom in A *)\nEND_VAR\nVAR\n    E12 : ARRAY[1..12] OF REAL := [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];\n    R, Dekade : REAL;\n    k : INT;\nEND_VAR\n\nR := (U_B - U_F) / I_F;\n(* TRUNC schneidet ab, das ist erst ab R >= 1 Ohm dasselbe wie Abrunden; LED-Vorwiderstände liegen immer darüber *)\nDekade := EXPT(10.0, DINT_TO_REAL(TRUNC(LOG(R))));\nLED_Vorwiderstand := 10.0 * Dekade;            (* falls kein Wert der Dekade reicht *)\nFOR k := 1 TO 12 DO\n    IF E12[k] * Dekade >= R * 0.9999 THEN\n        LED_Vorwiderstand := E12[k] * Dekade;\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_FUNCTION\n\n(* LED_Vorwiderstand(U_B := 12.0, U_F := 1.9, I_F := 0.010) ergibt 1200 Ohm *)"
 },
 "logik": {
 "py": "# Wahrheitstabelle für zwei Eingänge\nprint(\" A  B | UND  ODER  XOR  NAND\")\nfor A in (0, 1):\n    for B in (0, 1):\n        und = A & B\n        oder = A | B\n        xor = A ^ B\n        nand = 1 - (A & B)\n        print(f\" {A}  {B} |  {und}     {oder}     {xor}    {nand}\")",
@@ -1216,8 +1217,8 @@ const CODE={
 "st": "(* Grundgatter: genau so steht es im SPS-Programm *)\nPROGRAM Gatter\nVAR\n    A, B : BOOL;\n    Q_UND, Q_ODER, Q_XOR, Q_NAND : BOOL;\nEND_VAR\n\nQ_UND := A AND B;\nQ_ODER := A OR B;\nQ_XOR := A XOR B;\nQ_NAND := NOT (A AND B);\nEND_PROGRAM"
 },
 "selbsthaltung": {
-"py": "# Selbsthaltung: so rechnet eine SPS in jedem Zyklus\nK1 = False\n\ndef zyklus(S1, S0):\n    global K1\n    K1 = (S1 or K1) and not S0     # Aus hat Vorrang\n    return K1\n\nablauf = [(True, False, \"S1 drücken\"), (False, False, \"S1 loslassen\"),\n          (False, True, \"S0 drücken\"), (False, False, \"S0 loslassen\"),\n          (True, True, \"beide drücken\")]\n\nfor S1, S0, text in ablauf:\n    print(f\"{text:15} K1 = {zyklus(S1, S0)}\")",
-"out": "S1 drücken      K1 = True\nS1 loslassen    K1 = True\nS0 drücken      K1 = False\nS0 loslassen    K1 = False\nbeide drücken   K1 = False",
+"py": "# Selbsthaltung: so rechnet eine SPS in jedem Zyklus\n# S0 ist ein Öffner: sein Eingang ist True, solange niemand drückt und der Draht heil ist.\nK1 = False\n\ndef zyklus(S1, S0_oeffner):\n    global K1\n    K1 = (S1 or K1) and S0_oeffner     # Aus hat Vorrang\n    return K1\n\nablauf = [(True, True, \"S1 drücken\"), (False, True, \"S1 loslassen\"),\n          (False, False, \"S0 drücken\"), (False, True, \"S0 loslassen\"),\n          (True, False, \"beide drücken\"), (True, True, \"S1 drücken\"),\n          (False, False, \"Draht reißt\")]\n\nfor S1, S0_oeffner, text in ablauf:\n    print(f\"{text:15} K1 = {zyklus(S1, S0_oeffner)}\")",
+"out": "S1 drücken      K1 = True\nS1 loslassen    K1 = True\nS0 drücken      K1 = False\nS0 loslassen    K1 = False\nbeide drücken   K1 = False\nS1 drücken      K1 = True\nDraht reißt     K1 = False",
 "st": "(* Selbsthaltung mit Aus-Vorrang *)\nPROGRAM Selbsthaltung\nVAR\n    S1 : BOOL;            (* Ein-Taster, Schließer *)\n    S0_Oeffner : BOOL;    (* Aus-Taster als Öffner: TRUE, solange er NICHT gedrückt ist *)\n    K1 : BOOL;            (* Schütz *)\nEND_VAR\n\n(* Der Aus-Taster ist ein Öffner. Reißt der Draht, fällt K1 ab: drahtbruchsicher. *)\nK1 := (S1 OR K1) AND S0_Oeffner;\nEND_PROGRAM"
 },
 "dual": {
