@@ -292,6 +292,57 @@ footer a{color:var(--ink);text-underline-offset:2px}
 .code-out pre{background:light-dark(#151515,#000);color:#ecebe6;border-color:transparent}
 .code .note{margin-top:8px}
 .hc{color:var(--mute);font-style:italic}.hk{color:var(--b);font-weight:600}.hf{color:var(--b)}.hs,.hn{color:var(--br)}
+/* Kapitel */
+.sp-days button.zu{background:var(--card);color:var(--mute);cursor:default;border-style:dashed}
+.sp-days button.zu span{display:block;color:var(--mute)}
+nav a[aria-current]{background:var(--y);color:#151515}
+.kap-kopf h2{margin-top:10px}
+.frage{background:var(--y);color:#151515;padding:14px 16px;font-size:18px;line-height:1.45;max-width:46em}
+.frage b{display:block;font:700 15px Barlow,sans-serif;margin-bottom:4px}
+.neu-k{display:inline-block;margin:0 0 8px;padding:4px 12px;background:var(--b);color:var(--onb);font-weight:700}
+.kap-fuss{padding-block:clamp(20px,3vw,36px)}
+.kap-fuss .btns{margin-top:0}
+.sterne{margin:10px 0 0;font-size:15px}.sterne b{color:var(--br);letter-spacing:2px;margin-right:6px}
+.wdh{border:1.5px solid var(--line);padding:12px 14px;margin-bottom:14px;background:var(--bg)}
+.wdh h4{margin-top:0!important}.wdh .ans input{width:8em}
+#sp-map{margin-top:8px}#sp-map h3{margin:18px 0 4px}#sp-map .note{margin-top:0;max-width:60em}
+.map{display:grid;gap:6px;margin-top:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,160px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.mrow .mk{font-weight:600}.mtxt{color:var(--mute);font-size:14px}
+.mbar{height:12px;background:var(--line);box-shadow:inset 0 0 0 1px var(--mute)}.mbar i{display:block;height:100%;background:var(--b)}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) 110px}.mtxt{grid-column:1/-1}}
+/* Python-Labor */
+.lab summary .badge,.lede .badge{margin-left:auto;font-size:14px;font-weight:700;padding:2px 10px;background:var(--y);color:#151515;white-space:nowrap}
+.lede .badge{margin-left:6px}
+.wrap.grid > .code.lab{grid-column:1/-1;margin-top:clamp(8px,2vw,20px)}
+.lab .lab-py{max-width:62em}
+.lab-n{align-self:center}
+.ed{display:grid;overflow:auto;max-height:70vh;background:var(--card);border:1px solid var(--line)}
+.ed:focus-within{outline:3px solid var(--b);outline-offset:2px}
+.ed>pre,.ed>textarea{grid-area:1/1;margin:0;padding:12px 14px;border:0;border-radius:0;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:0;white-space:pre;tab-size:4;overflow:hidden;box-sizing:border-box}
+.ed>pre{pointer-events:none;background:none;max-width:none}
+.ed>textarea{width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:var(--ink);outline:none;-webkit-text-fill-color:transparent}
+.ed>textarea::selection{background:color-mix(in srgb,var(--b) 35%,transparent)}
+.ed .hk,.ed .hc{font-weight:inherit;font-style:normal}
+@media(max-width:600px){.ed>pre,.ed>textarea{font-size:16px}}
+.lab .btns{margin-top:10px}.py-st{min-height:1.4em;margin:6px 0 0}
+.py-guess{margin:12px 0 4px;padding:10px 12px;border:1.5px dashed var(--line)}
+.py-guess label{display:block;margin-bottom:6px}.py-guess .ans input{width:8em;font-size:17px;min-height:44px}.py-gfb{margin:6px 0 0}
+.py-err{margin-top:8px;padding:10px 12px;border:1.5px solid var(--red)}.py-err b{color:var(--red)}
+.py-err pre{margin-top:8px;background:var(--card)!important;color:var(--ink)!important}
+.py-plot{display:block;width:100%;height:auto;margin-top:10px;background:var(--bg);border:1px solid var(--line)}
+.py-plot polyline{fill:none;stroke:var(--b);stroke-width:2.5}.py-plot .ax{stroke:var(--mute);stroke-width:1}
+.py-plot text{fill:var(--ink);font:13px Barlow,sans-serif}.py-plot .pt{font-weight:600}
+.py-tasks h4{margin:16px 0 6px}.py-tasks ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.py-tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg)}
+.py-tasks li p{margin:0 0 4px}.py-tasks .mk{font-size:22px;line-height:1;color:var(--mute)}
+.py-tasks li.ok{border-color:var(--y)}.py-tasks li.ok .mk{color:var(--br)}
+.py-tasks .tip{background:var(--card);padding:6px 10px;margin-top:6px}
+.lnk{background:none;border:0;padding:4px 0;min-height:32px;color:var(--b);text-decoration:underline;font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes neu{0%{background:var(--y)}100%{background:var(--bg)}}
+.py-tasks li.neu{animation:neu 1.6s ease-out}
+@media(prefers-reduced-motion:reduce){.py-tasks li.neu{animation:none}}
 </style>
 </head>
 <body>
@@ -334,19 +385,21 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </header>
 
-<nav aria-label="Abschnitte"><div class="scroll">
-<a href="#pfad">Samstagspfad</a><a href="#umstellen">Formeln umstellen</a><a href="#schaltungen">Reihe & parallel</a><a href="#spannungsfall">Spannungsfall</a><a href="#kondensator">Kondensator</a><a href="#sinus">Sinus & Zeiger</a><a href="#kompensation">Kompensation</a><a href="#drehstrom">Drehstrom</a><a href="#abschaltung">Abschaltbedingung</a><a href="#led">LED</a><a href="#logik">Logikgatter</a><a href="#selbsthaltung">Selbsthaltung</a><a href="#dual">Dualzahlen</a><a href="#training">Rechentrainer</a>
-</div></nav>
+<nav aria-label="Samstage"><div class="scroll" id="nav-kap"><a href="#pfad">Übersicht</a><a href="#training">Rechentrainer</a></div></nav>
 
 <section class="band alt" id="pfad"><div class="wrap">
 <h2>Samstagspfad</h2>
-<p>18 Samstage mit je 8 Unterrichtseinheiten (UE), zusammen 144 UE. Jeder Samstag hat ein Ziel, die passenden Abschnitte dieser Seite, die Seiten aus dem Handout und ein Training nur mit seinen Themen. Der letzte Samstag ist Puffer und Prüfungstraining. Wähle einen Samstag; was du abhakst, merkt sich dieser Browser.</p>
+<p>18 Samstage mit je 8 Unterrichtseinheiten (UE), zusammen 144 UE. Nach jedem Kurstag kommt hier ein neues Kapitel dazu: mit Ziel, Abschnitten zum Ausprobieren, einem Python-Labor, Seiten aus dem Handout und einem Training nur mit seinen Themen. Wähle einen Samstag; was du abhakst und welche Python-Aufgaben du gelöst hast, merkt sich dieser Browser.</p>
 <div class="sp-days" id="sp-days" role="tablist" aria-label="Samstage"></div>
 <div class="sp-prog"><div class="bar"><i id="sp-bar"></i></div><span id="sp-c" aria-live="polite"></span></div>
+<div id="sp-map"></div>
 <div class="panel" id="sp-d" role="tabpanel"></div>
 </div></section>
 
-<section class="band" id="umstellen"><div class="wrap grid">
+<div id="kap-inhalt" role="tabpanel">
+<section class="band alt kap-kopf" id="kap-kopf"></section>
+
+<section class="band" id="umstellen" data-kap="2"><div class="wrap grid">
 <div>
 <h2>Formeln umstellen</h2>
 <p>Das ist die wichtigste Fähigkeit für die ganze Prüfung. Fast jede Aufgabe verlangt, eine Formel nach der gesuchten Größe aufzulösen. Grundregel: Was du auf einer Seite machst, machst du auch auf der anderen.</p>
@@ -374,7 +427,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band alt" id="schaltungen"><div class="wrap grid">
+<section class="band" id="schaltungen" data-kap="4"><div class="wrap grid">
 <div>
 <h2>Reihen- und Parallelschaltung</h2>
 <p>In Reihe teilen sich die Widerstände die Spannung, parallel teilen sie sich den Strom.</p>
@@ -396,7 +449,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band" id="spannungsfall"><div class="wrap grid">
+<section class="band" id="spannungsfall" data-kap="5"><div class="wrap grid">
 <div>
 <h2>Spannungsfall auf Leitungen</h2>
 <p>Jede Leitung ist ein Widerstand. Je länger und dünner sie ist und je mehr Strom fließt, desto mehr Spannung bleibt auf dem Weg liegen. Diese Spannung fehlt am Verbraucher und wird zu Wärme.</p>
@@ -422,7 +475,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band alt" id="kondensator"><div class="wrap grid">
+<section class="band" id="kondensator" data-kap="6"><div class="wrap grid">
 <div>
 <h2>Kondensator laden und entladen</h2>
 <p>Ein Kondensator lädt sich nicht sofort auf. Die Zeitkonstante \(\tau\) sagt, wie schnell: Nach \(1\,\tau\) ist er zu \(63\,\%\) geladen, nach \(5\,\tau\) gilt der Vorgang als abgeschlossen.</p>
@@ -444,7 +497,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band" id="sinus"><div class="wrap grid">
+<section class="band" id="sinus" data-kap="7"><div class="wrap grid">
 <div>
 <h2>Sinus und Zeiger</h2>
 <p>Ein Zeiger dreht sich gegen den Uhrzeigersinn. Seine Höhe ist der Momentanwert, daraus entsteht die Sinuskurve. Bei Spule und Kondensator gehen Strom und Spannung nicht gleichzeitig durch null: Sie sind phasenverschoben.</p>
@@ -473,29 +526,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band alt" id="kompensation"><div class="wrap grid">
-<div>
-<h2>Leistungsdreieck und Kompensation</h2>
-<p>Motoren brauchen Blindleistung für ihr Magnetfeld. Ein Kondensator liefert sie direkt vor Ort, dann muss das Netz sie nicht mehr transportieren. Die Wirkleistung \(P\) bleibt gleich, Scheinleistung \(S\) und Leiterstrom sinken.</p>
-<p><span class="f">\(S^2 = P^2 + Q^2\)</span><span class="f">\(Q_C = P \cdot (\tan\varphi_1 - \tan\varphi_2)\)</span><span class="f">\(C_\Delta = \dfrac{Q_C}{3 \cdot 2\pi f \cdot U^2}\)</span><span class="f">\(C_\mathrm{Y} = \dfrac{Q_C}{2\pi f \cdot U^2} = 3 \cdot C_\Delta\)</span></p>
-<p class="note">\(U\) ist hier die Außenleiterspannung, also \(400\,\mathrm{V}\). Wer \(230\,\mathrm{V}\) einsetzt, bekommt einen dreimal zu großen Kondensator.</p>
-<p class="ex"><b>Prüfungsbezug:</b> Typische Teil-II-Aufgabe: einen Motor von \(\cos\varphi = 0{,}88\) auf \(0{,}98\) kompensieren und den Kondensator je Strang berechnen (Meisterprüfung HWK Karlsruhe, 2016).</p>
-<div class="mc" data-k="kp"></div>
-</div>
-<div class="panel">
-<div class="seg" id="kp-on" data-on="kp" data-v="0"><button type="button" data-v="0">Ohne Kondensator</button><button type="button" data-v="1">Kondensator zuschalten</button></div>
-<svg id="kp-svg" viewBox="0 0 460 300" role="img" aria-label="Leistungsdreieck vor und nach der Kompensation"></svg>
-<div class="ctl">
-<label class="sl"><span>Wirkleistung \(P\)</span><input type="range" id="kp-p" data-on="kp" min="1" max="50" step="0.5" value="10"><output id="kp-po"></output></label>
-<label class="sl"><span>\(\cos\varphi_1\) vorher</span><input type="range" id="kp-c1" data-on="kp" min="0.5" max="0.99" step="0.01" value="0.7"><output id="kp-c1o"></output></label>
-<label class="sl"><span>\(\cos\varphi_2\) Ziel</span><input type="range" id="kp-c2" data-on="kp" min="0.8" max="1" step="0.01" value="0.95"><output id="kp-c2o"></output></label>
-</div>
-<div class="read"><div>\(Q_C\) nötig<b id="kp-qc">–</b></div><div>\(C_\Delta\) je Strang<b id="kp-cd">–</b></div><div>Leiterstrom bei \(400\,\mathrm{V}\)<b id="kp-i">–</b></div></div>
-<div class="rows"><div class="row"><span>Strom</span><div class="bar"><i id="kp-bar"></i></div><span id="kp-ir">–</span></div></div>
-</div>
-</div></section>
-
-<section class="band" id="drehstrom"><div class="wrap grid">
+<section class="band" id="drehstrom" data-kap="8"><div class="wrap grid">
 <div>
 <h2>Drehstrom</h2>
 <p>Drei Spannungen, je \(120^\circ\) versetzt. In jedem Augenblick ist ihre Summe null. Deshalb bleibt der Neutralleiter bei symmetrischer Last stromlos. Zieh den Winkel und prüf es nach.</p>
@@ -518,7 +549,29 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band alt" id="abschaltung"><div class="wrap grid">
+<section class="band" id="kompensation" data-kap="9"><div class="wrap grid">
+<div>
+<h2>Leistungsdreieck und Kompensation</h2>
+<p>Motoren brauchen Blindleistung für ihr Magnetfeld. Ein Kondensator liefert sie direkt vor Ort, dann muss das Netz sie nicht mehr transportieren. Die Wirkleistung \(P\) bleibt gleich, Scheinleistung \(S\) und Leiterstrom sinken.</p>
+<p><span class="f">\(S^2 = P^2 + Q^2\)</span><span class="f">\(Q_C = P \cdot (\tan\varphi_1 - \tan\varphi_2)\)</span><span class="f">\(C_\Delta = \dfrac{Q_C}{3 \cdot 2\pi f \cdot U^2}\)</span><span class="f">\(C_\mathrm{Y} = \dfrac{Q_C}{2\pi f \cdot U^2} = 3 \cdot C_\Delta\)</span></p>
+<p class="note">\(U\) ist hier die Außenleiterspannung, also \(400\,\mathrm{V}\). Wer \(230\,\mathrm{V}\) einsetzt, bekommt einen dreimal zu großen Kondensator.</p>
+<p class="ex"><b>Prüfungsbezug:</b> Typische Teil-II-Aufgabe: einen Motor von \(\cos\varphi = 0{,}88\) auf \(0{,}98\) kompensieren und den Kondensator je Strang berechnen (Meisterprüfung HWK Karlsruhe, 2016).</p>
+<div class="mc" data-k="kp"></div>
+</div>
+<div class="panel">
+<div class="seg" id="kp-on" data-on="kp" data-v="0"><button type="button" data-v="0">Ohne Kondensator</button><button type="button" data-v="1">Kondensator zuschalten</button></div>
+<svg id="kp-svg" viewBox="0 0 460 300" role="img" aria-label="Leistungsdreieck vor und nach der Kompensation"></svg>
+<div class="ctl">
+<label class="sl"><span>Wirkleistung \(P\)</span><input type="range" id="kp-p" data-on="kp" min="1" max="50" step="0.5" value="10"><output id="kp-po"></output></label>
+<label class="sl"><span>\(\cos\varphi_1\) vorher</span><input type="range" id="kp-c1" data-on="kp" min="0.5" max="0.99" step="0.01" value="0.7"><output id="kp-c1o"></output></label>
+<label class="sl"><span>\(\cos\varphi_2\) Ziel</span><input type="range" id="kp-c2" data-on="kp" min="0.8" max="1" step="0.01" value="0.95"><output id="kp-c2o"></output></label>
+</div>
+<div class="read"><div>\(Q_C\) nötig<b id="kp-qc">–</b></div><div>\(C_\Delta\) je Strang<b id="kp-cd">–</b></div><div>Leiterstrom bei \(400\,\mathrm{V}\)<b id="kp-i">–</b></div></div>
+<div class="rows"><div class="row"><span>Strom</span><div class="bar"><i id="kp-bar"></i></div><span id="kp-ir">–</span></div></div>
+</div>
+</div></section>
+
+<section class="band" id="abschaltung" data-kap="12"><div class="wrap grid">
 <div>
 <h2>Abschaltbedingung im TN-System</h2>
 <p>Bei einem Körperschluss muss der Leitungsschutzschalter schnell genug auslösen: bei \(230\,\mathrm{V}\) innerhalb von \(0{,}4\,\mathrm{s}\) in Endstromkreisen mit Steckdosen bis \(63\,\mathrm{A}\) und fest angeschlossen bis \(32\,\mathrm{A}\), sonst \(5\,\mathrm{s}\) (DIN VDE 0100-410). Das klappt nur, wenn die Schleifenimpedanz klein genug ist. Dann ist der Fehlerstrom so groß, dass der Schalter magnetisch, also sofort, auslöst.</p>
@@ -541,7 +594,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band" id="led"><div class="wrap grid">
+<section class="band" id="led" data-kap="14"><div class="wrap grid">
 <div>
 <h2>LED und Vorwiderstand</h2>
 <p>Oberhalb der Flussspannung steigt der Strom einer Diode steil an. Ohne Vorwiderstand gibt es keine Grenze, und die LED brennt durch. Der Vorwiderstand nimmt die Restspannung auf und legt den Strom fest.</p>
@@ -560,39 +613,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
-<section class="band alt" id="logik"><div class="wrap grid">
-<div>
-<h2>Logikgatter</h2>
-<p>Digitaltechnik kennst du schon aus der Installation: UND ist eine Reihenschaltung von Schließern, ODER eine Parallelschaltung. Schalte die Eingänge und sieh in der Wahrheitstabelle, welche Zeile gerade gilt.</p>
-<p><span class="f" id="lg-e"></span><span class="f" id="lg-k"></span></p>
-<table class="tt" id="lg-tt"></table>
-<p class="ex"><b>Prüfungsbezug:</b> SPS-Programme in FUP und KOP, KNX-Logikfunktionen, Verriegelungen. Symbole nach DIN EN 60617.</p>
-<div class="mc" data-k="lg"></div>
-</div>
-<div class="panel">
-<div class="seg" id="lg-g" data-on="lg" data-v="and"><button type="button" data-v="and">UND</button><button type="button" data-v="or">ODER</button><button type="button" data-v="not">NICHT</button><button type="button" data-v="nand">NAND</button><button type="button" data-v="nor">NOR</button><button type="button" data-v="xor">XOR</button></div>
-<svg id="lg-svg" viewBox="0 0 420 200" role="img" aria-label="Logikgatter mit Eingängen und Ausgang"></svg>
-<div class="io"><button class="tog" id="lg-a" type="button" aria-pressed="false"></button><button class="tog" id="lg-b" type="button" aria-pressed="false"></button></div>
-</div>
-</div></section>
-
-<section class="band" id="selbsthaltung"><div class="wrap grid">
-<div>
-<h2>Selbsthaltung</h2>
-<p>Das Gedächtnis jeder Schützsteuerung: Drück S1 kurz. Nach dem Loslassen hält sich K1 über den eigenen Schließer. Der Öffner S0 unterbricht den Kreis. In der Digitaltechnik ist das ein RS-Speicher mit dominantem Rücksetzen.</p>
-<p><span class="f">\(\mathrm{K1} = \overline{\mathrm{S0}} \wedge (\mathrm{S1} \vee \mathrm{K1})\)</span></p>
-<p class="ex"><b>Prüfungsbezug:</b> Wendeschaltung, Stern-Dreieck-Steuerung, Not-Halt, und die Übersetzung in ein SPS-Programm.</p>
-<div class="mc" data-k="sh"></div>
-</div>
-<div class="panel">
-<svg id="sh-svg" viewBox="0 0 460 200" role="img" aria-label="Kontaktplan einer Selbsthaltung"></svg>
-<div class="io"><button class="push" id="sh-s1" type="button">Ein · S1</button><button class="push stop" id="sh-s0" type="button">Aus · S0</button><button class="push" id="sh-both" type="button">Beide · S1 + S0</button></div>
-<p id="sh-msg" aria-live="polite" style="font-weight:600"></p>
-<p class="note">Taster gedrückt halten wie in echt. Was passiert, wenn du beide gleichzeitig drückst?</p>
-</div>
-</div></section>
-
-<section class="band alt" id="dual"><div class="wrap grid">
+<section class="band" id="dual" data-kap="15"><div class="wrap grid">
 <div>
 <h2>Dualzahlen</h2>
 <p>Jede Stelle ist doppelt so viel wert wie die Stelle rechts daneben. \(8\) Bit ergeben ein Byte mit Werten von \(0\) bis \(255\). Ein A/D-Wandler mit \(n\) Bit hat \(2^n\) Stufen.</p>
@@ -609,6 +630,42 @@ footer a{color:var(--ink);text-underline-offset:2px}
 </div>
 </div></section>
 
+<section class="band" id="logik" data-kap="15"><div class="wrap grid">
+<div>
+<h2>Logikgatter</h2>
+<p>Digitaltechnik kennst du schon aus der Installation: UND ist eine Reihenschaltung von Schließern, ODER eine Parallelschaltung. Schalte die Eingänge und sieh in der Wahrheitstabelle, welche Zeile gerade gilt.</p>
+<p><span class="f" id="lg-e"></span><span class="f" id="lg-k"></span></p>
+<table class="tt" id="lg-tt"></table>
+<p class="ex"><b>Prüfungsbezug:</b> SPS-Programme in FUP und KOP, KNX-Logikfunktionen, Verriegelungen. Symbole nach DIN EN 60617.</p>
+<div class="mc" data-k="lg"></div>
+</div>
+<div class="panel">
+<div class="seg" id="lg-g" data-on="lg" data-v="and"><button type="button" data-v="and">UND</button><button type="button" data-v="or">ODER</button><button type="button" data-v="not">NICHT</button><button type="button" data-v="nand">NAND</button><button type="button" data-v="nor">NOR</button><button type="button" data-v="xor">XOR</button></div>
+<svg id="lg-svg" viewBox="0 0 420 200" role="img" aria-label="Logikgatter mit Eingängen und Ausgang"></svg>
+<div class="io"><button class="tog" id="lg-a" type="button" aria-pressed="false"></button><button class="tog" id="lg-b" type="button" aria-pressed="false"></button></div>
+</div>
+</div></section>
+
+<section class="band" id="selbsthaltung" data-kap="16"><div class="wrap grid">
+<div>
+<h2>Selbsthaltung</h2>
+<p>Das Gedächtnis jeder Schützsteuerung: Drück S1 kurz. Nach dem Loslassen hält sich K1 über den eigenen Schließer. Der Öffner S0 unterbricht den Kreis. In der Digitaltechnik ist das ein RS-Speicher mit dominantem Rücksetzen.</p>
+<p><span class="f">\(\mathrm{K1} = \overline{\mathrm{S0}} \wedge (\mathrm{S1} \vee \mathrm{K1})\)</span></p>
+<p class="ex"><b>Prüfungsbezug:</b> Wendeschaltung, Stern-Dreieck-Steuerung, Not-Halt, und die Übersetzung in ein SPS-Programm.</p>
+<div class="mc" data-k="sh"></div>
+</div>
+<div class="panel">
+<svg id="sh-svg" viewBox="0 0 460 200" role="img" aria-label="Kontaktplan einer Selbsthaltung"></svg>
+<div class="io"><button class="push" id="sh-s1" type="button">Ein · S1</button><button class="push stop" id="sh-s0" type="button">Aus · S0</button><button class="push" id="sh-both" type="button">Beide · S1 + S0</button></div>
+<p id="sh-msg" aria-live="polite" style="font-weight:600"></p>
+<p class="note">Taster gedrückt halten wie in echt. Was passiert, wenn du beide gleichzeitig drückst?</p>
+</div>
+</div></section>
+
+<section class="band kap-fuss" id="kap-fuss"></section>
+</div>
+
+
 <section class="band" id="training"><div class="wrap grid">
 <div>
 <h2>Rechentrainer</h2>
@@ -617,7 +674,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 <p class="ex"><b>Lösungsschema:</b> Gegeben → Gesucht → Skizze → Formel → umstellen → Zahlen mit Einheiten einsetzen → Ergebnis prüfen.</p>
 </div>
 <div class="panel">
-<p class="note" id="rt-pool" hidden><span>Auswahl <b id="rt-pool-t"></b></span><button class="btn" type="button" id="rt-all">Alle Themen</button></p>
+<p class="note" id="rt-pool" hidden><span>Auswahl <b id="rt-pool-t"></b></span><button class="btn" type="button" id="rt-all">Alle freigegebenen Themen</button></p>
 <span class="tag" id="rt-tag">–</span>
 <p class="rtq" id="rt-q"></p>
 <form class="ans" id="rt-f"><input id="rt-in" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"><span id="rt-u"></span><button class="btn pri" type="submit">Prüfen</button></form>
@@ -1018,6 +1075,7 @@ document.querySelectorAll('.mc').forEach((box,qi)=>{const[q,o,e]=MC[box.dataset.
   box.innerHTML=`<h3>Frage ${qi+1}</h3><p>${tx(q)}</p><div class="opts">${shuffle(o.map((x,i)=>({x,i}))).map((a,n)=>`<button type="button" data-i="${a.i}" data-l="${LET[n]}"><span>${tx(a.x)}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
   box.querySelector('.opts').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     box.querySelectorAll('.opts button').forEach(x=>x.classList.remove('r','w'));const ok=b.dataset.i==='0';
+    if(!box.dataset.a){box.dataset.a='1';const sec=box.closest('section'),m=store.get('gET.mcOk',{});if(sec&&m&&typeof m==='object'){m[sec.id]=ok;store.set('gET.mcOk',m);spMap()}}
     box.querySelector('.opts button[data-i="0"]').classList.add('r');if(!ok)b.classList.add('w');
     box.querySelector('.fb').innerHTML=(ok?'<b class="ok">Richtig.</b> ':'<b class="bad">Nicht ganz.</b> ')+tx(e)})});
 
@@ -1037,11 +1095,11 @@ const GEN=[
 ()=>{const n=1+Math.floor(Math.random()*255),b=n.toString(2).padStart(8,'0');return{t:'Dualzahl',q:S`Welche Dezimalzahl ist die Dualzahl \(${b}_2\)?`,a:n,u:'',x:1,s:[...b].map((c,i)=>c==='1'?2**(7-i):0).filter(Boolean).join(' + ')+` = ${n}`}},
 ()=>{const P=pick([1000,2000,3000]),h=pick([2,3,5,8]),k=pick([0.3,0.35,0.4]),W=P*h/1000,C=W*k;return{t:'Energiekosten',q:S`Ein Heizgerät mit \(P = ${n2(P,0)}\,\mathrm{W}\) läuft \(t = ${h}\,\mathrm{h}\). Der Strompreis beträgt \(${n2(k,2)}\,\text{€}/\mathrm{kWh}\). Was kostet das?`,a:C,u:'€',s:S`W = P \cdot t = ${n2(P/1000)}\,\mathrm{kW} \cdot ${h}\,\mathrm{h} = ${n2(W)}\,\mathrm{kWh};\quad K = ${n2(W)}\,\mathrm{kWh} \cdot ${n2(k,2)}\,\tfrac{\text{€}}{\mathrm{kWh}} = ${NT(C.toFixed(2).replace('.',','))}\,\text{€}`,m:1}}
 ];
-let rt=null,rtDone=false,rtR=0,rtT=0,rtS=0,rtB=store.get('gET.rtBest',0),rtLast=-1,rtPool=null;
+let rt=null,rtDone=false,rtR=0,rtT=0,rtS=0,rtB=store.get('gET.rtBest',0),rtLast=-1,rtPool=null,rtBase=()=>GEN.map((_,k)=>k);
 const rtScore=()=>{$('rt-r').textContent=rtR;$('rt-t').textContent=rtT;$('rt-s').textContent=rtS;$('rt-b').textContent=rtB};
 const rtSol=()=>rt.s.split(/;\\quad\s*/).map(x=>T(x,true)).join('');
 const rtAns=()=>T((rt.x?String(rt.a):rt.m?NT(rt.a.toFixed(2).replace('.',',')):s3(rt.a))+ut(rt.u));
-const rtNew=()=>{let i;const pool=rtPool||GEN.map((_,k)=>k);do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===rtLast&&pool.length>1);rtLast=i;rt=GEN[i]();rtDone=false;
+const rtNew=()=>{let i;const pool=rtPool||rtBase();do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===rtLast&&pool.length>1);rtLast=i;rt=GEN[i]();rtDone=false;
   $('rt-tag').textContent=rt.t;$('rt-q').innerHTML=tx(rt.q);$('rt-u').innerHTML=rt.u?T(ut(rt.u).replace(/^\\,/,'')):'';$('rt-in').value='';$('rt-fb').innerHTML='';$('rt-sol').innerHTML=''};
 $('rt-f').addEventListener('submit',e=>{e.preventDefault();const raw=$('rt-in').value.trim().replace(/\s/g,'');if(!raw)return;
   const num=t=>/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN;
@@ -1055,210 +1113,866 @@ $('rt-f').addEventListener('submit',e=>{e.preventDefault();const raw=$('rt-in').
 $('rt-show').addEventListener('click',()=>{if(!rtDone){rtDone=true;rtT++;rtS=0;rtScore()}$('rt-sol').innerHTML=rtSol()+'<p>Ergebnis: <b>'+rtAns()+'</b></p>'});
 $('rt-next').addEventListener('click',rtNew);
 
-/* ---------- Samstagspfad ---------- */
+/* ---------- Samstagspfad: Daten ---------- */
+const FREIGABE=1; /* FREIGABE: Kapitel bis zu diesem Samstag sind sichtbar. tools/publish-site.sh setzt den Wert für die Kursseite. */
 const SP=[
-{k:'Start',t:'Ankommen und Rechenhandwerk',z:'Jeder weiß, wo er steht, und bedient den Taschenrechner sicher.',
- i:['Eingangstest: 30 Minuten, 15 Aufgaben aus Cheat-Sheet 1 und 2','Brüche, Dreisatz, Prozentrechnung','Zehnerpotenzen und Vorsätze: \\(\\mathrm{k}\\), \\(\\mathrm{M}\\), \\(\\mathrm{m}\\), \\(\\text{µ}\\)','Taschenrechner: EXP-Taste, Klammern, Speicher','Einstieg mit dem Ohmschen Gesetz \\(U = R \\cdot I\\)'],
- s:['start','umstellen'],h:['Cheat-Sheet 1: Allgemeines Rechnen'],g:['Ohmsches Gesetz'],
- w:['Formelspiel: zweimal 15 Minuten','Selbsttest von Cheat-Sheet 1']},
-{k:'Umstellen',t:'Formeln umstellen',z:'Jede Formel nach jeder Größe auflösen, auch mit Bruch und Quadrat.',
+{k:'Start',f:'Eine Glühlampe und ein Wasserkocher hängen an derselben Steckdose. Warum fließt durch den Wasserkocher viel mehr Strom?',t:'Ankommen und Rechenhandwerk',z:'Jeder weiß, wo er steht, und bedient den Taschenrechner sicher.',
+ i:['Eingangstest: 30 Minuten, 15 Aufgaben aus Cheat-Sheet 1 und 2','Brüche, Dreisatz, Prozentrechnung','Zehnerpotenzen und Vorsätze: \\(\\mathrm{k}\\), \\(\\mathrm{M}\\), \\(\\mathrm{m}\\), \\(\\text{µ}\\)','Taschenrechner: EXP-Taste, Klammern, Speicher; Python als Taschenrechner','Einstieg mit dem Ohmschen Gesetz \\(U = R \\cdot I\\)'],
+ s:['start'],h:['Cheat-Sheet 1: Allgemeines Rechnen'],g:['Ohmsches Gesetz'],
+ w:['Python-Labor: beide Aufgaben lösen','Selbsttest von Cheat-Sheet 1']},
+{k:'Umstellen',f:'Du kennst \\(U = R \\cdot I\\). Wie kommst du an \\(I\\), ohne eine neue Formel auswendig zu lernen?',t:'Formeln umstellen',z:'Jede Formel nach jeder Größe auflösen, auch mit Bruch und Quadrat.',
  i:['Grundregel: Was links passiert, passiert auch rechts','Gesuchte Größe im Nenner, im Quadrat, unter der Wurzel','Größe kommt zweimal vor: ausklammern','Leiterwiderstand \\(R = \\dfrac{l}{\\gamma \\cdot A}\\) und warmer Widerstand \\(R_\\mathrm{w} = R_{20} \\cdot (1 + \\alpha \\cdot \\Delta\\vartheta)\\)','Lösungsschema: Gegeben, Gesucht, Formel, umstellen, einsetzen, prüfen'],
  s:['umstellen'],h:['Cheat-Sheet 2: Gleichungen'],g:['Leiterwiderstand','Ohmsches Gesetz'],
  w:['Formelspiel, bis 10 Runden in Folge stimmen','Selbsttest von Cheat-Sheet 2']},
-{k:'Leistung',t:'Arbeit, Leistung, Wirkungsgrad',z:'Leistung und Energie berechnen und in Euro umrechnen.',
+{k:'Leistung',f:'Ein Heizlüfter mit \\(2\\,\\mathrm{kW}\\) läuft eine Stunde, ein Ladegerät mit \\(5\\,\\mathrm{W}\\) ein ganzes Jahr im Standby. Was kostet mehr? Erst schätzen.',t:'Arbeit, Leistung, Wirkungsgrad',z:'Leistung und Energie berechnen und in Euro umrechnen.',
  i:['\\(P = U \\cdot I = I^2 \\cdot R = \\dfrac{U^2}{R}\\)','Arbeit in \\(\\mathrm{kWh}\\), Energiekosten, Standby','Wirkungsgrad und Wirkungsgradkette \\(\\eta = \\eta_1 \\cdot \\eta_2\\)','Drehzahl, Drehmoment, \\(P = 2\\pi \\cdot n \\cdot M\\) mit \\(n\\) in \\(\\mathrm{s}^{-1}\\): \\(\\mathrm{min}^{-1}\\) vom Typenschild durch 60 teilen','Flächen und Leiterquerschnitte'],
  s:['start'],h:['Cheat-Sheet 5: Technisches Rechnen'],g:['Wirkungsgrad','Energiekosten'],
  w:['Die eigene Stromrechnung nachrechnen: Verbrauch mal Preis','Aufgaben von Cheat-Sheet 5']},
-{k:'Gleichstrom',t:'Gleichstromkreise',z:'Reihen-, Parallel- und gemischte Schaltungen sicher berechnen.',
+{k:'Gleichstrom',f:'Zu einer Lampe kommt eine zweite parallel dazu. Wird der Gesamtwiderstand größer oder kleiner, und warum?',t:'Gleichstromkreise',z:'Reihen-, Parallel- und gemischte Schaltungen sicher berechnen.',
  i:['Reihe, parallel, gemischt: Gesamtwiderstand','Kirchhoff: Knotenregel und Maschenregel','Spannungsteiler und Stromteiler, belasteter Spannungsteiler','Richtig messen: Innenwiderstand des Messgeräts'],
  s:['schaltungen'],h:['Cheat-Sheet 6: Anwendung in der E-Technik'],g:['Ohmsches Gesetz'],
  w:['Auf der Seite erst das Ergebnis schätzen, dann den Schieber prüfen','Eine gemischte Schaltung aus dem Handout rechnen']},
-{k:'Leitung',t:'Leitungen: Widerstand und Spannungsfall',z:'Den Spannungsfall einer Leitung berechnen und bewerten.',
+{k:'Leitung',f:'Warum leuchtet eine Lampe am Ende einer langen, dünnen Leitung dunkler als direkt am Verteiler?',t:'Leitungen: Widerstand und Spannungsfall',z:'Den Spannungsfall einer Leitung berechnen und bewerten.',
  i:['Hin- und Rückleiter: der Faktor 2','Wechselstrom mit ohmscher Last, \\(\\cos\\varphi = 1\\); Drehstrom folgt beim Bemessen','In Prozent umrechnen, Grenzwerte: \\(3\\,\\%\\) ab Zähler (DIN 18015-1)','Mindestquerschnitt rechnen und auf den Normquerschnitt aufrunden','Verlustleistung in der Leitung'],
  s:['spannungsfall'],h:['Cheat-Sheet 6: Anwendung in der E-Technik','Cheat-Sheet 7, Seite 2: Spannungsfall'],g:['Spannungsfall','Leiterwiderstand'],
  w:['Drei Leitungen aus dem eigenen Betrieb nachrechnen','Rechentrainer: Spannungsfall']},
-{k:'Kondensator',t:'Kondensator und Magnetfeld',z:'Laden und Entladen verstehen, Induktion qualitativ erklären.',
+{k:'Kondensator',f:'Ein Kondensator wird über einen Widerstand geladen. Warum wird das Laden zum Ende hin immer langsamer?',t:'Kondensator und Magnetfeld',z:'Laden und Entladen verstehen, Induktion qualitativ erklären.',
  i:['Kapazität, Reihen- und Parallelschaltung, gespeicherte Energie','Laden und Entladen: \\(\\tau = R \\cdot C\\), \\(63\\,\\%\\) nach \\(1\\,\\tau\\), fertig nach \\(5\\,\\tau\\)','e-Funktion auf dem Taschenrechner','Magnetfeld, Induktion, Lenzsche Regel (ohne Rechnung)','Selbstinduktion: Abschaltspannung, Freilaufdiode'],
  s:['kondensator'],h:['Cheat-Sheet 6: e-Funktion'],g:['Kondensator'],
  w:['Auf der Seite \\(R\\) und \\(C\\) ändern und \\(\\tau\\) vorher ausrechnen','Aufgaben zur e-Funktion aus Cheat-Sheet 6']},
-{k:'Sinus',t:'Wechselstrom: Sinus und Zeiger',z:'Sinusgrößen lesen und R, L, C im Zeigerbild darstellen.',
+{k:'Sinus',f:'Auf dem Typenschild steht \\(230\\,\\mathrm{V}\\). Liegt im Scheitel der Sinuskurve mehr oder weniger an, und warum?',t:'Wechselstrom: Sinus und Zeiger',z:'Sinusgrößen lesen und R, L, C im Zeigerbild darstellen.',
  i:['Scheitelwert, Effektivwert, \\(f\\), \\(T\\), \\(\\omega\\)','Rechtwinkliges Dreieck: \\(\\sin\\), \\(\\cos\\), \\(\\tan\\), Pythagoras','\\(X_L = 2\\pi f L\\), \\(X_C = \\dfrac{1}{2\\pi f C}\\), Scheinwiderstand \\(Z\\)','Phasenverschiebung bei R, L und C','R-L-Reihenschaltung: Motor, Vorschaltgerät'],
  s:['sinus'],h:['Cheat-Sheet 3: Trigonometrie','Cheat-Sheet 6: Wechselstrom'],g:['Effektivwert'],
  w:['Selbsttest von Cheat-Sheet 3','Zeigerbild für einen Motor mit \\(\\cos\\varphi = 0{,}8\\) skizzieren']},
-{k:'Drehstrom',t:'Drehstrom: Stern und Dreieck',z:'Strang- und Leitergrößen in Stern und Dreieck sicher unterscheiden.',
+{k:'Drehstrom',f:'Zwischen zwei Außenleitern misst du \\(400\\,\\mathrm{V}\\), zwischen Außenleiter und N \\(230\\,\\mathrm{V}\\). Warum nicht \\(460\\,\\mathrm{V}\\)?',t:'Drehstrom: Stern und Dreieck',z:'Strang- und Leitergrößen in Stern und Dreieck sicher unterscheiden.',
  i:['Erzeugung, \\(120^\\circ\\), Außenleiter- und Strangspannung, \\(\\sqrt{3}\\)','Stern: \\(U = \\sqrt{3} \\cdot U_\\mathrm{Str}\\); Dreieck: \\(I = \\sqrt{3} \\cdot I_\\mathrm{Str}\\)','\\(P = \\sqrt{3} \\cdot U \\cdot I \\cdot \\cos\\varphi\\), \\(P_\\Delta = 3 \\cdot P_\\mathrm{Y}\\)','Unsymmetrische Last und Neutralleiterstrom (Überblick)'],
  s:['drehstrom'],h:['Cheat-Sheet 6: Drehstrom'],g:['Drehstrom','Stern und Dreieck'],
  w:['Auf der Seite zwischen Stern und Dreieck wechseln und die Leistung vorher schätzen','Rechentrainer: Stern und Dreieck']},
-{k:'Blindleistung',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen, eine typische Prüfungsaufgabe.',
+{k:'Blindleistung',f:'Ein Motor nimmt Blindleistung auf, die er gar nicht in Arbeit umsetzt. Warum stört das den Netzbetreiber trotzdem?',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen, eine typische Prüfungsaufgabe.',
  i:['Schein-, Wirk- und Blindleistung, \\(\\cos\\varphi\\)','Blindstrom belastet Leitungen und Trafo','\\(Q_C = P \\cdot (\\tan\\varphi_1 - \\tan\\varphi_2)\\)','Kondensator je Strang in Stern und Dreieck, mit \\(U = 400\\,\\mathrm{V}\\)','Einzel-, Gruppen-, Zentralkompensation; Selbsterregung bei Einzelkompensation'],
  s:['kompensation'],h:['Cheat-Sheet 6: Kompensation'],g:['Kompensation'],
  w:['Typenschild eines Motors fotografieren, \\(\\cos\\varphi\\) und \\(Q\\) ausrechnen','Rechentrainer: Kompensation']},
-{k:'Motor',t:'Motor und Transformator',z:'Ein Typenschild lesen und daraus Strom und Kurzschlussstrom abschätzen.',
+{k:'Motor',f:'Ein Vierpolmotor dreht an \\(50\\,\\mathrm{Hz}\\) mit \\(1455\\) statt \\(1500\\) Umdrehungen pro Minute. Wo bleiben die \\(45\\)?',t:'Motor und Transformator',z:'Ein Typenschild lesen und daraus Strom und Kurzschlussstrom abschätzen.',
  i:['Drehfeld, \\(n_\\mathrm{s} = \\dfrac{60 \\cdot f}{p}\\) in \\(\\mathrm{min}^{-1}\\) mit \\(p\\) = Polpaarzahl, Schlupf','Typenschild: Wellenleistung, \\(\\eta\\), \\(\\cos\\varphi\\), Bemessungsstrom','Anlaufstrom, Stern-Dreieck-Anlauf, Sanftanlauf, Frequenzumrichter (Prinzip)','Transformator: Übersetzung, Verluste, \\(u_\\mathrm{k}\\) und Kurzschlussstrom','Kennlinien und logarithmische Skalen lesen'],
  s:['drehstrom'],h:['Cheat-Sheet 4: Diagramme','Cheat-Sheet 7, Seite 2: Kurzschlussstrom'],g:['Drehstrom','Wirkungsgrad'],
  w:['Ein Motortypenschild aus dem Betrieb: Strom aus \\(P\\), \\(\\eta\\) und \\(\\cos\\varphi\\) nachrechnen','Selbsttest von Cheat-Sheet 4']},
-{k:'Bemessen',t:'Leitungen bemessen',z:'Einen Querschnitt mit dem Tabellenbuch nach Strombelastbarkeit, Überlastschutz und Spannungsfall festlegen.',
+{k:'Bemessen',f:'Eine Leitung hält den Strom gut aus und ist trotzdem zu dünn. Wie kann das sein?',t:'Leitungen bemessen',z:'Einen Querschnitt mit dem Tabellenbuch nach Strombelastbarkeit, Überlastschutz und Spannungsfall festlegen.',
  i:['Verlegearten A1, B2, C, E','Strombelastbarkeit aus dem Tabellenbuch, Umrechnung für Temperatur und Häufung','\\(I_\\mathrm{b} \\le I_\\mathrm{n} \\le I_\\mathrm{z}\\) und \\(I_2 \\le 1{,}45 \\cdot I_\\mathrm{z}\\)','Leitungsschutzschalter B, C, D','Spannungsfall bei Drehstrom mit \\(\\sqrt{3}\\) und \\(\\cos\\varphi\\)','Der Ablauf an einem Beispiel; die Abschaltbedingung kommt am nächsten Samstag dazu'],
  s:['spannungsfall'],h:['Cheat-Sheet 7: Leitungen bemessen und schützen'],g:['Spannungsfall','Drehstrom'],
  w:['Selbsttest von Cheat-Sheet 7, Aufgaben 1, 2 und 5','Mit dem eigenen Tabellenbuch die Tabelle auf Cheat-Sheet 7 vergleichen']},
-{k:'Schutz',t:'Schutz durch Abschaltung',z:'Die Abschaltbedingung rechnen und einen Messwert richtig bewerten.',
+{k:'Schutz',f:'Warum löst ein LS-Schalter bei einem Körperschluss am Ende einer sehr langen Leitung womöglich nicht rechtzeitig aus?',t:'Schutz durch Abschaltung',z:'Die Abschaltbedingung rechnen und einen Messwert richtig bewerten.',
  i:['Netzsysteme TN-C, TN-S, TN-C-S, TT, IT','\\(Z_\\mathrm{S} \\cdot I_\\mathrm{a} \\le U_0\\), \\(0{,}4\\,\\mathrm{s}\\) und \\(5\\,\\mathrm{s}\\)','Auslösekennlinie mit logarithmischer Skala lesen','Messwert: \\(Z_\\mathrm{S(m)} \\le \\tfrac{2}{3} \\cdot \\dfrac{U_0}{I_\\mathrm{a}}\\), maximale Leitungslänge','TT-System: \\(R_\\mathrm{A} \\cdot I_{\\Delta\\mathrm{n}} \\le 50\\,\\mathrm{V}\\); RCD, Potentialausgleich, Überspannungsschutz'],
  s:['abschaltung'],h:['Cheat-Sheet 7, Seite 1: Schutz durch Abschaltung','Cheat-Sheet 4: logarithmische Skalen'],g:['Leiterwiderstand'],
  w:['Selbsttest von Cheat-Sheet 7, Aufgaben 3 und 4','Auf der Seite die Länge suchen, bei der die Messung gerade noch besteht']},
-{k:'Messen',t:'Messen und Prüfen',z:'Messwerte der Erstprüfung bewerten und dokumentieren.',
+{k:'Messen',f:'Dein Messgerät zeigt genau den Grenzwert der Schleifenimpedanz an. Bestanden? Was musst du noch wissen?',t:'Messen und Prüfen',z:'Messwerte der Erstprüfung bewerten und dokumentieren.',
  i:['Messgeräte, Messfehler (Prozent vom Messwert plus Digits), Genauigkeitsklasse','Erstprüfung nach DIN VDE 0100-600: Isolationswiderstand, Schutzleiter, Schleifenimpedanz, RCD','Geräteprüfung: DIN EN 50678 (VDE 0701) und DIN EN 50699 (VDE 0702)','Prüfprotokoll: Messwerte bewerten und erläutern','Sensoren: \\(4\\)–\\(20\\,\\mathrm{mA}\\), Pt100, Drahtbruch; Oszilloskop ablesen'],
  s:['abschaltung','sinus'],h:['Praxisblatt 1, Fall 4: Sensor 4–20 mA'],g:['Leiterwiderstand','Ohmsches Gesetz'],
  w:['Ein Prüfprotokoll aus dem Betrieb mitbringen und jeden Wert bewerten','Einen \\(4\\)–\\(20\\)-mA-Messwert in die Messgröße umrechnen']},
-{k:'Elektronik',t:'Elektronik: Diode bis Transistor',z:'Gleichrichter, Vorwiderstände und Schalttransistoren verstehen und rechnen.',
+{k:'Elektronik',f:'Warum darf man eine LED nicht direkt an \\(12\\,\\mathrm{V}\\) anschließen, ein \\(12\\)-V-Glühlämpchen aber schon?',t:'Elektronik: Diode bis Transistor',z:'Gleichrichter, Vorwiderstände und Schalttransistoren verstehen und rechnen.',
  i:['Halbleiter, PN-Übergang (ohne Rechnung)','Diode, Gleichrichter Einweg, B2, B6, Glättungskondensator','Z-Diode und LED mit Vorwiderstand, E12-Reihe','Transistor und MOSFET als Schalter, Freilaufdiode, Optokoppler','Dimmer: Phasenanschnitt und Phasenabschnitt, LED-Retrofits; Netzteile'],
  s:['led'],h:['Praxisblatt 2: nur der Abschnitt MOSFET als Schalter'],g:['LED-Vorwiderstand'],
  w:['Auf der Seite Vorwiderstände für 12 V und 24 V vorher ausrechnen','Rechentrainer: LED-Vorwiderstand']},
-{k:'Digital',t:'Zahlen und Logik',z:'Mit Dualzahlen rechnen und Logikfunktionen aus Wahrheitstabellen bauen.',
+{k:'Digital',f:'Mit \\(8\\) Schaltern lassen sich wie viele verschiedene Zustände einstellen? Und was bringt ein neunter?',t:'Zahlen und Logik',z:'Mit Dualzahlen rechnen und Logikfunktionen aus Wahrheitstabellen bauen.',
  i:['Dual, Hexadezimal, BCD; Bit und Byte','Auflösung eines A/D-Wandlers: \\(\\dfrac{U}{2^n}\\)','UND, ODER, NICHT, NAND, NOR, XOR mit Schaltzeichen','Wahrheitstabelle, Funktion, Schaltung; De Morgan','Logik als Kontaktplan'],
  s:['dual','logik'],h:['Praxisblatt 3: nur die Auflösung des A/D-Wandlers'],g:['Dualzahl'],
  w:['Dualzahlen-Spiel: 20 Treffer','Wechselschaltung im Flur als Wahrheitstabelle aufschreiben']},
-{k:'Steuerung',t:'Speichern, Steuern, Regeln',z:'Schützschaltungen als Logik lesen und SPS-Grundbegriffe kennen.',
+{k:'Steuerung',f:'Warum nimmt man für den Aus-Taster einen Öffner und keinen Schließer?',t:'Speichern, Steuern, Regeln',z:'Schützschaltungen als Logik lesen und SPS-Grundbegriffe kennen.',
  i:['Selbsthaltung, RS-Speicher, Vorrang','Zeitglieder und Zähler','Wendeschaltung, Verriegelung, Stern-Dreieck-Steuerung','SPS: Ein- und Ausgänge, Zyklus, FUP, KOP, ST; Öffner und Drahtbruchsicherheit','Steuern und Regeln, Zweipunktregler mit Hysterese; Bussysteme im Überblick'],
  s:['selbsthaltung','logik'],h:['Praxisblatt 1, Fall 4: Zweipunktregler'],g:['Dualzahl'],
  w:['Eine Schützschaltung aus dem Betrieb als Logikplan zeichnen','Auf der Seite ausprobieren, was bei beiden Tastern passiert']},
-{k:'Anwendung',t:'Energie im Gebäude',z:'Die Grundlagen an aktuellen Anlagen anwenden.',
+{k:'Anwendung',f:'Eine PV-Anlage erzeugt im Jahr mehr Strom, als das Haus braucht. Warum kommt trotzdem Strom aus dem Netz?',t:'Energie im Gebäude',z:'Die Grundlagen an aktuellen Anlagen anwenden.',
  i:['PV: kWp, Ertrag, Eigenverbrauch, Strangauslegung mit Kältefaktor','Wallbox, Lastmanagement, RCD-Typ','Wärmepumpe: Jahresarbeitszahl, Leistungsbedarf','Licht: \\(\\mathrm{lm}\\), \\(\\mathrm{lx}\\), Anzahl der Leuchten','Wärme: \\(Q = m \\cdot c \\cdot \\Delta\\vartheta\\), Aufheizzeit; Lastgang und Spitzenlast'],
  s:['spannungsfall','kompensation'],h:['Praxisblatt 1: Anwendungen aus Handwerk und Industrie'],g:['Energiekosten','Wirkungsgrad','Drehstrom'],
  w:['Eine Anlage aus dem eigenen Betrieb vorstellen: Zahlen mitbringen','Rechentrainer: gemischt']},
-{k:'Prüfung',t:'Fallaufgabe im Prüfungsstil',z:'Eine ganze Aufgabe in einem Durchgang lösen, Lücken nacharbeiten.',
+{k:'Prüfung',f:'Welche Rechnung aus den letzten 17 Samstagen traust du dir noch nicht zu? Genau mit der fängst du heute an.',t:'Fallaufgabe im Prüfungsstil',z:'Eine ganze Aufgabe in einem Durchgang lösen, Lücken nacharbeiten.',
  i:['Werkstatt versorgen: Motor \\(7{,}5\\,\\mathrm{kW}\\), Wallbox, PV-Anlage','Querschnitt, Spannungsfall, Abschaltbedingung, Kompensation in einem Durchgang','Rechenweg sauber dokumentieren: das Lösungsschema zählt','Puffer: Themen nacharbeiten, die noch nicht sitzen'],
  s:['spannungsfall','abschaltung','kompensation','training'],h:['Cheat-Sheets 1 bis 7'],g:null,
  w:['Bis zur Prüfung jede Woche zweimal 15 Minuten Rechentrainer','Alte Prüfungsaufgaben mit Zeitlimit rechnen']}
 ];
-const SPN={start:'Ohmscher Kreis oben',umstellen:'Formeln umstellen',schaltungen:'Reihe & parallel',spannungsfall:'Spannungsfall',kondensator:'Kondensator',sinus:'Sinus & Zeiger',kompensation:'Kompensation',drehstrom:'Drehstrom',abschaltung:'Abschaltbedingung',led:'LED',logik:'Logikgatter',selbsthaltung:'Selbsthaltung',dual:'Dualzahlen',training:'Rechentrainer'};
-const SPQ={};document.querySelectorAll('.mc').forEach((b,i)=>{const s=b.closest('section');if(s)SPQ[s.id]=i+1});
-let spDone=store.get('gET.spDone',[]),spSel=store.get('gET.spSel',0);
-if(!Array.isArray(spDone))spDone=[];if(!(spSel>=0&&spSel<SP.length))spSel=0;
-const spEsc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const spList=a=>'<ul class="sp-l">'+a.map(x=>`<li>${tx(x)}</li>`).join('')+'</ul>';
-const spDays=()=>{$('sp-days').innerHTML=SP.map((d,n)=>`<button type="button" role="tab" id="sp-t${n}" aria-controls="sp-d" aria-selected="${n===spSel}" tabindex="${n===spSel?0:-1}" class="${spDone.includes(n)?'done':''}" title="Samstag ${n+1}: ${spEsc(d.t)}" aria-label="Samstag ${n+1}: ${spEsc(d.t)}${spDone.includes(n)?', erledigt':''}"><b>${n+1}</b><span>${spEsc(d.k)}</span></button>`).join('');
-  const c=spDone.length;$('sp-c').textContent=`${c} von ${SP.length} Samstagen erledigt`;$('sp-bar').style.width=(c/SP.length*100).toFixed(1)+'%'};
-const spShow=()=>{const d=SP[spSel],n=spSel,done=spDone.includes(n);
-  const links=d.s.map(id=>`<a class="sp-a" href="#${id}">${spEsc(SPN[id]||id)}${SPQ[id]?` · Frage ${SPQ[id]}`:''}</a>`).join('');
-  const topics=d.g?d.g.join(', '):'alle Aufgaben';
-  $('sp-d').innerHTML=`<div class="sp-g"><div>
-  <span class="tag">Samstag ${n+1} von ${SP.length} · 8 UE</span><h3>${spEsc(d.t)}</h3><p><b>Ziel:</b> ${tx(d.z)}</p>
-  <h4>Inhalte</h4>${spList(d.i)}
-  <h4>Bis zum nächsten Samstag</h4><p class="note" style="margin-top:0">Zweimal 15 Minuten reichen, wenn du dranbleibst.</p>${spList(d.w)}</div>
-  <div><h4>Auf dieser Seite</h4><div class="sp-links">${links}</div>
-  <h4>Aus dem Handout</h4>${spList(d.h)}
-  <h4>Üben</h4><p>Rechentrainer mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
-  <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button><button class="btn" type="button" id="sp-ok" aria-pressed="${done}">${done?'Erledigt ✓':'Als erledigt markieren'}</button></div>
-  <div class="btns">${n?`<button class="btn" type="button" id="sp-prev">← Samstag ${n}</button>`:''}${n<SP.length-1?`<button class="btn" type="button" id="sp-next">Samstag ${n+2} →</button>`:''}</div></div></div>`;
-  $('sp-d').setAttribute('aria-labelledby','sp-t'+n)};
-const spPick=n=>{spSel=n;store.set('gET.spSel',n);spDays();spShow()};
-$('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)spPick([...b.parentNode.children].indexOf(b))});
-$('sp-days').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(spSel+k+SP.length)%SP.length;spPick(n);$('sp-t'+n).focus()});
-$('sp-d').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='sp-prev')spPick(spSel-1);else if(b.id==='sp-next')spPick(spSel+1);
-  else if(b.id==='sp-ok'){spDone=spDone.includes(spSel)?spDone.filter(x=>x!==spSel):[...spDone,spSel].sort((a,b)=>a-b);store.set('gET.spDone',spDone);spDays();spShow();$('sp-ok').focus()}
-  else if(b.id==='sp-go'){const d=SP[spSel];rtSetPool(d.g?d.g.map(t=>GEN.findIndex(f=>f().t===t)).filter(i=>i>=0):null,`Samstag ${spSel+1}: ${d.g?d.g.join(', '):'alle Themen'}`);
-    document.getElementById('training').scrollIntoView({behavior:RM?'auto':'smooth'});$('rt-in').focus({preventScroll:true})}});
-const rtSetPool=(pool,label)=>{rtPool=pool&&pool.length?pool:null;$('rt-pool').hidden=!rtPool;if(rtPool)$('rt-pool-t').textContent=label;rtLast=-1;rtNew()};
-$('rt-all').addEventListener('click',()=>rtSetPool(null));
-spDays();spShow();
 
 /* CODE-BEGIN (generated by tools/embed-code.py, edit web/code/ instead) */
 const CODE={
+"rechnen": {
+"t": "Python als Taschenrechner: wie der TR, nur mit Dezimalpunkt statt Komma",
+"py": "# Python als Taschenrechner: wie der TR, nur mit Dezimalpunkt statt Komma\nprint(230 / 16)          # teilen\nprint(2.5e-3 * 1000)     # 2,5 · 10^-3 mal 1000, das e ist die EXP-Taste\nprint(12 ** 2)           # hoch 2\nprint(round(230 / 0.26, 1))\n\n# Variablen merken sich Werte\nU = 230                  # Spannung in V\nI = 0.5                  # Strom in A\nR = U / I\nprint(\"R =\", R, \"Ohm\")",
+"out": "14.375\n2.5\n144\n884.6\nR = 460.0 Ohm",
+"guess": {
+"q": "Was kommt bei \\(230 / 16\\) heraus? Erst im Kopf überschlagen, dann eintippen.",
+"v": 14.375,
+"u": ""
+},
+"tasks": [
+{
+"a": "Ein Wasserkocher hat \\(R = 26{,}5\\,\\Omega\\) und hängt an \\(230\\,\\mathrm{V}\\). Rechne seinen Strom aus und speichere ihn in der Variablen I_kocher.",
+"c": "abs(I_kocher - 230 / 26.5) < 0.01",
+"h": [
+"Welche Formel verbindet U, R und I, und welche Größe ist gesucht?",
+"I_kocher = 230 / 26.5 und danach print(I_kocher)"
+]
+},
+{
+"a": "Schreibe \\(4{,}7\\,\\mathrm{k}\\Omega\\) mit der e-Schreibweise in Ohm und speichere den Wert in R_ohm.",
+"c": "R_ohm == 4700",
+"h": [
+"In welcher Einheit steht das k, und wie schreibt der Taschenrechner mal 1000?",
+"k heißt mal 1000, also 4.7e3"
+]
+}
+]
+},
 "umstellen": {
+"t": "Ohmsches Gesetz: eine Formel, nach jeder Größe umgestellt",
 "py": "# Ohmsches Gesetz: eine Formel, nach jeder Größe umgestellt\ndef spannung(R, I):\n    return R * I          # U = R · I\n\ndef widerstand(U, I):\n    return U / I          # R = U / I\n\ndef strom(U, R):\n    return U / R          # I = U / R\n\nprint(\"U =\", spannung(R=24, I=0.5), \"V\")\nprint(\"R =\", widerstand(U=12, I=0.5), \"Ohm\")\nprint(\"I =\", strom(U=12, R=24), \"A\")",
 "out": "U = 12.0 V\nR = 24.0 Ohm\nI = 0.5 A",
-"st": "(* Ohmsches Gesetz, nach dem Strom umgestellt: I = U / R *)\nFUNCTION Strom : REAL\nVAR_INPUT\n    U : REAL;   (* Spannung in V *)\n    R : REAL;   (* Widerstand in Ohm *)\nEND_VAR\n\nIF R > 0.0 THEN\n    Strom := U / R;\nELSE\n    Strom := 0.0;   (* nie durch null teilen: die SPS geht sonst in Stopp *)\nEND_IF;\nEND_FUNCTION"
+"st": "(* Ohmsches Gesetz, nach dem Strom umgestellt: I = U / R *)\nFUNCTION Strom : REAL\nVAR_INPUT\n    U : REAL;   (* Spannung in V *)\n    R : REAL;   (* Widerstand in Ohm *)\nEND_VAR\n\nIF R > 0.0 THEN\n    Strom := U / R;\nELSE\n    Strom := 0.0;   (* nie durch null teilen: die SPS geht sonst in Stopp *)\nEND_IF;\nEND_FUNCTION",
+"guess": {
+"q": "Welcher Strom fließt bei \\(U = 12\\,\\mathrm{V}\\) und \\(R = 24\\,\\Omega\\)?",
+"v": 0.5,
+"u": "A"
+},
+"tasks": [
+{
+"a": "Eine Lampe zieht \\(0{,}26\\,\\mathrm{A}\\) an \\(230\\,\\mathrm{V}\\). Rechne mit der Funktion widerstand ihren Widerstand aus und speichere ihn in R_lampe.",
+"c": "abs(R_lampe - 230 / 0.26) < 0.5",
+"h": [
+"Welche der drei Funktionen liefert einen Widerstand, und welche Werte braucht sie?",
+"R_lampe = widerstand(U=230, I=0.26)"
+]
+},
+{
+"a": "Schreibe eine eigene Funktion leistung(U, I) für \\(P = U \\cdot I\\) und rechne damit P = leistung(230, 0.26).",
+"c": "'leistung' in globals() and abs(leistung(10, 2) - 20) < 1e-9 and abs(P - 59.8) < 0.01",
+"h": [
+"Wie sieht die Funktion spannung aus? Was musst du für die Leistung ändern?",
+"Wie bei spannung: def leistung(U, I): und darunter eingerückt return U * I"
+]
+}
+]
+},
+"leistung": {
+"t": "Energiekosten: was kostet ein Heizlüfter im Jahr?",
+"py": "# Energiekosten: was kostet ein Heizlüfter im Jahr?\nP = 2.0           # Leistung in kW\nt = 3             # Stunden am Tag\ntage = 90         # Heiztage im Jahr\npreis = 0.35      # Euro je kWh (Beispielwert)\n\nW = P * t * tage  # Arbeit in kWh\nkosten = W * preis\nprint(f\"W = {W:.0f} kWh, Kosten = {kosten:.2f} Euro im Jahr\")\n\n# Standby: 5 W rund um die Uhr\nW_standby = 5 / 1000 * 24 * 365\nprint(f\"Standby: {W_standby:.1f} kWh = {W_standby * preis:.2f} Euro im Jahr\")",
+"out": "W = 540 kWh, Kosten = 189.00 Euro im Jahr\nStandby: 43.8 kWh = 15.33 Euro im Jahr",
+"guess": {
+"q": "Was kostet der Heizlüfter mit \\(2\\,\\mathrm{kW}\\), 3 Stunden an 90 Tagen, im Jahr?",
+"v": 189.0,
+"u": "€"
+},
+"tasks": [
+{
+"a": "Wie viele Stunden am Tag darf der Heizlüfter höchstens laufen, damit er nicht mehr als \\(150\\,\\text{€}\\) im Jahr kostet? Ändere t (ganze Stunden).",
+"c": "t == 2 and kosten <= 150",
+"h": [
+"Wie hängen die Kosten von t ab: doppelt so lange, doppelt so teuer?",
+"Probiere t = 2 und t = 3 und schau auf die Kosten."
+]
+},
+{
+"a": "Ein Motor gibt \\(4\\,\\mathrm{kW}\\) an der Welle ab, \\(\\eta = 0{,}85\\). Speichere die aufgenommene Leistung in kW in P_auf.",
+"c": "abs(P_auf - 4 / 0.85) < 1e-6",
+"h": [
+"Ist die aufgenommene Leistung größer oder kleiner als die abgegebene?",
+"Aufgenommen ist mehr als abgegeben: teilen durch eta."
+]
+},
+{
+"a": "Ein Motor dreht mit \\(1450\\,\\mathrm{min}^{-1}\\) bei \\(M = 26\\,\\mathrm{Nm}\\). Rechne \\(P = 2\\pi \\cdot n \\cdot M\\) in kW aus und speichere sie in P_welle. Vorsicht mit der Einheit von n!",
+"c": "abs(P_welle - 2 * 3.141592653589793 * 1450 / 60 * 26 / 1000) < 0.01",
+"h": [
+"In welcher Einheit erwartet \\(P = 2\\pi \\cdot n \\cdot M\\) die Drehzahl?",
+"n in 1/s: 1450 / 60. Und W in kW: durch 1000."
+]
+}
+]
 },
 "schaltungen": {
+"t": "Zwei Widerstände in Reihe und parallel",
 "py": "# Zwei Widerstände in Reihe und parallel\nU = 24       # Spannung in V\nR1 = 100     # Ohm\nR2 = 330     # Ohm\n\nR_reihe = R1 + R2\nR_parallel = R1 * R2 / (R1 + R2)\n\nprint(f\"Reihe:    R = {R_reihe} Ohm, I = {U / R_reihe * 1000:.1f} mA\")\nprint(f\"Parallel: R = {R_parallel:.1f} Ohm, I = {U / R_parallel * 1000:.1f} mA\")",
 "out": "Reihe:    R = 430 Ohm, I = 55.8 mA\nParallel: R = 76.7 Ohm, I = 312.7 mA",
-"st": "(* Ersatzwiderstand zweier Widerstände *)\nFUNCTION Parallel : REAL\nVAR_INPUT\n    R1 : REAL;   (* Ohm *)\n    R2 : REAL;   (* Ohm *)\nEND_VAR\n\nParallel := R1 * R2 / (R1 + R2);\nEND_FUNCTION\n\nPROGRAM Schaltung\nVAR\n    U : REAL := 24.0;\n    R_reihe, R_parallel, I_reihe : REAL;\nEND_VAR\n\nR_reihe := 100.0 + 330.0;                  (* 430 Ohm *)\nR_parallel := Parallel(R1 := 100.0, R2 := 330.0);\nI_reihe := U / R_reihe;                    (* 0,0558 A *)\nEND_PROGRAM"
+"st": "(* Ersatzwiderstand zweier Widerstände *)\nFUNCTION Parallel : REAL\nVAR_INPUT\n    R1 : REAL;   (* Ohm *)\n    R2 : REAL;   (* Ohm *)\nEND_VAR\n\nParallel := R1 * R2 / (R1 + R2);\nEND_FUNCTION\n\nPROGRAM Schaltung\nVAR\n    U : REAL := 24.0;\n    R_reihe, R_parallel, I_reihe : REAL;\nEND_VAR\n\nR_reihe := 100.0 + 330.0;                  (* 430 Ohm *)\nR_parallel := Parallel(R1 := 100.0, R2 := 330.0);\nI_reihe := U / R_reihe;                    (* 0,0558 A *)\nEND_PROGRAM",
+"guess": {
+"q": "Wie groß ist der Ersatzwiderstand von \\(100\\,\\Omega\\) parallel zu \\(330\\,\\Omega\\)? Mehr oder weniger als \\(100\\,\\Omega\\)?",
+"v": 76.7441860465,
+"u": "Ω"
+},
+"tasks": [
+{
+"a": "Welcher Widerstand \\(R_2\\) ergibt parallel zu \\(100\\,\\Omega\\) genau \\(75\\,\\Omega\\)? Ändere R2.",
+"c": "abs(R_parallel - 75) < 0.01",
+"h": [
+"Muss R2 größer oder kleiner werden, damit der Ersatzwiderstand sinkt?",
+"Probiere Werte zwischen 200 und 400 Ohm, oder stelle 1/R = 1/R1 + 1/R2 nach R2 um."
+]
+},
+{
+"a": "Ändere U so, dass in der Reihenschaltung genau \\(100\\,\\mathrm{mA}\\) fließen.",
+"c": "abs(U / R_reihe - 0.1) < 1e-6",
+"h": [
+"Welcher Widerstand liegt in der Reihenschaltung an, und was verlangt das Ohmsche Gesetz?",
+"U = R · I mit R = 430 Ohm."
+]
+}
+]
 },
 "spannungsfall": {
+"t": "Spannungsfall bei Wechselstrom und kleinster Querschnitt, der 3 % einhält",
 "py": "# Spannungsfall bei Wechselstrom und kleinster Querschnitt, der 3 % einhält\ngamma = 56        # Leitfähigkeit Kupfer in m/(Ohm·mm²)\nU_N = 230         # Netzspannung in V\nl = 25            # Leitungslänge in m\nI = 16            # Strom in A\ncos_phi = 1.0\n\ndef spannungsfall(A):\n    return 2 * l * I * cos_phi / (gamma * A)    # in V\n\nfor A in [1.5, 2.5, 4, 6, 10, 16, 25]:\n    dU = spannungsfall(A)\n    du = dU / U_N * 100                          # in Prozent\n    print(f\"{A:>4} mm²: {dU:5.2f} V = {du:4.2f} %\")\n    if du <= 3:\n        print(\"Kleinster Querschnitt mit höchstens 3 %:\", A, \"mm²\")\n        break",
 "out": " 1.5 mm²:  9.52 V = 4.14 %\n 2.5 mm²:  5.71 V = 2.48 %\nKleinster Querschnitt mit höchstens 3 %: 2.5 mm²",
-"st": "(* Spannungsfall bei Wechselstrom in V *)\nFUNCTION Spannungsfall : REAL\nVAR_INPUT\n    l : REAL;        (* Länge in m *)\n    I : REAL;        (* Strom in A *)\n    cosPhi : REAL;\n    A : REAL;        (* Querschnitt in mm² *)\nEND_VAR\nVAR CONSTANT\n    gamma : REAL := 56.0;   (* Kupfer *)\nEND_VAR\n\nSpannungsfall := 2.0 * l * I * cosPhi / (gamma * A);\nEND_FUNCTION\n\nPROGRAM Querschnitt\nVAR\n    Normquerschnitte : ARRAY[1..7] OF REAL := [1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0];\n    k : INT;\n    du : REAL;               (* Spannungsfall in Prozent *)\n    A_min : REAL;            (* 0, wenn kein Querschnitt reicht *)\nEND_VAR\n\nA_min := 0.0;     (* in jedem Zyklus neu, sonst bliebe der alte Wert stehen *)\nFOR k := 1 TO 7 DO\n    du := Spannungsfall(l := 25.0, I := 16.0, cosPhi := 1.0, A := Normquerschnitte[k]) / 230.0 * 100.0;\n    IF du <= 3.0 THEN\n        A_min := Normquerschnitte[k];      (* hier: 2,5 mm² *)\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_PROGRAM"
+"st": "(* Spannungsfall bei Wechselstrom in V *)\nFUNCTION Spannungsfall : REAL\nVAR_INPUT\n    l : REAL;        (* Länge in m *)\n    I : REAL;        (* Strom in A *)\n    cosPhi : REAL;\n    A : REAL;        (* Querschnitt in mm² *)\nEND_VAR\nVAR CONSTANT\n    gamma : REAL := 56.0;   (* Kupfer *)\nEND_VAR\n\nSpannungsfall := 2.0 * l * I * cosPhi / (gamma * A);\nEND_FUNCTION\n\nPROGRAM Querschnitt\nVAR\n    Normquerschnitte : ARRAY[1..7] OF REAL := [1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0];\n    k : INT;\n    du : REAL;               (* Spannungsfall in Prozent *)\n    A_min : REAL;            (* 0, wenn kein Querschnitt reicht *)\nEND_VAR\n\nA_min := 0.0;     (* in jedem Zyklus neu, sonst bliebe der alte Wert stehen *)\nFOR k := 1 TO 7 DO\n    du := Spannungsfall(l := 25.0, I := 16.0, cosPhi := 1.0, A := Normquerschnitte[k]) / 230.0 * 100.0;\n    IF du <= 3.0 THEN\n        A_min := Normquerschnitte[k];      (* hier: 2,5 mm² *)\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_PROGRAM",
+"guess": {
+"q": "Wie viel Prozent Spannungsfall hat \\(1{,}5\\,\\mathrm{mm}^2\\) bei \\(25\\,\\mathrm{m}\\) und \\(16\\,\\mathrm{A}\\)?",
+"v": 4.1407867495,
+"u": "%"
+},
+"tasks": [
+{
+"a": "Ab welchem Strom reicht \\(2{,}5\\,\\mathrm{mm}^2\\) nicht mehr, sodass erst \\(4\\,\\mathrm{mm}^2\\) die \\(3\\,\\%\\) einhält? Ändere I auf den kleinsten solchen Wert in ganzen Ampere.",
+"c": "I == 20 and A == 4",
+"h": [
+"Wächst der Spannungsfall mit dem Strom oder sinkt er?",
+"Erhöhe I in Schritten von \\(1\\,\\mathrm{A}\\) und schau, wann \\(4\\,\\mathrm{mm}^2\\) gewählt wird."
+]
+},
+{
+"a": "Wie lang darf die Leitung bei \\(16\\,\\mathrm{A}\\) höchstens sein, damit \\(1{,}5\\,\\mathrm{mm}^2\\) gerade noch reicht? Ändere l (ganze Meter).",
+"c": "l == 18 and A == 1.5",
+"h": [
+"Wächst der Spannungsfall mit der Länge, und wie schnell?",
+"Der Spannungsfall wächst mit der Länge. Bei \\(25\\,\\mathrm{m}\\) ist \\(1{,}5\\,\\mathrm{mm}^2\\) zu klein."
+]
+}
+]
 },
 "kondensator": {
-"py": "# Kondensator laden: Spannung nach 0 bis 5 Zeitkonstanten\nimport math\n\nU0 = 24           # Ladespannung in V\nR = 10_000        # Widerstand in Ohm (10 kOhm)\nC = 100e-6        # Kapazität in F (100 µF)\n\ntau = R * C       # Zeitkonstante in s\nprint(f\"tau = {tau:.2f} s\")\n\nfor n in range(6):\n    t = n * tau\n    u_C = U0 * (1 - math.exp(-t / tau))\n    print(f\"nach {n} tau: u_C = {u_C:5.2f} V = {u_C / U0 * 100:5.1f} %\")",
+"t": "Kondensator laden: Spannung nach 0 bis 5 Zeitkonstanten",
+"py": "# Kondensator laden: Spannung nach 0 bis 5 Zeitkonstanten\nimport math\n\nU0 = 24           # Ladespannung in V\nR = 10_000        # Widerstand in Ohm (10 kOhm)\nC = 100e-6        # Kapazität in F (100 µF)\n\ntau = R * C       # Zeitkonstante in s\nprint(f\"tau = {tau:.2f} s\")\n\nfor n in range(6):\n    t = n * tau\n    u_C = U0 * (1 - math.exp(-t / tau))\n    print(f\"nach {n} tau: u_C = {u_C:5.2f} V = {u_C / U0 * 100:5.1f} %\")\n\n# Ladekurve zeichnen (zeichne gibt es nur auf dieser Seite)\nzeiten = [k / 10 * tau for k in range(51)]\nspannungen = [U0 * (1 - math.exp(-t / tau)) for t in zeiten]\nzeichne(zeiten, spannungen, \"u_C in V über t in s\")",
 "out": "tau = 1.00 s\nnach 0 tau: u_C =  0.00 V =   0.0 %\nnach 1 tau: u_C = 15.17 V =  63.2 %\nnach 2 tau: u_C = 20.75 V =  86.5 %\nnach 3 tau: u_C = 22.81 V =  95.0 %\nnach 4 tau: u_C = 23.56 V =  98.2 %\nnach 5 tau: u_C = 23.84 V =  99.3 %",
-"st": "(* Kondensatorspannung beim Laden nach der Zeit t *)\nFUNCTION Kondensator_Laden : REAL\nVAR_INPUT\n    U0 : REAL;   (* Ladespannung in V *)\n    R : REAL;    (* Ohm *)\n    C : REAL;    (* F, also 100 µF = 100.0E-6 *)\n    t : REAL;    (* Zeit in s *)\nEND_VAR\nVAR\n    tau : REAL;\nEND_VAR\n\ntau := R * C;\nKondensator_Laden := U0 * (1.0 - EXP(-t / tau));\nEND_FUNCTION\n\n(* Aufruf: Kondensator_Laden(U0 := 24.0, R := 10000.0, C := 100.0E-6, t := 1.0) ergibt 15,17 V *)"
+"st": "(* Kondensatorspannung beim Laden nach der Zeit t *)\nFUNCTION Kondensator_Laden : REAL\nVAR_INPUT\n    U0 : REAL;   (* Ladespannung in V *)\n    R : REAL;    (* Ohm *)\n    C : REAL;    (* F, also 100 µF = 100.0E-6 *)\n    t : REAL;    (* Zeit in s *)\nEND_VAR\nVAR\n    tau : REAL;\nEND_VAR\n\ntau := R * C;\nKondensator_Laden := U0 * (1.0 - EXP(-t / tau));\nEND_FUNCTION\n\n(* Aufruf: Kondensator_Laden(U0 := 24.0, R := 10000.0, C := 100.0E-6, t := 1.0) ergibt 15,17 V *)",
+"guess": {
+"q": "Wie viel Prozent der Ladespannung hat der Kondensator nach einer Zeitkonstante erreicht?",
+"v": 63.2120558829,
+"u": "%"
+},
+"tasks": [
+{
+"a": "Ändere C so, dass die Zeitkonstante genau \\(0{,}47\\,\\mathrm{s}\\) beträgt.",
+"c": "abs(tau - 0.47) < 1e-9",
+"h": [
+"Von welchen beiden Größen hängt \\(\\tau\\) ab, und welche darfst du ändern?",
+"\\(\\tau = R \\cdot C\\), R bleibt 10 kOhm."
+]
+},
+{
+"a": "Lass die Schleife mit break stoppen, sobald der Kondensator über \\(98\\,\\%\\) geladen ist.",
+"c": "n == 4",
+"h": [
+"Welche Bedingung muss in der Schleife geprüft werden, und wo steht sie?",
+"In der Schleife, eingerückt: if u_C / U0 > 0.98: und darunter noch weiter eingerückt break"
+]
+}
+]
 },
 "sinus": {
-"py": "# Sinusspannung: Scheitelwert, Kreisfrequenz, Augenblickswert\nimport math\n\nU = 230           # Effektivwert in V\nf = 50            # Frequenz in Hz\n\nu_dach = U * math.sqrt(2)          # Scheitelwert\nomega = 2 * math.pi * f            # Kreisfrequenz in 1/s\nprint(f\"Scheitelwert {u_dach:.0f} V, omega = {omega:.1f} 1/s, T = {1 / f * 1000:.0f} ms\")\n\nfor t_ms in [0, 2.5, 5, 7.5, 12.5, 15]:\n    u = u_dach * math.sin(omega * t_ms / 1000)\n    print(f\"t = {t_ms:4} ms: u = {u:6.1f} V\")",
+"t": "Sinusspannung: Scheitelwert, Kreisfrequenz, Augenblickswert",
+"py": "# Sinusspannung: Scheitelwert, Kreisfrequenz, Augenblickswert\nimport math\n\nU = 230           # Effektivwert in V\nf = 50            # Frequenz in Hz\n\nu_dach = U * math.sqrt(2)          # Scheitelwert\nomega = 2 * math.pi * f            # Kreisfrequenz in 1/s\nprint(f\"Scheitelwert {u_dach:.0f} V, omega = {omega:.1f} 1/s, T = {1 / f * 1000:.0f} ms\")\n\nfor t_ms in [0, 2.5, 5, 7.5, 12.5, 15]:\n    u = u_dach * math.sin(omega * t_ms / 1000)\n    print(f\"t = {t_ms:4} ms: u = {u:6.1f} V\")\n\n# eine Periode zeichnen (zeichne gibt es nur auf dieser Seite)\nzeiten = [k / 2 for k in range(41)]\nzeichne(zeiten, [u_dach * math.sin(omega * t / 1000) for t in zeiten], \"u in V über t in ms\")",
 "out": "Scheitelwert 325 V, omega = 314.2 1/s, T = 20 ms\nt =    0 ms: u =    0.0 V\nt =  2.5 ms: u =  230.0 V\nt =    5 ms: u =  325.3 V\nt =  7.5 ms: u =  230.0 V\nt = 12.5 ms: u = -230.0 V\nt =   15 ms: u = -325.3 V",
-"st": "(* Augenblickswert einer Sinusspannung *)\nFUNCTION Augenblickswert : REAL\nVAR_INPUT\n    U : REAL;      (* Effektivwert in V *)\n    f : REAL;      (* Frequenz in Hz *)\n    t : REAL;      (* Zeit in s *)\nEND_VAR\nVAR CONSTANT\n    PI : REAL := 3.14159265;\nEND_VAR\n\nAugenblickswert := U * SQRT(2.0) * SIN(2.0 * PI * f * t);\nEND_FUNCTION\n\n(* Augenblickswert(U := 230.0, f := 50.0, t := 0.0025) ergibt 230 V *)"
+"st": "(* Augenblickswert einer Sinusspannung *)\nFUNCTION Augenblickswert : REAL\nVAR_INPUT\n    U : REAL;      (* Effektivwert in V *)\n    f : REAL;      (* Frequenz in Hz *)\n    t : REAL;      (* Zeit in s *)\nEND_VAR\nVAR CONSTANT\n    PI : REAL := 3.14159265;\nEND_VAR\n\nAugenblickswert := U * SQRT(2.0) * SIN(2.0 * PI * f * t);\nEND_FUNCTION\n\n(* Augenblickswert(U := 230.0, f := 50.0, t := 0.0025) ergibt 230 V *)",
+"guess": {
+"q": "Wie groß ist der Scheitelwert der \\(230\\,\\mathrm{V}\\)-Netzspannung?",
+"v": 325.2691193458,
+"u": "V"
 },
-"kompensation": {
-"py": "# Blindleistungskompensation und Kondensator je Strang im Dreieck\nimport math\n\nP = 10.0                  # Wirkleistung in kW\ncos1, cos2 = 0.70, 0.95   # vorher, nachher\nU, f = 400, 50            # Außenleiterspannung in V, Frequenz in Hz\n\ntan1 = math.tan(math.acos(cos1))\ntan2 = math.tan(math.acos(cos2))\nQ_C = P * (tan1 - tan2)                                   # in kvar\n\nC_dreieck = Q_C * 1000 / (3 * 2 * math.pi * f * U**2)     # in F\nprint(f\"tan phi1 = {tan1:.3f}, tan phi2 = {tan2:.3f}\")\nprint(f\"Q_C = {Q_C:.2f} kvar\")\nprint(f\"C je Strang im Dreieck = {C_dreieck * 1e6:.1f} µF\")",
-"out": "tan phi1 = 1.020, tan phi2 = 0.329\nQ_C = 6.92 kvar\nC je Strang im Dreieck = 45.9 µF",
-"st": "(* Kompensation: nötige Blindleistung und Kondensator je Strang im Dreieck *)\nFUNCTION_BLOCK Kompensation\nVAR_INPUT\n    P : REAL;          (* Wirkleistung in kW *)\n    cosPhi1 : REAL;    (* vorher *)\n    cosPhi2 : REAL;    (* Ziel *)\n    U : REAL := 400.0; (* Außenleiterspannung in V *)\n    f : REAL := 50.0;  (* Hz *)\nEND_VAR\nVAR_OUTPUT\n    Q_C : REAL;        (* kvar *)\n    C_Dreieck : REAL;  (* F je Strang *)\nEND_VAR\nVAR CONSTANT\n    PI : REAL := 3.14159265;\nEND_VAR\n\nQ_C := P * (TAN(ACOS(cosPhi1)) - TAN(ACOS(cosPhi2)));\nC_Dreieck := Q_C * 1000.0 / (3.0 * 2.0 * PI * f * U * U);\nEND_FUNCTION_BLOCK\n\n(* P := 10.0, cosPhi1 := 0.70, cosPhi2 := 0.95 ergibt Q_C = 6,92 kvar und C = 45,9 µF *)"
+"tasks": [
+{
+"a": "Bei welcher Frequenz dauert eine Periode genau \\(10\\,\\mathrm{ms}\\)? Ändere f.",
+"c": "f == 100",
+"h": [
+"Wie hängen Periodendauer und Frequenz zusammen?",
+"\\(T = \\dfrac{1}{f}\\)"
+]
+},
+{
+"a": "Welcher Effektivwert gehört zu einem Scheitelwert von \\(400\\,\\mathrm{V}\\)? Ändere U (ganze Volt), bis u_dach auf \\(1\\,\\mathrm{V}\\) genau stimmt.",
+"c": "abs(u_dach - 400) < 1",
+"h": [
+"Wie kommst du vom Effektivwert zum Scheitelwert, und wie zurück?",
+"Scheitelwert durch Wurzel 2."
+]
+}
+]
 },
 "drehstrom": {
+"t": "Drei Heizwiderstände an 400 V: Stern und Dreieck",
 "py": "# Drei Heizwiderstände an 400 V: Stern und Dreieck\nimport math\n\nU = 400           # Außenleiterspannung in V\nR = 53            # Widerstand je Strang in Ohm\n\nU_str_stern = U / math.sqrt(3)       # Strangspannung im Stern\nP_stern = 3 * U_str_stern**2 / R\nP_dreieck = 3 * U**2 / R              # im Dreieck liegt jeder Strang an 400 V\n\nprint(f\"Stern:   U_Str = {U_str_stern:.0f} V, P = {P_stern / 1000:.2f} kW\")\nprint(f\"Dreieck: U_Str = {U} V, P = {P_dreieck / 1000:.2f} kW\")\nprint(f\"Verhältnis: {P_dreieck / P_stern:.1f}\")",
 "out": "Stern:   U_Str = 231 V, P = 3.02 kW\nDreieck: U_Str = 400 V, P = 9.06 kW\nVerhältnis: 3.0",
-"st": "(* Leistung dreier gleicher Widerstände an 400 V *)\nFUNCTION Leistung_Drehstrom : REAL     (* Ergebnis in W *)\nVAR_INPUT\n    U : REAL;          (* Außenleiterspannung in V *)\n    R : REAL;          (* Widerstand je Strang in Ohm *)\n    Dreieck : BOOL;    (* TRUE = Dreieck, FALSE = Stern *)\nEND_VAR\nVAR\n    U_Str : REAL;\nEND_VAR\n\nIF Dreieck THEN\n    U_Str := U;                (* jeder Strang liegt an 400 V *)\nELSE\n    U_Str := U / SQRT(3.0);    (* 231 V *)\nEND_IF;\nLeistung_Drehstrom := 3.0 * U_Str * U_Str / R;\nEND_FUNCTION\n\n(* R := 53.0: Stern 3,02 kW, Dreieck 9,06 kW *)"
+"st": "(* Leistung dreier gleicher Widerstände an 400 V *)\nFUNCTION Leistung_Drehstrom : REAL     (* Ergebnis in W *)\nVAR_INPUT\n    U : REAL;          (* Außenleiterspannung in V *)\n    R : REAL;          (* Widerstand je Strang in Ohm *)\n    Dreieck : BOOL;    (* TRUE = Dreieck, FALSE = Stern *)\nEND_VAR\nVAR\n    U_Str : REAL;\nEND_VAR\n\nIF Dreieck THEN\n    U_Str := U;                (* jeder Strang liegt an 400 V *)\nELSE\n    U_Str := U / SQRT(3.0);    (* 231 V *)\nEND_IF;\nLeistung_Drehstrom := 3.0 * U_Str * U_Str / R;\nEND_FUNCTION\n\n(* R := 53.0: Stern 3,02 kW, Dreieck 9,06 kW *)",
+"guess": {
+"q": "Wie viel Mal so viel Leistung geben die Widerstände im Dreieck ab wie im Stern?",
+"v": 3.0,
+"u": ""
+},
+"tasks": [
+{
+"a": "Welcher Strangwiderstand ergibt im Dreieck genau \\(6\\,\\mathrm{kW}\\)? Ändere R.",
+"c": "abs(P_dreieck - 6000) < 1",
+"h": [
+"Steigt die Leistung, wenn R größer wird, oder sinkt sie?",
+"Im Dreieck: \\(P = 3 \\cdot \\dfrac{U^2}{R}\\)"
+]
+},
+{
+"a": "Rechne den Leiterstrom im Dreieck aus und speichere ihn in I_dreieck: Strangstrom mal Wurzel 3.",
+"c": "abs(I_dreieck - math.sqrt(3) * U / R) < 1e-6",
+"h": [
+"Welcher Strom fließt durch einen Strang im Dreieck, und wie verhält sich der Leiterstrom dazu?",
+"Strangstrom im Dreieck: U / R"
+]
+}
+]
+},
+"kompensation": {
+"t": "Blindleistungskompensation und Kondensator je Strang im Dreieck",
+"py": "# Blindleistungskompensation und Kondensator je Strang im Dreieck\nimport math\n\nP = 10.0                  # Wirkleistung in kW\ncos1, cos2 = 0.70, 0.95   # vorher, nachher\nU, f = 400, 50            # Außenleiterspannung in V, Frequenz in Hz\n\ntan1 = math.tan(math.acos(cos1))\ntan2 = math.tan(math.acos(cos2))\nQ_C = P * (tan1 - tan2)                                   # in kvar\n\nC_dreieck = Q_C * 1000 / (3 * 2 * math.pi * f * U**2)     # in F\nprint(f\"tan phi1 = {tan1:.3f}, tan phi2 = {tan2:.3f}\")\nprint(f\"Q_C = {Q_C:.2f} kvar\")\nprint(f\"C je Strang im Dreieck = {C_dreieck * 1e6:.1f} µF\")",
+"out": "tan phi1 = 1.020, tan phi2 = 0.329\nQ_C = 6.92 kvar\nC je Strang im Dreieck = 45.9 µF",
+"st": "(* Kompensation: nötige Blindleistung und Kondensator je Strang im Dreieck *)\nFUNCTION_BLOCK Kompensation\nVAR_INPUT\n    P : REAL;          (* Wirkleistung in kW *)\n    cosPhi1 : REAL;    (* vorher *)\n    cosPhi2 : REAL;    (* Ziel *)\n    U : REAL := 400.0; (* Außenleiterspannung in V *)\n    f : REAL := 50.0;  (* Hz *)\nEND_VAR\nVAR_OUTPUT\n    Q_C : REAL;        (* kvar *)\n    C_Dreieck : REAL;  (* F je Strang *)\nEND_VAR\nVAR CONSTANT\n    PI : REAL := 3.14159265;\nEND_VAR\n\nQ_C := P * (TAN(ACOS(cosPhi1)) - TAN(ACOS(cosPhi2)));\nC_Dreieck := Q_C * 1000.0 / (3.0 * 2.0 * PI * f * U * U);\nEND_FUNCTION_BLOCK\n\n(* P := 10.0, cosPhi1 := 0.70, cosPhi2 := 0.95 ergibt Q_C = 6,92 kvar und C = 45,9 µF *)",
+"guess": {
+"q": "Wie viel Blindleistung braucht man, um \\(10\\,\\mathrm{kW}\\) von \\(\\cos\\varphi = 0{,}70\\) auf \\(0{,}95\\) zu bringen?",
+"v": 6.9151995604,
+"u": "kvar"
+},
+"tasks": [
+{
+"a": "Ein Motor mit \\(P = 15\\,\\mathrm{kW}\\) und \\(\\cos\\varphi = 0{,}75\\) soll auf \\(0{,}95\\) kompensiert werden. Ändere die Werte.",
+"c": "P == 15 and cos1 == 0.75 and cos2 == 0.95",
+"h": [
+"Welche Zeilen enthalten Leistung und Leistungsfaktor?",
+"Zwei Zeilen ändern: P und cos1."
+]
+},
+{
+"a": "Im Stern braucht jeder Kondensator die dreifache Kapazität. Speichere sie in C_stern.",
+"c": "abs(C_stern - 3 * C_dreieck) < 1e-12",
+"h": [
+"Wie verhalten sich die Kapazitäten im Stern und im Dreieck bei gleicher Blindleistung?",
+"C_stern = 3 * C_dreieck und mit print in µF ausgeben."
+]
+}
+]
+},
+"motor": {
+"t": "Typenschild eines Drehstrommotors auswerten",
+"py": "# Typenschild eines Drehstrommotors auswerten\nimport math\n\nP_welle = 7.5     # Bemessungsleistung an der Welle in kW\nU = 400           # Außenleiterspannung in V\ncos_phi = 0.84\neta = 0.89\nn = 1455          # Drehzahl in 1/min, wie auf dem Typenschild\nf = 50            # Netzfrequenz in Hz\n\nP_auf = P_welle / eta                                   # aufgenommene Leistung in kW\nI = P_auf * 1000 / (math.sqrt(3) * U * cos_phi)\nprint(f\"aufgenommen {P_auf:.2f} kW, Strom {I:.1f} A\")\n\np = int(60 * f / n)             # Polpaarzahl: n liegt knapp unter n_s\nn_s = 60 * f / p                # synchrone Drehzahl in 1/min\ns = (n_s - n) / n_s * 100       # Schlupf in Prozent\nprint(f\"p = {p}, n_s = {n_s:.0f} 1/min, Schlupf {s:.1f} %\")\n\nM = P_welle * 1000 / (2 * math.pi * n / 60)             # n in 1/s umrechnen!\nprint(f\"Drehmoment {M:.1f} Nm\")",
+"out": "aufgenommen 8.43 kW, Strom 14.5 A\np = 2, n_s = 1500 1/min, Schlupf 3.0 %\nDrehmoment 49.2 Nm",
+"guess": {
+"q": "Welchen Strom nimmt der \\(7{,}5\\,\\mathrm{kW}\\)-Motor an \\(400\\,\\mathrm{V}\\) ungefähr auf?",
+"v": 14.4800930274,
+"u": "A"
+},
+"tasks": [
+{
+"a": "Direkt eingeschaltet zieht der Motor etwa das 7-Fache des Bemessungsstroms. Speichere den Anlaufstrom in I_anlauf und den beim Stern-Dreieck-Anlauf (ein Drittel davon) in I_stern.",
+"c": "abs(I_anlauf - 7 * I) < 1e-6 and abs(I_stern - 7 * I / 3) < 1e-6",
+"h": [
+"Welcher Strom ist schon ausgerechnet, und wie oft größer ist der Anlaufstrom?",
+"I hat das Programm schon ausgerechnet."
+]
+},
+{
+"a": "Ein anderes Typenschild: \\(2{,}2\\,\\mathrm{kW}\\), \\(\\cos\\varphi = 0{,}81\\), \\(\\eta = 0{,}83\\), \\(2880\\,\\mathrm{min}^{-1}\\). Trage die Werte ein. Wie viele Polpaare hat er?",
+"c": "P_welle == 2.2 and cos_phi == 0.81 and eta == 0.83 and n == 2880 and p == 1",
+"h": [
+"Welche Werte vom Typenschild stehen oben im Code?",
+"Vier Zeilen oben ändern, das Programm rechnet p selbst."
+]
+}
+]
+},
+"bemessen": {
+"t": "Drehstromleitung: Betriebsstrom und Spannungsfall mit Wurzel 3",
+"py": "# Drehstromleitung: Betriebsstrom und Spannungsfall mit Wurzel 3\nimport math\n\nP = 11.0          # Leistung in kW (Durchlauferhitzer, cos phi = 1)\nU = 400           # Außenleiterspannung in V\nl = 50            # Leitungslänge in m\ncos_phi = 1.0\ngamma = 56        # Kupfer\n\nI_b = P * 1000 / (math.sqrt(3) * U * cos_phi)\nprint(f\"I_b = {I_b:.1f} A\")\n\nLS = [10, 13, 16, 20, 25, 32, 40, 50, 63]    # Nennströme von LS-Schaltern in A\n\nfor A in [1.5, 2.5, 4, 6, 10]:\n    dU = math.sqrt(3) * l * I_b * cos_phi / (gamma * A)\n    du = dU / U * 100\n    print(f\"{A:>4} mm²: {dU:5.2f} V = {du:4.2f} %\")\n    if du <= 3:\n        break\nprint(\"Spannungsfall reicht ab\", A, \"mm². Strombelastbarkeit mit dem Tabellenbuch prüfen!\")",
+"out": "I_b = 15.9 A\n 1.5 mm²: 16.37 V = 4.09 %\n 2.5 mm²:  9.82 V = 2.46 %\nSpannungsfall reicht ab 2.5 mm². Strombelastbarkeit mit dem Tabellenbuch prüfen!",
+"guess": {
+"q": "Wie groß ist der Betriebsstrom des \\(11\\,\\mathrm{kW}\\)-Durchlauferhitzers an \\(400\\,\\mathrm{V}\\)?",
+"v": 15.8771324027,
+"u": "A"
+},
+"tasks": [
+{
+"a": "Wie lang darf die Leitung höchstens sein, damit \\(2{,}5\\,\\mathrm{mm}^2\\) beim Spannungsfall gerade noch reicht? Ändere l (ganze Meter).",
+"c": "l == 61 and A == 2.5",
+"h": [
+"Wird der Spannungsfall mit wachsender Länge größer oder kleiner?",
+"Erhöhe l, bis das Programm \\(4\\,\\mathrm{mm}^2\\) wählt, und geh einen Meter zurück."
+]
+},
+{
+"a": "Suche aus der Liste LS den kleinsten Nennstrom mit \\(I_\\mathrm{n} \\ge I_\\mathrm{b}\\) und speichere ihn in I_n. Am besten mit einer Schleife oder next(...).",
+"c": "I_n == 16",
+"h": [
+"Wie findest du in einer Liste den ersten Wert, der groß genug ist?",
+"for x in LS: und darin if x >= I_b: I_n = x und break"
+]
+}
+]
 },
 "abschaltung": {
+"t": "Abschaltbedingung im TN-System prüfen, mit der 2/3-Regel für den Messwert",
 "py": "# Abschaltbedingung im TN-System prüfen, mit der 2/3-Regel für den Messwert\nimport math\n\nU0 = 230          # Spannung gegen Erde in V\nI_n = 16          # Nennstrom des LS in A\nfaktor = 5        # Typ B: 5 · I_n, Typ C: 10 · I_n\nA = 2.5           # Querschnitt in mm²\nl = 40            # Leitungslänge in m\nZ_V = 0.30        # Impedanz bis zum Verteiler in Ohm\ngamma = 56        # Kupfer\n\nI_a = faktor * I_n\nZ_max = U0 / I_a\nZ_mess_max = math.floor(2 / 3 * Z_max * 100) / 100   # abrunden: sichere Seite\nZ_S = Z_V + 2 * l / (gamma * A)                       # Leiter kalt, wie gemessen\n\nprint(f\"Z_S = {Z_S:.3f} Ohm, gemessen zulässig {Z_mess_max:.2f} Ohm\")\nprint(\"Messung besteht\" if Z_S <= Z_mess_max else \"Messung fällt durch\")\n\nif Z_V < Z_mess_max:\n    l_max = math.floor((Z_mess_max - Z_V) * gamma * A / 2)\n    print(f\"größte Länge: {l_max} m\")\nelse:\n    print(\"größte Länge: keine, schon Z_V ist zu groß\")",
 "out": "Z_S = 0.871 Ohm, gemessen zulässig 1.91 Ohm\nMessung besteht\ngrößte Länge: 112 m",
-"st": "(* Abschaltbedingung im TN-System: besteht die Messung? *)\nFUNCTION_BLOCK Abschaltung\nVAR_INPUT\n    I_n : REAL;        (* Nennstrom des LS in A *)\n    Faktor : REAL;     (* Typ B: 5.0, Typ C: 10.0 *)\n    A : REAL;          (* Querschnitt in mm² *)\n    l : REAL;          (* Länge in m *)\n    Z_V : REAL;        (* Impedanz bis zum Verteiler in Ohm *)\nEND_VAR\nVAR_OUTPUT\n    Z_S : REAL;            (* Ohm, Leiter kalt *)\n    Z_mess_max : REAL;     (* zulässiger Messwert in Ohm *)\n    besteht : BOOL;\n    l_max : REAL;          (* m *)\nEND_VAR\nVAR CONSTANT\n    U0 : REAL := 230.0;\n    gamma : REAL := 56.0;\nEND_VAR\n\nZ_S := Z_V + 2.0 * l / (gamma * A);\n(* 2/3-Regel, auf 0,01 Ohm abgerundet *)\nZ_mess_max := DINT_TO_REAL(TRUNC(2.0 / 3.0 * U0 / (Faktor * I_n) * 100.0)) / 100.0;\nbesteht := Z_S <= Z_mess_max;\nIF Z_V < Z_mess_max THEN\n    l_max := DINT_TO_REAL(TRUNC((Z_mess_max - Z_V) * gamma * A / 2.0));\nELSE\n    l_max := 0.0;      (* keine Länge reicht, schon Z_V ist zu groß *)\nEND_IF;\nEND_FUNCTION_BLOCK\n\n(* B16, 2,5 mm², 40 m, Z_V 0,30 Ohm: Z_S = 0,871 Ohm, besteht, l_max = 112 m *)"
+"st": "(* Abschaltbedingung im TN-System: besteht die Messung? *)\nFUNCTION_BLOCK Abschaltung\nVAR_INPUT\n    I_n : REAL;        (* Nennstrom des LS in A *)\n    Faktor : REAL;     (* Typ B: 5.0, Typ C: 10.0 *)\n    A : REAL;          (* Querschnitt in mm² *)\n    l : REAL;          (* Länge in m *)\n    Z_V : REAL;        (* Impedanz bis zum Verteiler in Ohm *)\nEND_VAR\nVAR_OUTPUT\n    Z_S : REAL;            (* Ohm, Leiter kalt *)\n    Z_mess_max : REAL;     (* zulässiger Messwert in Ohm *)\n    besteht : BOOL;\n    l_max : REAL;          (* m *)\nEND_VAR\nVAR CONSTANT\n    U0 : REAL := 230.0;\n    gamma : REAL := 56.0;\nEND_VAR\n\nZ_S := Z_V + 2.0 * l / (gamma * A);\n(* 2/3-Regel, auf 0,01 Ohm abgerundet *)\nZ_mess_max := DINT_TO_REAL(TRUNC(2.0 / 3.0 * U0 / (Faktor * I_n) * 100.0)) / 100.0;\nbesteht := Z_S <= Z_mess_max;\nIF Z_V < Z_mess_max THEN\n    l_max := DINT_TO_REAL(TRUNC((Z_mess_max - Z_V) * gamma * A / 2.0));\nELSE\n    l_max := 0.0;      (* keine Länge reicht, schon Z_V ist zu groß *)\nEND_IF;\nEND_FUNCTION_BLOCK\n\n(* B16, 2,5 mm², 40 m, Z_V 0,30 Ohm: Z_S = 0,871 Ohm, besteht, l_max = 112 m *)",
+"guess": {
+"q": "Wie groß darf die gemessene Schleifenimpedanz bei B16 höchstens sein?",
+"v": 1.91,
+"u": "Ω"
+},
+"tasks": [
+{
+"a": "Ein C16 statt B16: Wie lang darf die Leitung jetzt höchstens sein? Stelle faktor auf Typ C und l auf die größte Länge, bei der die Messung noch besteht.",
+"c": "faktor == 10 and l == 45 and Z_S <= Z_mess_max",
+"h": [
+"Bei welchem Vielfachen von \\(I_\\mathrm{n}\\) löst Typ C sicher aus?",
+"Typ C löst erst beim 10-Fachen aus. Das Programm zeigt dir die größte Länge an."
+]
+},
+{
+"a": "Bei welcher Impedanz \\(Z_\\mathrm{V}\\) bis zum Verteiler fällt die Messung mit B16 und \\(40\\,\\mathrm{m}\\) gerade durch? Ändere Z_V in Schritten von \\(0{,}01\\,\\Omega\\).",
+"c": "faktor == 5 and l == 40 and Z_S > Z_mess_max and Z_S - 0.01 <= Z_mess_max",
+"h": [
+"Wie groß ist die Impedanz der Leitung allein, ohne \\(Z_\\mathrm{V}\\)?",
+"Die Leitung allein hat etwa \\(0{,}57\\,\\Omega\\). Zulässig sind \\(1{,}91\\,\\Omega\\)."
+]
+}
+]
+},
+"messen": {
+"t": "4–20 mA: Messwert in die Temperatur umrechnen",
+"py": "# 4–20 mA: Messwert in die Temperatur umrechnen\nT_min, T_max = -50, 150       # Messbereich des Pt100-Messumformers in °C\n\ndef temperatur(I_mA):\n    return T_min + (I_mA - 4) / 16 * (T_max - T_min)\n\nfor I in [4, 8, 12, 20]:\n    print(f\"{I:5.1f} mA -> {temperatur(I):6.1f} °C\")\n\nI = 0.0                       # so sieht ein Drahtbruch aus\nif I < 3.6:\n    print(f\"{I} mA: Drahtbruch oder Fühler defekt!\")",
+"out": "  4.0 mA ->  -50.0 °C\n  8.0 mA ->    0.0 °C\n 12.0 mA ->   50.0 °C\n 20.0 mA ->  150.0 °C\n0.0 mA: Drahtbruch oder Fühler defekt!",
+"guess": {
+"q": "Welche Temperatur zeigt der Messumformer bei \\(12\\,\\mathrm{mA}\\) an?",
+"v": 50.0,
+"u": "°C"
+},
+"tasks": [
+{
+"a": "Ein Drucksensor mit \\(0\\) bis \\(10\\,\\mathrm{bar}\\) liefert \\(13{,}6\\,\\mathrm{mA}\\). Speichere den Druck in bar in druck.",
+"c": "abs(druck - 6) < 1e-6",
+"h": [
+"Wie lautet die Formel der Temperatur, wenn der Bereich bei 0 beginnt und bei 10 endet?",
+"Gleiche Formel wie bei der Temperatur, nur mit 0 und 10 statt -50 und 150."
+]
+},
+{
+"a": "Schreibe die Umkehrung: eine Funktion strom(T), die zur Temperatur den Strom in mA liefert. Bei \\(25\\,{}^\\circ\\mathrm{C}\\) müssen \\(10\\,\\mathrm{mA}\\) herauskommen.",
+"c": "'strom' in globals() and abs(strom(25) - 10) < 1e-6 and abs(strom(-50) - 4) < 1e-6",
+"h": [
+"Welche Rechenschritte von temperatur musst du rückwärts gehen?",
+"Die Formel von temperatur nach I_mA umstellen."
+]
+}
+]
 },
 "led": {
+"t": "Vorwiderstand einer LED, aufgerundet auf die E12-Reihe",
 "py": "# Vorwiderstand einer LED, aufgerundet auf die E12-Reihe\nimport math\n\nU_B = 12          # Betriebsspannung in V\nU_F = 1.9         # Flussspannung rote LED in V\nI_F = 0.010       # gewünschter Strom in A (10 mA)\n\nR = (U_B - U_F) / I_F\n\nE12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2]\ndekade = 10 ** math.floor(math.log10(R))\nR_E12 = next((w * dekade for w in E12 if w * dekade >= R * 0.9999), 10 * dekade)\n\nI = (U_B - U_F) / R_E12\nP = I**2 * R_E12\nprint(f\"R berechnet {R:.0f} Ohm, gewählt {R_E12:.0f} Ohm\")\nprint(f\"Strom dann {I * 1000:.1f} mA, Leistung im Widerstand {P * 1000:.0f} mW\")",
 "out": "R berechnet 1010 Ohm, gewählt 1200 Ohm\nStrom dann 8.4 mA, Leistung im Widerstand 85 mW",
-"st": "(* Vorwiderstand einer LED, aufgerundet auf die E12-Reihe *)\nFUNCTION LED_Vorwiderstand : REAL      (* Ohm *)\nVAR_INPUT\n    U_B : REAL;    (* Betriebsspannung in V *)\n    U_F : REAL;    (* Flussspannung in V *)\n    I_F : REAL;    (* Strom in A *)\nEND_VAR\nVAR\n    E12 : ARRAY[1..12] OF REAL := [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];\n    R, Dekade : REAL;\n    k : INT;\nEND_VAR\n\nR := (U_B - U_F) / I_F;\n(* TRUNC schneidet ab, das ist erst ab R >= 1 Ohm dasselbe wie Abrunden; LED-Vorwiderstände liegen immer darüber *)\nDekade := EXPT(10.0, DINT_TO_REAL(TRUNC(LOG(R))));\nLED_Vorwiderstand := 10.0 * Dekade;            (* falls kein Wert der Dekade reicht *)\nFOR k := 1 TO 12 DO\n    IF E12[k] * Dekade >= R * 0.9999 THEN\n        LED_Vorwiderstand := E12[k] * Dekade;\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_FUNCTION\n\n(* LED_Vorwiderstand(U_B := 12.0, U_F := 1.9, I_F := 0.010) ergibt 1200 Ohm *)"
+"st": "(* Vorwiderstand einer LED, aufgerundet auf die E12-Reihe *)\nFUNCTION LED_Vorwiderstand : REAL      (* Ohm *)\nVAR_INPUT\n    U_B : REAL;    (* Betriebsspannung in V *)\n    U_F : REAL;    (* Flussspannung in V *)\n    I_F : REAL;    (* Strom in A *)\nEND_VAR\nVAR\n    E12 : ARRAY[1..12] OF REAL := [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];\n    R, Dekade : REAL;\n    k : INT;\nEND_VAR\n\nR := (U_B - U_F) / I_F;\n(* TRUNC schneidet ab, das ist erst ab R >= 1 Ohm dasselbe wie Abrunden; LED-Vorwiderstände liegen immer darüber *)\nDekade := EXPT(10.0, DINT_TO_REAL(TRUNC(LOG(R))));\nLED_Vorwiderstand := 10.0 * Dekade;            (* falls kein Wert der Dekade reicht *)\nFOR k := 1 TO 12 DO\n    IF E12[k] * Dekade >= R * 0.9999 THEN\n        LED_Vorwiderstand := E12[k] * Dekade;\n        EXIT;\n    END_IF;\nEND_FOR;\nEND_FUNCTION\n\n(* LED_Vorwiderstand(U_B := 12.0, U_F := 1.9, I_F := 0.010) ergibt 1200 Ohm *)",
+"guess": {
+"q": "Welchen Vorwiderstand braucht die rote LED an \\(12\\,\\mathrm{V}\\) bei \\(10\\,\\mathrm{mA}\\), vor dem Runden auf die E12-Reihe?",
+"v": 1010.0,
+"u": "Ω"
 },
-"logik": {
-"py": "# Wahrheitstabelle für zwei Eingänge\nprint(\" A  B | UND  ODER  XOR  NAND\")\nfor A in (0, 1):\n    for B in (0, 1):\n        und = A & B\n        oder = A | B\n        xor = A ^ B\n        nand = 1 - (A & B)\n        print(f\" {A}  {B} |  {und}     {oder}     {xor}    {nand}\")",
-"out": " A  B | UND  ODER  XOR  NAND\n 0  0 |  0     0     0    1\n 0  1 |  0     1     1    1\n 1  0 |  0     1     1    1\n 1  1 |  1     1     0    0",
-"st": "(* Grundgatter: genau so steht es im SPS-Programm *)\nPROGRAM Gatter\nVAR\n    A, B : BOOL;\n    Q_UND, Q_ODER, Q_XOR, Q_NAND : BOOL;\nEND_VAR\n\nQ_UND := A AND B;\nQ_ODER := A OR B;\nQ_XOR := A XOR B;\nQ_NAND := NOT (A AND B);\nEND_PROGRAM"
+"tasks": [
+{
+"a": "Eine blaue LED (\\(U_\\mathrm{F} = 3{,}1\\,\\mathrm{V}\\), \\(10\\,\\mathrm{mA}\\)) soll an \\(5\\,\\mathrm{V}\\) leuchten. Ändere die Werte.",
+"c": "U_B == 5 and U_F == 3.1 and I_F == 0.010 and round(R_E12) == 220",
+"h": [
+"Welche zwei Zeilen beschreiben die LED und die Spannung?",
+"Zwei Zeilen ändern, der Strom bleibt."
+]
 },
-"selbsthaltung": {
-"py": "# Selbsthaltung: so rechnet eine SPS in jedem Zyklus\n# S0 ist ein Öffner: sein Eingang ist True, solange niemand drückt und der Draht heil ist.\nK1 = False\n\ndef zyklus(S1, S0_oeffner):\n    global K1\n    K1 = (S1 or K1) and S0_oeffner     # Aus hat Vorrang\n    return K1\n\nablauf = [(True, True, \"S1 drücken\"), (False, True, \"S1 loslassen\"),\n          (False, False, \"S0 drücken\"), (False, True, \"S0 loslassen\"),\n          (True, False, \"beide drücken\"), (True, True, \"S1 drücken\"),\n          (False, False, \"Draht reißt\")]\n\nfor S1, S0_oeffner, text in ablauf:\n    print(f\"{text:15} K1 = {zyklus(S1, S0_oeffner)}\")",
-"out": "S1 drücken      K1 = True\nS1 loslassen    K1 = True\nS0 drücken      K1 = False\nS0 loslassen    K1 = False\nbeide drücken   K1 = False\nS1 drücken      K1 = True\nDraht reißt     K1 = False",
-"st": "(* Selbsthaltung mit Aus-Vorrang *)\nPROGRAM Selbsthaltung\nVAR\n    S1 : BOOL;            (* Ein-Taster, Schließer *)\n    S0_Oeffner : BOOL;    (* Aus-Taster als Öffner: TRUE, solange er NICHT gedrückt ist *)\n    K1 : BOOL;            (* Schütz *)\nEND_VAR\n\n(* Der Aus-Taster ist ein Öffner. Reißt der Draht, fällt K1 ab: drahtbruchsicher. *)\nK1 := (S1 OR K1) AND S0_Oeffner;\nEND_PROGRAM"
+{
+"a": "Welchen größten Strom I_F in ganzen mA darfst du bei \\(12\\,\\mathrm{V}\\) und roter LED einstellen, damit im Widerstand höchstens \\(0{,}25\\,\\mathrm{W}\\) umgesetzt werden?",
+"c": "U_B == 12 and U_F == 1.9 and P <= 0.25 and abs(I_F - 0.025) < 1e-9",
+"h": [
+"Wie ändert sich die Leistung im Widerstand mit dem Strom?",
+"Erhöhe I_F in Schritten von 0.001 und beobachte die Leistung."
+]
+}
+]
 },
 "dual": {
+"t": "Dual, hexadezimal und die Auflösung eines A/D-Wandlers",
 "py": "# Dual, hexadezimal und die Auflösung eines A/D-Wandlers\nzahl = 109\nprint(zahl, \"=\", format(zahl, \"08b\"), \"dual =\", format(zahl, \"02X\"), \"hex\")\n\nU_bereich = 10.0                  # Messbereich 0 bis 10 V\nfor n in (8, 10, 12):\n    stufen = 2**n\n    print(f\"{n:2} Bit: {stufen:5} Stufen, {U_bereich / stufen * 1000:.2f} mV je Stufe\")",
 "out": "109 = 01101101 dual = 6D hex\n 8 Bit:   256 Stufen, 39.06 mV je Stufe\n10 Bit:  1024 Stufen, 9.77 mV je Stufe\n12 Bit:  4096 Stufen, 2.44 mV je Stufe",
-"st": "(* Analogeingang skalieren: 12-Bit-Rohwert in Spannung *)\nFUNCTION Analog_Skalieren : REAL      (* V *)\nVAR_INPUT\n    Rohwert : INT;     (* 0 bis 4095 bei 12 Bit *)\nEND_VAR\nVAR CONSTANT\n    Bereich : REAL := 10.0;   (* Messbereich 0 bis 10 V *)\n    Stufen : REAL := 4096.0;  (* 2 hoch 12 *)\nEND_VAR\n\nAnalog_Skalieren := INT_TO_REAL(Rohwert) * Bereich / Stufen;   (* 2,44 mV je Stufe *)\nEND_FUNCTION\n\n(* Hexadezimal in ST: 16#6D ist 109, dual 2#0110_1101 *)"
+"st": "(* Analogeingang skalieren: 12-Bit-Rohwert in Spannung *)\nFUNCTION Analog_Skalieren : REAL      (* V *)\nVAR_INPUT\n    Rohwert : INT;     (* 0 bis 4095 bei 12 Bit *)\nEND_VAR\nVAR CONSTANT\n    Bereich : REAL := 10.0;   (* Messbereich 0 bis 10 V *)\n    Stufen : REAL := 4096.0;  (* 2 hoch 12 *)\nEND_VAR\n\nAnalog_Skalieren := INT_TO_REAL(Rohwert) * Bereich / Stufen;   (* 2,44 mV je Stufe *)\nEND_FUNCTION\n\n(* Hexadezimal in ST: 16#6D ist 109, dual 2#0110_1101 *)",
+"guess": {
+"q": "Wie viele Stufen hat ein 10-Bit-Wandler?",
+"v": 1024.0,
+"u": ""
+},
+"tasks": [
+{
+"a": "Ändere zahl so, dass dual 10101010 ausgegeben wird.",
+"c": "zahl == 170",
+"h": [
+"Welche Stellenwerte haben die Einsen in 10101010?",
+"128 + 32 + 8 + 2"
+]
+},
+{
+"a": "Wie viele Bit braucht ein Wandler für \\(0\\) bis \\(10\\,\\mathrm{V}\\) mindestens, damit eine Stufe kleiner als \\(1\\,\\mathrm{mV}\\) ist? Hänge die Zahl hinten an die Liste an.",
+"c": "n == 14 and U_bereich / 2**n < 0.001",
+"h": [
+"Wie ändert sich die Größe einer Stufe mit jedem zusätzlichen Bit?",
+"Jedes Bit mehr halbiert die Stufe."
+]
+}
+]
+},
+"logik": {
+"t": "Wahrheitstabelle für zwei Eingänge",
+"py": "# Wahrheitstabelle für zwei Eingänge\nprint(\" A  B | UND  ODER  XOR  NAND\")\nfor A in (0, 1):\n    for B in (0, 1):\n        und = A & B\n        oder = A | B\n        xor = A ^ B\n        nand = 1 - (A & B)\n        print(f\" {A}  {B} |  {und}     {oder}     {xor}    {nand}\")",
+"out": " A  B | UND  ODER  XOR  NAND\n 0  0 |  0     0     0    1\n 0  1 |  0     1     1    1\n 1  0 |  0     1     1    1\n 1  1 |  1     1     0    0",
+"st": "(* Grundgatter: genau so steht es im SPS-Programm *)\nPROGRAM Gatter\nVAR\n    A, B : BOOL;\n    Q_UND, Q_ODER, Q_XOR, Q_NAND : BOOL;\nEND_VAR\n\nQ_UND := A AND B;\nQ_ODER := A OR B;\nQ_XOR := A XOR B;\nQ_NAND := NOT (A AND B);\nEND_PROGRAM",
+"guess": {
+"q": "In wie vielen Zeilen der Tabelle ist XOR gleich 1?",
+"v": 2.0,
+"u": ""
+},
+"tasks": [
+{
+"a": "Ergänze eine Spalte NOR: nor = 1, wenn weder A noch B 1 ist.",
+"c": "'nor' in globals() and nor == 1 - (A | B)",
+"h": [
+"Wie hängt NOR mit ODER zusammen?",
+"Wie nand, nur mit | statt &. Vergiss die Ausgabe in print nicht."
+]
+},
+{
+"a": "Die Wechselschaltung im Flur: Schreibe eine Funktion licht(s1, s2), die 1 liefert, wenn die Lampe brennt. Jeder Schalter soll das Licht umschalten.",
+"c": "'licht' in globals() and all(licht(a, b) == (a ^ b) for a in (0, 1) for b in (0, 1))",
+"h": [
+"Was passiert mit dem Licht, wenn du genau einen Schalter umlegst?",
+"Welche Spalte der Tabelle passt zur Wechselschaltung?"
+]
+}
+]
+},
+"selbsthaltung": {
+"t": "Selbsthaltung: so rechnet eine SPS in jedem Zyklus",
+"py": "# Selbsthaltung: so rechnet eine SPS in jedem Zyklus\n# S0 ist ein Öffner: sein Eingang ist True, solange niemand drückt und der Draht heil ist.\nK1 = False\n\ndef zyklus(S1, S0_oeffner):\n    global K1\n    K1 = (S1 or K1) and S0_oeffner     # Aus hat Vorrang\n    return K1\n\nablauf = [(True, True, \"S1 drücken\"), (False, True, \"S1 loslassen\"),\n          (False, False, \"S0 drücken\"), (False, True, \"S0 loslassen\"),\n          (True, False, \"beide drücken\"), (True, True, \"S1 drücken\"),\n          (False, False, \"Draht reißt\")]\n\nfor S1, S0_oeffner, text in ablauf:\n    print(f\"{text:15} K1 = {zyklus(S1, S0_oeffner)}\")",
+"out": "S1 drücken      K1 = True\nS1 loslassen    K1 = True\nS0 drücken      K1 = False\nS0 loslassen    K1 = False\nbeide drücken   K1 = False\nS1 drücken      K1 = True\nDraht reißt     K1 = False",
+"st": "(* Selbsthaltung mit Aus-Vorrang *)\nPROGRAM Selbsthaltung\nVAR\n    S1 : BOOL;            (* Ein-Taster, Schließer *)\n    S0_Oeffner : BOOL;    (* Aus-Taster als Öffner: TRUE, solange er NICHT gedrückt ist *)\n    K1 : BOOL;            (* Schütz *)\nEND_VAR\n\n(* Der Aus-Taster ist ein Öffner. Reißt der Draht, fällt K1 ab: drahtbruchsicher. *)\nK1 := (S1 OR K1) AND S0_Oeffner;\nEND_PROGRAM",
+"guess": {
+"q": "Wie oft zieht K1 im ganzen Ablauf an, also wechselt von False auf True?",
+"v": 2.0,
+"u": ""
+},
+"tasks": [
+{
+"a": "Baue einen Not-Halt ein: ein zweiter Öffner NH_oeffner, der K1 genauso abschaltet. Erweitere zyklus zu zyklus(S1, S0_oeffner, NH_oeffner=True).",
+"c": "(lambda: [globals().update(K1=False), zyklus(True, True, True) is True, zyklus(False, True, False) is False, zyklus(True, True, False) is False][1:] == [True, True, True])()",
+"h": [
+"Wie hängt man zwei Öffner zusammen, damit jeder allein abschalten kann?",
+"Zwei Öffner in Reihe: beide müssen True sein, also and."
+]
+},
+{
+"a": "Zähle mit, wie oft K1 anzieht: lege einschaltungen an und erhöhe es jedes Mal, wenn K1 von False auf True wechselt.",
+"c": "einschaltungen == 2",
+"h": [
+"Woran erkennst du, dass K1 gerade angezogen hat?",
+"Merke dir K1 vor dem Zyklus in einer Variablen und vergleiche danach."
+]
+}
+]
+},
+"energie": {
+"t": "PV-Anlage: Ertrag und Ersparnis grob abschätzen (Beispielwerte)",
+"py": "# PV-Anlage: Ertrag und Ersparnis grob abschätzen (Beispielwerte)\nP_peak = 9.9            # Anlagengröße in kWp\nertrag_je_kWp = 950     # kWh je kWp und Jahr, Süddach in Mitteldeutschland\nverbrauch = 4500        # Stromverbrauch des Haushalts in kWh im Jahr\neigen_anteil = 0.30     # Anteil des Ertrags, der selbst verbraucht wird (ohne Speicher)\npreis = 0.35            # Euro je kWh aus dem Netz\nverguetung = 0.08       # Euro je eingespeister kWh\n\nertrag = P_peak * ertrag_je_kWp\neigen = min(ertrag * eigen_anteil, verbrauch)\neinspeisung = ertrag - eigen\nersparnis = eigen * preis + einspeisung * verguetung\n\nprint(f\"Ertrag {ertrag:.0f} kWh, davon selbst genutzt {eigen:.0f} kWh\")\nprint(f\"Ersparnis rund {ersparnis:.0f} Euro im Jahr\")",
+"out": "Ertrag 9405 kWh, davon selbst genutzt 2822 kWh\nErsparnis rund 1514 Euro im Jahr",
+"guess": {
+"q": "Wie viele kWh erzeugt die \\(9{,}9\\,\\mathrm{kWp}\\)-Anlage im Jahr?",
+"v": 9405.0,
+"u": "kWh"
+},
+"tasks": [
+{
+"a": "Eine Wärmepumpe liefert \\(18\\,000\\,\\mathrm{kWh}\\) Wärme im Jahr bei einer Jahresarbeitszahl von 3,5. Speichere ihren Strombedarf in kWh in W_wp.",
+"c": "abs(W_wp - 18000 / 3.5) < 0.5",
+"h": [
+"Wie ist die Jahresarbeitszahl definiert?",
+"Jahresarbeitszahl = Wärme durch Strom."
+]
+},
+{
+"a": "Mit Speicher steigt der Eigenverbrauch auf etwa \\(60\\,\\%\\) des Ertrags. Ändere eigen_anteil. Wie viel mehr spart man?",
+"c": "eigen_anteil == 0.6",
+"h": [
+"Was begrenzt den Eigenverbrauch nach oben?",
+"Achte auf die Grenze: mehr als den eigenen Verbrauch kann man nicht selbst nutzen."
+]
+}
+]
 }
 };
 /* CODE-END */
-/* ---------- Code-Tabs: Python und Structured Text ---------- */
-const CL={py:{n:'Python',note:'Python rechnet mit Dezimalpunkt statt Komma. Zum Ausprobieren den Code in eine Python-Umgebung auf dem Laptop kopieren und starten.',
-  re:/(#.*$)|(f?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(def|return|for|in|if|else|import|global|and|or|not|True|False|None)\b|\b(print|range|round|format|next|abs)\b|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b)/gm},
- st:{n:'Structured Text',note:'Structured Text nach IEC 61131-3, wie in CODESYS oder im TIA Portal (dort SCL). Je nach Hersteller weicht die Schreibweise etwas ab.',
+/* ---------- Python-Labor: Code im Browser ausführen (Pyodide in einem Worker) ---------- */
+const PYBASE=''; /* PYBASE: tools/build-offline.js setzt den Wert für die Kursseite ('pyodide/') und die Offline-Datei ('') */
+const PYZEIT=10000;
+const LABKAP={rechnen:1,leistung:3,motor:10,bemessen:11,messen:13,energie:17};
+const CL={py:{n:'Python',
+  re:/(#.*$)|(f?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(def|return|for|in|if|elif|else|while|break|import|from|global|and|or|not|is|True|False|None|lambda)\b|\b(print|range|round|format|next|abs|min|max|len|sum|int|float|zeichne)\b|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b)/gm},
+ st:{n:'Structured Text',note:'Structured Text nach IEC 61131-3, wie in CODESYS oder im TIA Portal (dort SCL). Je nach Hersteller weicht die Schreibweise etwas ab. Ausführen geht hier nur mit Python.',
   re:/(\(\*[\s\S]*?\*\)|\/\/.*$)|('[^'\n]*')|\b(FUNCTION_BLOCK|END_FUNCTION_BLOCK|FUNCTION|END_FUNCTION|PROGRAM|END_PROGRAM|VAR_INPUT|VAR_OUTPUT|VAR|CONSTANT|END_VAR|IF|THEN|ELSIF|ELSE|END_IF|FOR|TO|DO|END_FOR|EXIT|AND|OR|XOR|NOT|TRUE|FALSE|ARRAY|OF|REAL|INT|DINT|BOOL)\b|\b(SQRT|EXP|SIN|TAN|ACOS|LOG|EXPT|TRUNC|DINT_TO_REAL|INT_TO_REAL)\b|(\b\d+#[\dA-Fa-f_]+\b|\b\d[\d_]*(?:\.\d+)?(?:E[+-]?\d+)?\b)/gm}};
 const hEsc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const hl=(src,l)=>{let out='',i=0;const re=new RegExp(CL[l].re.source,CL[l].re.flags);let m;
   while((m=re.exec(src))){out+=hEsc(src.slice(i,m.index));const c=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'f':'n';out+=`<span class="h${c}">${hEsc(m[0])}</span>`;i=re.lastIndex;if(m[0]==='')re.lastIndex++}
   return out+hEsc(src.slice(i))};
 let codeLang=store.get('gET.codeLang','py');if(!CL[codeLang])codeLang='py';
-const codeFill=box=>{const c=CODE[box.dataset.sec],l=codeLang;
+let pyOk=store.get('gET.pyOk',{});if(!pyOk||typeof pyOk!=='object'||Array.isArray(pyOk))pyOk={};
+const pyOn=!!PYBASE&&/^https?:$/.test(location.protocol);
+
+/* Worker: lädt Pyodide einmal, führt jeden Lauf in einem frischen Namensraum aus, prüft danach die Aufgaben. */
+const PYW=`let py=null;
+const boot=import(BASE+'pyodide.mjs').then(m=>m.loadPyodide({indexURL:BASE})).then(p=>{py=p;
+  py.runPython(\`_plots = []
+def zeichne(x, y, titel=""):
+    x, y = list(x), list(y)
+    if len(x) != len(y):
+        raise ValueError("zeichne: x und y brauchen gleich viele Werte")
+    _plots.append({"x": [float(v) for v in x], "y": [float(v) for v in y], "t": str(titel)})
+\`);postMessage({ready:true})},e=>postMessage({fail:String(e&&e.message||e)}));
+onmessage=async e=>{await boot;const {id,code,checks}=e.data,out=[];
+  py.setStdout({batched:s=>out.push(s)});py.setStderr({batched:s=>out.push(s)});
+  const g=py.globals.get('dict')();g.set('zeichne',py.globals.get('zeichne'));g.set('__name__','__main__');py.globals.get('_plots').clear();
+  let err=null;try{await py.runPythonAsync(code,{globals:g,filename:'<exec>'})}catch(x){err=String(x&&x.message||x)}
+  const res=err?checks.map(()=>false):checks.map(c=>{try{return py.runPython('bool(('+c+'))',{globals:g})===true}catch(x){return false}});
+  const plots=py.globals.get('_plots').toJs({dict_converter:Object.fromEntries});
+  postMessage({id,out:out.join('\\n'),err,res,plots})};`;
+let pyW=null,pyReady=null,pyIsReady=false,pyN=0;const pyQ=new Map();
+const pyStart=()=>{if(pyReady)return pyReady;
+  pyReady=new Promise((ok,no)=>{try{const src='const BASE='+JSON.stringify(new URL(PYBASE,location.href).href)+';\n'+PYW;
+    pyW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})),{type:'module'});
+    pyW.onmessage=e=>{const m=e.data;if(m.ready){pyIsReady=true;ok()}else if(m.fail)no(new Error(m.fail));else{const r=pyQ.get(m.id);if(r){pyQ.delete(m.id);r(m)}}};
+    pyW.onerror=e=>no(new Error(e.message||'Worker'))}catch(x){no(x)}});
+  pyReady.catch(()=>{if(pyW)pyW.terminate();pyW=null;pyReady=null;pyIsReady=false});
+  return pyReady};
+const pyRun=(code,checks)=>pyStart().then(()=>new Promise(res=>{const id=++pyN;
+  const to=setTimeout(()=>{pyQ.delete(id);pyW.terminate();pyW=null;pyReady=null;pyIsReady=false;res({id,out:'',err:'TIMEOUT',res:checks.map(()=>false),plots:[]})},PYZEIT);
+  pyQ.set(id,m=>{clearTimeout(to);res(m)});pyW.postMessage({id,code,checks})}));
+
+const PYH={SyntaxError:'Schreibfehler im Code: Klammern, Doppelpunkt am Zeilenende oder Anführungszeichen prüfen.',
+  IndentationError:'Die Einrückung stimmt nicht: Zeilen in einem Block brauchen gleich viele Leerzeichen.',
+  NameError:'Python kennt diesen Namen nicht. Tippfehler? Groß- und Kleinschreibung zählt, und eine Variable braucht vorher einen Wert.',
+  ZeroDivisionError:'Hier wird durch null geteilt.',TypeError:'Die Datentypen passen nicht zusammen, zum Beispiel Text und Zahl.',
+  ValueError:'Ein Wert passt nicht, zum Beispiel der Logarithmus einer negativen Zahl.',OverflowError:'Die Zahl wird zu groß.',
+  ModuleNotFoundError:'Dieses Modul gibt es hier nicht. Verfügbar sind math und die übrige Standardbibliothek.',
+  OSError:'input() geht hier nicht: Werte bitte direkt in den Code schreiben.',EOFError:'input() geht hier nicht: Werte bitte direkt in den Code schreiben.'};
+const pyFehler=(err,code)=>{if(err==='TIMEOUT')return{h:`Abgebrochen nach ${PYZEIT/1000} Sekunden. Läuft eine Schleife endlos?`,t:''};
+  let t=String(err);const i=t.indexOf('File "<exec>"');if(i>=0)t=t.slice(i);t=t.replace(/File "<exec>"/g,'Dein Code').replace(/, in <module>/g,'').trim();
+  const last=t.split('\n').filter(x=>x.trim()).pop()||'',typ=(last.match(/^(\w+)(?::|$)/)||[])[1]||'';
+  let h=PYH[typ]||'Python meldet einen Fehler.';
+  if(/\d,\d/.test(code)&&/^(TypeError|SyntaxError|ValueError)$/.test(typ))h+=' Tipp: Python schreibt Dezimalzahlen mit Punkt, also 1.5 statt 1,5.';
+  return{h,t}};
+
+/* zeichne(x, y, titel): Liniendiagramm als SVG */
+const pyPlot=p=>{const pts=p.x.map((x,i)=>[x,p.y[i]]).filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));if(pts.length<2)return '';
+  const W=600,H=250,L=58,R=16,Tp=30,B=30;const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys),y1=Math.max(0,...ys);if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>Tp+(y1-y)/(y1-y0)*(H-Tp-B),n=x=>sig(x,3);
+  return `<svg class="py-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.t||'Diagramm')}">
+  <text x="${L}" y="18" class="pt">${esc(p.t)}</text>
+  <line class="ax" x1="${L}" y1="${Tp}" x2="${L}" y2="${H-B}"/><line class="ax" x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}"/>
+  <text x="${L-6}" y="${Y(y1)+4}" text-anchor="end">${n(y1)}</text><text x="${L-6}" y="${Y(y0)+4}" text-anchor="end">${n(y0)}</text>
+  <text x="${L}" y="${H-10}" text-anchor="start">${n(x0)}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${n(x1)}</text>
+  <polyline points="${pts.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}"/></svg>`};
+
+const pyKap=id=>LABKAP[id]||(document.getElementById(id)&&+document.getElementById(id).dataset.kap)||0;
+const pyCount=kap=>{let ok=0,all=0;Object.keys(CODE).forEach(id=>{if(pyKap(id)!==kap)return;const t=CODE[id].tasks||[];all+=t.length;ok+=t.filter((_,i)=>(pyOk[id]||[]).includes(i)).length});return{ok,all}};
+const pyBadge=id=>{const t=CODE[id].tasks||[];return t.length?`<span class="badge">★ ${(pyOk[id]||[]).length} von ${t.length}</span>`:''};
+const pyTasks=id=>(CODE[id].tasks||[]).map((t,i)=>{const ok=(pyOk[id]||[]).includes(i);
+  return `<li data-i="${i}" class="${ok?'ok':''}"><span class="mk" aria-hidden="true">${ok?'★':'☆'}</span><div><p><span class="vh">${ok?'Gelöst: ':'Offen: '}</span>${tx(t.a)}</p>${(t.h||[]).map(h=>`<p class="tip" hidden>${tx(h)}</p>`).join('')}${(t.h||[]).length?`<button type="button" class="lnk py-tip">Tipp</button>`:''}</div></li>`}).join('');
+
+const labHTML=(id,pid)=>{const c=CODE[id],st=!!c.st;
+  const tabs=st?`<div role="tablist" aria-label="Programmiersprache">${['py','st'].map(l=>`<button type="button" role="tab" id="${pid}-${l}" aria-controls="${pid}-p" data-l="${l}">${CL[l].n}</button>`).join('')}</div>`:'<b class="lab-n">Python</b>';
+  const ed=pyOn?`<div class="ed"><pre aria-hidden="true"><code></code></pre><textarea spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Python-Code zum Bearbeiten"></textarea></div>`
+    :`<pre class="code-src" tabindex="0"><code></code></pre>`;
+  return `<div class="code-tabs">${tabs}<button type="button" class="btn code-copy">Kopieren</button></div>
+  <div id="${pid}-p"${st?' role="tabpanel"':''}><div class="lab-py">${ed}
+  ${pyOn&&c.guess?`<form class="py-guess"><label for="${pid}-g"><b>Erst schätzen:</b> ${tx(c.guess.q)}</label><div class="ans"><input id="${pid}-g" inputmode="decimal" autocomplete="off"><span>${c.guess.u?T(ut(c.guess.u).replace(/^\\,/,'')):''}</span><button class="btn" type="submit">Schätzung merken</button></div><p class="note py-gfb" aria-live="polite"></p></form>`:''}
+  ${pyOn?`<div class="btns"><button type="button" class="btn pri py-run">▶ Ausführen</button><button type="button" class="btn py-reset">Zurücksetzen</button></div><p class="note py-st" aria-live="polite"></p>`:''}
+  <div class="code-out"${pyOn?' hidden':''}><span>Ausgabe</span><pre></pre><div class="py-err" hidden></div><div class="py-plots"></div></div>
+  ${pyOn&&c.tasks?`<div class="py-tasks"><h4>Aufgaben</h4><ol>${pyTasks(id)}</ol></div>`:''}
+  <p class="note">${pyOn?'Ändere den Code und drücke Ausführen (oder Strg+Enter). Python rechnet mit Dezimalpunkt. Tab rückt ein; Esc, dann Tab verlässt das Feld.':'Code ausführen und Aufgaben lösen geht auf der Kursseite im Internet. Hier steht die Ausgabe des Originalcodes.'}</p></div>
+  ${st?`<div class="lab-st" hidden><pre class="code-src" tabindex="0"><code></code></pre><p class="note">${CL.st.note}</p></div>`:''}</div>`};
+
+const pyCode=id=>{const x=store.get('gET.py.'+id,null);return typeof x==='string'?x:CODE[id].py};
+const edSync=box=>{const ta=box.querySelector('textarea');if(ta)box.querySelector('.ed code').innerHTML=hl(ta.value,'py')+'\n'};
+const labFill=box=>{const id=box.dataset.sec,c=CODE[id],l=c.st?codeLang:'py';
   box.querySelectorAll('[role=tab]').forEach(t=>{const on=t.dataset.l===l;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-  box.querySelector('code').innerHTML=hl(c[l],l);
-  const o=box.querySelector('.code-out');o.hidden=l!=='py';o.querySelector('pre').textContent=c.out;
-  box.querySelector('.code-note').textContent=CL[l].note};
-const codeAll=()=>document.querySelectorAll('.code').forEach(codeFill);
-Object.keys(CODE).forEach(sec=>{const s=document.getElementById(sec);if(!s)return;const col=s.querySelector('.wrap > div');if(!col)return;
-  const d=document.createElement('details');d.className='code';d.dataset.sec=sec;const pid='code-'+sec;
-  d.innerHTML=`<summary>Als Code: Python und Structured Text</summary>
-  <div class="code-tabs"><div role="tablist" aria-label="Programmiersprache">${Object.keys(CL).map(l=>`<button type="button" role="tab" id="${pid}-${l}" aria-controls="${pid}-p" data-l="${l}">${CL[l].n}</button>`).join('')}</div><button type="button" class="btn code-copy">Kopieren</button></div>
-  <div id="${pid}-p" role="tabpanel"><pre class="code-src" tabindex="0"><code></code></pre>
-  <div class="code-out"><span>Ausgabe</span><pre></pre></div><p class="note code-note"></p></div>`;
-  const mc=col.querySelector('.mc');mc?col.insertBefore(d,mc):col.appendChild(d);codeFill(d)});
-document.addEventListener('click',e=>{const t=e.target.closest('.code [role=tab]');
-  if(t){codeLang=t.dataset.l;store.set('gET.codeLang',codeLang);codeAll();return}
-  const cp=e.target.closest('.code-copy');if(!cp)return;const box=cp.closest('.code'),txt=CODE[box.dataset.sec][codeLang];
+  const sp=box.querySelector('.lab-st');if(sp){sp.hidden=l!=='st';box.querySelector('.lab-py').hidden=l==='st';sp.querySelector('code').innerHTML=hl(c.st,'st')}
+  const ta=box.querySelector('textarea');if(ta){if(!ta.value)ta.value=pyCode(id);edSync(box)}else box.querySelector('.lab-py code').innerHTML=hl(c.py,'py')};
+const labAll=()=>document.querySelectorAll('.lab').forEach(labFill);
+
+Object.keys(CODE).forEach(id=>{const c=CODE[id],pid='lab-'+id;let host=document.getElementById(id),box;
+  if(host){const col=host.querySelector('.wrap');box=document.createElement('details');box.className='code lab';
+    box.innerHTML=`<summary>Python-Labor: selbst rechnen ${pyBadge(id)}</summary>`+labHTML(id,pid);
+    col.appendChild(box);
+    box.addEventListener('toggle',()=>{if(box.open&&pyOn)pyStart().catch(()=>{})})}
+  else{const k=LABKAP[id];if(!k)return;const sec=document.createElement('section');sec.className='band';sec.id='labor-'+id;sec.dataset.kap=k;
+    sec.innerHTML=`<div class="wrap"><h2>Python-Labor: ${esc(c.t)}</h2><p class="lede">Rechne mit Python, ändere die Zahlen und löse die Aufgaben. Für jede gelöste Aufgabe gibt es einen Stern. ${pyBadge(id)}</p><div class="code lab"></div></div>`;
+    box=sec.querySelector('.lab');box.innerHTML=labHTML(id,pid);
+    const after=[...document.querySelectorAll('#kap-inhalt > [data-kap]')].filter(e=>+e.dataset.kap<=k).pop();
+    (after?after:$('kap-kopf')).after(sec)}
+  box.dataset.sec=id;labFill(box);
+  const out=box.querySelector('.code-out pre');out.textContent=c.out||'(keine Ausgabe)'});
+const pyZahl=raw=>{const t=raw.trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN};
+const pyGuess={};
+document.addEventListener('submit',e=>{const f=e.target.closest('.py-guess');if(!f)return;e.preventDefault();const box=f.closest('.lab'),id=box.dataset.sec,x=pyZahl(f.querySelector('input').value),fb=f.querySelector('.py-gfb');
+  if(!Number.isFinite(x)){fb.textContent='Bitte nur eine Zahl eingeben, die Einheit steht schon daneben.';return}
+  pyGuess[id]=x;fb.textContent=`Gemerkt: ${sig(x,3)}. Jetzt ausführen und vergleichen.`});
+const pyGuessFb=(box,code)=>{const id=box.dataset.sec,g=CODE[id].guess,f=box.querySelector('.py-guess');if(!g||!f||(f.dataset.done&&pyGuess[id]==null))return;
+  const fb=f.querySelector('.py-gfb'),u=g.u?' '+g.u:'',x=pyGuess[id],v=g.v,ist=sig(v,3)+u;
+  if(code!==CODE[id].py)return;
+  if(x==null){f.dataset.done='1';fb.textContent=`Python sagt ${ist}. Hättest du das vorher gewusst? Beim nächsten Labor erst schätzen, dann ausführen.`;return}
+  delete pyGuess[id];
+  const r=v===0?(x===0?1:Infinity):x/v;
+  fb.textContent=Math.abs(r-1)<=0.1?`Deine Schätzung ${sig(x,3)}${u} liegt nah an Python: ${ist}. Kannst du begründen, warum?`
+    :r>1/3&&r<3?`Richtige Größenordnung. Python sagt ${ist}, du hattest ${sig(x,3)}${u}. Welcher Schritt macht den Unterschied?`
+    :`Python sagt ${ist}, du hattest ${sig(x,3)}${u}. Wo führt deine Überlegung so weit weg: Formel, Vorsatz oder Einheit?`};
+
+const pyBadges=id=>document.querySelectorAll(`.lab[data-sec="${id}"] .badge, #labor-${id} .lede .badge`).forEach(b=>b.outerHTML=pyBadge(id));
+const pyGo=async box=>{const id=box.dataset.sec,c=CODE[id],ta=box.querySelector('textarea'),stE=box.querySelector('.py-st'),btn=box.querySelector('.py-run');
+  if(!ta||btn.disabled)return;btn.disabled=true;const t0=performance.now(),tasks=c.tasks||[];let tick=null;
+  if(!pyIsReady){const say=()=>stE.textContent=`Python wird geladen, beim ersten Mal etwa 12 MB … ${Math.round((performance.now()-t0)/1000)} s`;say();tick=setInterval(say,1000)}else stE.textContent='Läuft …';
+  const outW=box.querySelector('.code-out'),out=outW.querySelector('pre'),errE=outW.querySelector('.py-err'),plots=outW.querySelector('.py-plots');
+  try{const m=await pyRun(ta.value,tasks.map(t=>t.c));
+    outW.hidden=false;pyGuessFb(box,ta.value);out.textContent=m.out||(m.err?'':'(keine Ausgabe)');out.hidden=!out.textContent;
+    if(m.err){const f=pyFehler(m.err,ta.value);errE.innerHTML=`<b>${esc(f.h)}</b>${f.t?`<pre>${esc(f.t)}</pre>`:''}`;errE.hidden=false}else errE.hidden=true;
+    plots.innerHTML=(m.plots||[]).map(pyPlot).join('');
+    const had=pyOk[id]||[],neu=[];m.res.forEach((ok,i)=>{if(ok&&!had.includes(i))neu.push(i)});
+    if(neu.length){pyOk[id]=[...had,...neu].sort((a,b)=>a-b);store.set('gET.pyOk',pyOk);
+      box.querySelector('.py-tasks ol').innerHTML=pyTasks(id);neu.forEach(i=>box.querySelector(`.py-tasks li[data-i="${i}"]`).classList.add('neu'));pyBadges(id);spStars()}
+    const n=(pyOk[id]||[]).length;
+    stE.textContent=neu.length?`Geschafft: Aufgabe ${neu.map(i=>i+1).join(' und ')} gelöst ★${n===tasks.length?' Alle Aufgaben dieses Labors erledigt!':''}`:m.err?'Fehler, siehe unten.':`Fertig nach ${sig((performance.now()-t0)/1000,2)} s.`}
+  catch(x){stE.textContent='Python konnte nicht geladen werden. Ohne Internet geht das nicht; unten steht die Ausgabe des Originalcodes.';out.textContent=c.out;out.hidden=false;outW.hidden=false}
+  finally{clearInterval(tick);btn.disabled=false}};
+
+const pyIns=(ta,txt)=>{ta.focus();if(!document.execCommand||!document.execCommand('insertText',false,txt)){ta.setRangeText(txt,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}};
+document.addEventListener('input',e=>{const ta=e.target.closest('.lab textarea');if(!ta)return;const box=ta.closest('.lab'),id=box.dataset.sec;edSync(box);
+  store.set('gET.py.'+id,ta.value===CODE[id].py?null:ta.value)});
+document.addEventListener('keydown',e=>{const ta=e.target.closest('.lab textarea');if(!ta)return;
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();pyGo(ta.closest('.lab'));return}
+  if(e.key==='Escape'){ta.dataset.esc='1';return}
+  if(e.key==='Tab'&&!e.shiftKey&&!e.altKey&&ta.dataset.esc!=='1'){e.preventDefault();pyIns(ta,'    ');return}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.altKey){const v=ta.value,a=ta.selectionStart,line=v.slice(v.lastIndexOf('\n',a-1)+1,a);
+    const ind=(line.match(/^ */)||[''])[0]+(/:\s*(#.*)?$/.test(line)?'    ':'');e.preventDefault();pyIns(ta,'\n'+ind)}
+  ta.dataset.esc=''});
+document.addEventListener('click',e=>{const t=e.target.closest('.lab [role=tab]');
+  if(t){codeLang=t.dataset.l;store.set('gET.codeLang',codeLang);labAll();return}
+  const run=e.target.closest('.py-run');if(run){pyGo(run.closest('.lab'));return}
+  const rs=e.target.closest('.py-reset');if(rs){const box=rs.closest('.lab'),id=box.dataset.sec,ta=box.querySelector('textarea');ta.value=CODE[id].py;store.set('gET.py.'+id,null);edSync(box);ta.focus();return}
+  const tip=e.target.closest('.py-tip');if(tip){const ps=[...tip.parentNode.querySelectorAll('.tip')],nx=ps.find(x=>x.hidden);if(nx){nx.hidden=false;nx.setAttribute('tabindex','-1');nx.focus()}
+    const left=ps.filter(x=>x.hidden).length;tip.hidden=!left;tip.textContent='Noch ein Tipp';return}
+  const cp=e.target.closest('.code-copy');if(!cp)return;const box=cp.closest('.lab'),id=box.dataset.sec,ta=box.querySelector('textarea'),
+    l=CODE[id].st?codeLang:'py',txt=l==='st'?CODE[id].st:ta?ta.value:CODE[id].py;
   const done=ok=>{cp.textContent=ok?'Kopiert ✓':'Markiert, jetzt Strg+C';setTimeout(()=>cp.textContent='Kopieren',1800)};
-  const sel=()=>{const r=document.createRange();r.selectNodeContents(box.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);done(false)};
+  const sel=()=>{if(ta&&l==='py'){ta.focus();ta.select()}else{const r=document.createRange();r.selectNodeContents(box.querySelector(l==='st'?'.lab-st code':'.lab-py code'));const s=getSelection();s.removeAllRanges();s.addRange(r)}done(false)};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>done(true),sel);else sel()});
-document.addEventListener('keydown',e=>{const t=e.target.closest('.code [role=tab]');if(!t||!['ArrowRight','ArrowLeft'].includes(e.key))return;
-  e.preventDefault();const ls=Object.keys(CL),n=ls[(ls.indexOf(codeLang)+(e.key==='ArrowRight'?1:ls.length-1))%ls.length];
-  codeLang=n;store.set('gET.codeLang',n);codeAll();t.closest('.code').querySelector(`[data-l="${n}"]`).focus()});
+document.addEventListener('keydown',e=>{const t=e.target.closest('.lab [role=tab]');if(!t||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();const n=codeLang==='py'?'st':'py';codeLang=n;store.set('gET.codeLang',n);labAll();t.closest('.lab').querySelector(`[data-l="${n}"]`).focus()});
+
+/* ---------- Kapitel: ein Samstag nach dem anderen ---------- */
+let spFrei=Math.max(1,Math.min(SP.length,FREIGABE));
+let spVorschau=false;try{spVorschau=sessionStorage.getItem('gET.vorschau')==='1'}catch(e){}
+if(spVorschau)spFrei=SP.length;
+const SPN={start:'Ohmscher Kreis oben',umstellen:'Formeln umstellen',schaltungen:'Reihe & parallel',spannungsfall:'Spannungsfall',kondensator:'Kondensator',sinus:'Sinus & Zeiger',kompensation:'Kompensation',drehstrom:'Drehstrom',abschaltung:'Abschaltbedingung',led:'LED',logik:'Logikgatter',selbsthaltung:'Selbsthaltung',dual:'Dualzahlen',training:'Rechentrainer'};
+Object.keys(CODE).forEach(id=>{if(LABKAP[id])SPN['labor-'+id]='Python-Labor: '+CODE[id].t});
+const kapOf=id=>{const e=document.getElementById(id),s=e&&e.closest('[data-kap]');return s?+s.dataset.kap:0};
+const SPQ={};document.querySelectorAll('.mc').forEach((b,i)=>{const s=b.closest('section');if(s)SPQ[s.id]=i+1});
+let spDone=store.get('gET.spDone',[]);if(!Array.isArray(spDone))spDone=[];
+const spSeen=+store.get('gET.spSeen',0)||0;
+let spSel=store.get('gET.spSel',0);if(!(spSel>=0&&spSel<spFrei))spSel=spFrei-1;
+const spNeu=FREIGABE>spSeen&&!spVorschau?Math.min(FREIGABE,SP.length):0;
+if(spNeu){spSel=spNeu-1;store.set('gET.spSeen',spNeu)}
+const spHinweis=spNeu&&spSeen>0;
+const spEsc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const spList=a=>'<ul class="sp-l">'+a.map(x=>`<li>${tx(x)}</li>`).join('')+'</ul>';
+const LOCK='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1.5v8h-11V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>';
+const spDays=()=>{$('sp-days').innerHTML=SP.map((d,n)=>n<spFrei
+    ?`<button type="button" role="tab" id="sp-t${n}" aria-controls="kap-inhalt" aria-selected="${n===spSel}" tabindex="${n===spSel?0:-1}" class="${spDone.includes(n)?'done':''}" title="Samstag ${n+1}: ${spEsc(d.t)}" aria-label="Samstag ${n+1}: ${spEsc(d.t)}${spDone.includes(n)?', erledigt':''}"><b>${n+1}</b><span>${spEsc(d.k)}</span></button>`
+    :`<button type="button" role="tab" id="sp-t${n}" class="zu" disabled tabindex="-1" aria-selected="false" aria-label="Samstag ${n+1}, noch nicht freigegeben" title="Kommt nach dem Kurstag"><b>${n+1}</b><span>${LOCK}</span></button>`).join('');
+  const c=spDone.length;$('sp-c').textContent=`${c} von ${SP.length} Samstagen erledigt, ${spFrei} freigegeben`;$('sp-bar').style.width=(c/SP.length*100).toFixed(1)+'%';
+  $('nav-kap').innerHTML='<a href="#pfad">Übersicht</a>'+SP.slice(0,spFrei).map((d,n)=>`<a href="#samstag-${n+1}"${n===spSel?' aria-current="true"':''}>${n+1} · ${spEsc(d.k)}</a>`).join('')+'<a href="#training">Rechentrainer</a>';
+  const cur=document.querySelector('#nav-kap [aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-60};
+/* Wiederholung: eine Aufgabe aus einem früheren Kapitel, das am längsten nicht dran war */
+let wdh=store.get('gET.wdh',{});if(!wdh||typeof wdh!=='object')wdh={};let spW=null;
+const spWdh=()=>{if(spW&&spW.sel===spSel)return spW;spW=null;
+  const c=SP.slice(0,spSel).map((d,k)=>({k:k+1,d})).filter(x=>x.d.g&&x.d.g.length);if(!c.length)return null;
+  c.sort((a,b)=>((wdh[a.k]||{}).t||0)-((wdh[b.k]||{}).t||0)||a.k-b.k);const k=c[0].k,g=SP[k-1].g;
+  const idx=GEN.map((_,i)=>i).filter(i=>g.includes(GEN[i]().t));if(!idx.length)return null;
+  spW={sel:spSel,k,p:GEN[idx[Math.floor(Math.random()*idx.length)]](),tried:false};return spW};
+document.addEventListener('submit',e=>{if(e.target.id!=='wdh-f')return;e.preventDefault();const w=spW;if(!w)return;
+  const x=pyZahl($('wdh-in').value),fb=$('wdh-fb');if(!Number.isFinite(x)){fb.textContent='Bitte nur die Zahl eingeben, die Einheit steht schon daneben.';return}
+  const ok=w.p.x?x===w.p.a:Math.abs(x-w.p.a)<=0.02*Math.abs(w.p.a);
+  if(!w.tried){w.tried=true;wdh[w.k]={t:Date.now(),ok};store.set('gET.wdh',wdh);spMap()}
+  fb.innerHTML=ok?'<b class="ok">Richtig.</b> Das sitzt noch.':`<b class="bad">Noch nicht.</b> Was weißt du noch aus <a href="#samstag-${w.k}">Samstag ${w.k}</a>? Welche Formel passt, und stimmen die Vorsätze? Versuch es noch einmal.`});
+/* Lernstand: nur Nachweise zählen, nicht das eigene Häkchen */
+const spEv=k=>{const mc=store.get('gET.mcOk',{})||{},p=pyCount(k),w=wdh[k],it=[];
+  const secs=[...document.querySelectorAll(`#kap-inhalt > [data-kap="${k}"]`)].filter(e=>e.querySelector('.mc')).map(e=>e.id);
+  if(secs.length)it.push(['Quiz beim ersten Versuch',secs.every(id=>mc[id]===true)]);
+  if(p.all){it.push(['Python: erste Aufgabe',p.ok>0]);it.push(['Python: alle Aufgaben',p.ok===p.all])}
+  if(SP[k-1].g&&k<SP.length)it.push(['später wiederholt',!!(w&&w.ok)]);return it};
+const spMap=()=>{const e=$('sp-map');if(!e)return;let auf=store.get('gET.kapAuf',[]);if(!Array.isArray(auf))auf=[];
+  e.innerHTML='<h3>Dein Lernstand</h3><p class="note">Ein Kapitel sitzt, wenn du es gezeigt hast: Quizfrage beim ersten Versuch richtig, Python-Aufgaben gelöst und eine Wiederholungsaufgabe in einem späteren Kapitel ohne Hilfe richtig. Ein falsches Ergebnis nimmt den Nachweis wieder weg.</p><div class="map">'
+  +SP.slice(0,spFrei).map((d,n)=>{const it=spEv(n+1),ok=it.filter(x=>x[1]).length,on=auf.includes(n),lv=on?1+ok:0,mx=1+it.length;
+    return `<div class="mrow"><span class="mk">${n+1} · ${spEsc(d.k)}</span><span class="mbar" role="img" aria-label="${lv} von ${mx} Stufen"><i style="width:${(lv/mx*100).toFixed(0)}%"></i></span><span class="mtxt">${on?(it.map(([t,o])=>(o?'✓ ':'○ ')+t).join(' · ')||'geöffnet'):'noch nicht geöffnet'}</span></div>`}).join('')+'</div>'};
+const spStars=()=>{spMap();const e=$('kap-sterne');if(!e)return;const p=pyCount(spSel+1);e.hidden=!p.all;e.innerHTML=`<b>${'★'.repeat(p.ok)}${'☆'.repeat(p.all-p.ok)}</b> Python-Aufgaben: ${p.ok} von ${p.all} gelöst`};
+const spShow=()=>{const n=spSel,d=SP[n],done=spDone.includes(n);
+  {let auf=store.get('gET.kapAuf',[]);if(!Array.isArray(auf))auf=[];if(!auf.includes(n))store.set('gET.kapAuf',[...auf,n])}
+  const w=spWdh();
+  document.querySelectorAll('#kap-inhalt > [data-kap]').forEach(e=>{e.hidden=+e.dataset.kap!==n+1});
+  let alt=false;document.querySelectorAll('#kap-inhalt > section:not([hidden]):not(.kap-kopf)').forEach(s=>{s.classList.toggle('alt',alt);alt=!alt});
+  const own=[...document.querySelectorAll(`#kap-inhalt > [data-kap="${n+1}"]`)].map(e=>e.id);
+  const lk=(id,pre)=>`<a class="sp-a" href="#${id}">${pre}${spEsc(SPN[id]||id)}${SPQ[id]?` · Frage ${SPQ[id]}`:''}</a>`;
+  const links=own.map(id=>lk(id,'')).join('')+d.s.filter(id=>!own.includes(id)).map(id=>{const k=kapOf(id);return k&&k<=spFrei?lk(id,`Aus Samstag ${k}: `):k?'':lk(id,'')}).join('');
+  const topics=d.g?d.g.join(', '):'alle Aufgaben';
+  $('kap-kopf').innerHTML=`<div class="wrap">${spHinweis&&spNeu===n+1?`<p class="neu-k">Neu freigeschaltet</p>`:''}<div class="sp-g"><div>
+  <span class="tag">Samstag ${n+1} von ${SP.length} · 8 UE</span><h2 id="kap-titel">${spEsc(d.t)}</h2>
+  ${d.f?`<p class="frage"><b>Zum Nachdenken, bevor es losgeht</b>${tx(d.f)}</p>`:''}<p><b>Ziel:</b> ${tx(d.z)}</p>
+  <h4>Inhalte</h4>${spList(d.i)}
+  <h4>Bis zum nächsten Samstag</h4><p class="note" style="margin-top:0">Zweimal 15 Minuten reichen, wenn du dranbleibst.</p>${spList(d.w)}</div>
+  <div>${w?`<div class="wdh"><h4>Kurz wiederholt: aus Samstag ${w.k}</h4><p>${tx(w.p.q)}</p><form id="wdh-f" class="ans"><input id="wdh-in" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"><span>${w.p.u?T(ut(w.p.u).replace(/^\\,/,'')):''}</span><button class="btn" type="submit">Prüfen</button></form><p class="fb" id="wdh-fb" aria-live="polite"></p></div>`:''}
+  <h4>In diesem Kapitel</h4><div class="sp-links">${links}</div><p class="sterne" id="kap-sterne" hidden></p>
+  <h4>Aus dem Handout</h4>${spList(d.h)}
+  <h4>Üben</h4><p>Rechentrainer mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
+  <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button></div></div></div></div>`;
+  $('kap-fuss').innerHTML=`<div class="wrap"><div class="btns">${n?`<button class="btn" type="button" id="sp-prev">← Samstag ${n}</button>`:''}<button class="btn" type="button" id="sp-ok" aria-pressed="${done}">${done?'Erledigt ✓':'Kapitel als erledigt markieren'}</button>${n+1<spFrei?`<button class="btn pri" type="button" id="sp-next">Samstag ${n+2} →</button>`:''}</div>${n+1>=spFrei&&n+1<SP.length?`<p class="note">Samstag ${n+2} wird nach dem nächsten Kurstag freigeschaltet.</p>`:''}</div>`;
+  $('kap-inhalt').setAttribute('aria-labelledby','sp-t'+n);spStars()};
+const spPick=(n,scroll)=>{spSel=n;store.set('gET.spSel',n);spDays();spShow();if(scroll)$('kap-kopf').scrollIntoView({behavior:RM?'auto':'smooth'})};
+/* #samstag-5 oder #spannungsfall öffnet das passende Kapitel; #vorschau zeigt alle Kapitel (für die Kursleitung, nur in diesem Tab) */
+const spGo=h=>{if(h==='vorschau'){try{sessionStorage.setItem('gET.vorschau','1')}catch(e){}spVorschau=true;spFrei=SP.length;spPick(spSel);return true}
+  const m=h.match(/^samstag-(\d+)$/),k=m?+m[1]:kapOf(h);if(!k||k>spFrei)return false;
+  spPick(k-1);const el=m?$('kap-kopf'):$(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:RM?'auto':'smooth'}));return true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=decodeURIComponent(a.getAttribute('href').slice(1));
+  if(h&&kapOf(h)!==0||/^samstag-\d+$/.test(h)){if(spGo(h))e.preventDefault()}});
+addEventListener('hashchange',()=>spGo(decodeURIComponent(location.hash.slice(1))));
+$('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)spPick(+b.id.slice(4),true)});
+$('sp-days').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(spSel+k+spFrei)%spFrei;spPick(n);$('sp-t'+n).focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('#kap-kopf button,#kap-fuss button');if(!b)return;
+  if(b.id==='sp-prev')spPick(spSel-1,true);else if(b.id==='sp-next')spPick(spSel+1,true);
+  else if(b.id==='sp-ok'){spDone=spDone.includes(spSel)?spDone.filter(x=>x!==spSel):[...spDone,spSel].sort((a,b)=>a-b);store.set('gET.spDone',spDone);spDays();spShow();$('sp-ok').focus()}
+  else if(b.id==='sp-go'){const d=SP[spSel];rtSetPool(d.g?d.g.map(t=>GEN.findIndex(f=>f().t===t)).filter(i=>i>=0):null,`Samstag ${spSel+1}: ${d.g?d.g.join(', '):'alle Themen'}`);
+    document.getElementById('training').scrollIntoView({behavior:RM?'auto':'smooth'});$('rt-in').focus({preventScroll:true})}});
+/* Rechentrainer: ohne Auswahl nur die Themen der freigegebenen Samstage */
+rtBase=()=>{const all=GEN.map((_,k)=>k);if(spFrei>=SP.length)return all;const t=new Set();
+  for(const d of SP.slice(0,spFrei)){if(!d.g)return all;d.g.forEach(x=>t.add(x))}return all.filter(k=>t.has(GEN[k]().t))};
+const rtSetPool=(pool,label)=>{rtPool=pool&&pool.length?pool:null;$('rt-pool').hidden=!rtPool;if(rtPool)$('rt-pool-t').textContent=label;rtLast=-1;rtNew()};
+$('rt-all').addEventListener('click',()=>rtSetPool(null));
+spDays();spShow();
+{const h=decodeURIComponent(location.hash.slice(1));if(h)spGo(h)}
 
 /* ---------- loop ---------- */
 let last=performance.now();
