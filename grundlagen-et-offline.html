@@ -464,7 +464,7 @@ body.hilfe-an{padding-bottom:64px}
 <p class="note">Gesuchte Größe zuhalten: oben geteilt durch unten, unten nebeneinander mal. Das funktioniert für jede Formel der Form \(a = b \cdot c\), etwa \(P = U \cdot I\) oder \(W = P \cdot t\).</p>
 <h3>Fünf Schritte</h3>
 <ol><li>Gesuchte Größe markieren.</li><li>Brüche beseitigen: mit dem Nenner malnehmen.</li><li>Klammern auflösen, Gesuchte auf eine Seite bringen.</li><li>Ausklammern, durch den Rest teilen, bei Bedarf Wurzel ziehen.</li><li>Probe mit Zahlen und Einheiten.</li></ol>
-<p class="ex"><b>Prüfungsbezug:</b> Das brauchst du in allen drei Handlungsfeldern von Teil II. Wer hier sicher ist, verliert keine Punkte beim Einsetzen.</p>
+<p class="ex"><b>Prüfungsbezug:</b> Das brauchst du in allen drei Handlungsfeldern von Teil II. Ein Fehler beim Umstellen macht jede folgende Rechnung falsch, auch wenn der Ansatz stimmt. Wer sicher umstellt, bekommt die Punkte für seine Rechnung.</p>
 </div>
 <div class="panel fg">
 <h3 style="margin-top:0">Umstell-Spiel</h3>
@@ -714,6 +714,7 @@ body.hilfe-an{padding-bottom:64px}
 </div>
 </div></section>
 
+<section class="band kap-praxis" id="kap-praxis"></section>
 <section class="band kap-fuss" id="kap-fuss"></section>
 </div>
 
@@ -1758,7 +1759,7 @@ const CODE={
 },
 "umstellen": {
 "t": "Ohmsches Gesetz: eine Formel, nach jeder Größe umgestellt",
-"py": "# Ohmsches Gesetz: eine Formel, nach jeder Größe umgestellt\ndef spannung(R, I):\n    return R * I          # U = R · I\n\ndef widerstand(U, I):\n    return U / I          # R = U / I\n\ndef strom(U, R):\n    return U / R          # I = U / R\n\nprint(\"U =\", spannung(R=24, I=0.5), \"V\")\nprint(\"R =\", widerstand(U=12, I=0.5), \"Ohm\")\nprint(\"I =\", strom(U=12, R=24), \"A\")",
+"py": "# Ohmsches Gesetz: eine Formel, nach jeder Größe umgestellt\ndef spannung(R, I):\n    return R * I          # U = R · I\n\ndef widerstand(U, I):\n    return U / I          # R = U / I\n\ndef strom(U, R):\n    return U / R          # I = U / R\n\nprint(\"U =\", spannung(24, 0.5), \"V\")\nprint(\"R =\", widerstand(12, 0.5), \"Ohm\")\nprint(\"I =\", strom(12, 24), \"A\")",
 "out": "U = 12.0 V\nR = 24.0 Ohm\nI = 0.5 A",
 "st": "(* Ohmsches Gesetz, nach dem Strom umgestellt: I = U / R *)\nFUNCTION Strom : REAL\nVAR_INPUT\n    U : REAL;   (* Spannung in V *)\n    R : REAL;   (* Widerstand in Ohm *)\nEND_VAR\n\nIF R > 0.0 THEN\n    Strom := U / R;\nELSE\n    Strom := 0.0;   (* nie durch null teilen: die SPS geht sonst in Stopp *)\nEND_IF;\nEND_FUNCTION",
 "guess": {
@@ -1772,7 +1773,7 @@ const CODE={
 "c": "abs(R_lampe - 230 / 0.26) < 0.5",
 "h": [
 "Welche der drei Funktionen liefert einen Widerstand, und welche Werte braucht sie?",
-"Muster: ergebnis = widerstand(U=..., I=...) mit den Werten der Lampe."
+"Muster: ergebnis = widerstand(U, I), erst die Spannung, dann der Strom der Lampe."
 ]
 },
 {
@@ -2528,6 +2529,10 @@ const spShow=()=>{const n=spSel,d=SP[n],done=spDone.includes(n);
   document.querySelectorAll('#kap-inhalt > [data-kap]').forEach(e=>{e.hidden=+e.dataset.kap!==n+1});
   let alt=false;document.querySelectorAll('#kap-inhalt > section:not([hidden]):not(.kap-kopf)').forEach(s=>{s.classList.toggle('alt',alt);alt=!alt});
   const topics=d.g?d.g.join(', '):'alle Aufgaben';
+  /* Praxisteil und Hausaufgabe: eigener Abschnitt nach den Inhalten des Kapitels */
+  $('kap-praxis').innerHTML=`<div class="wrap"><div class="sp-g"><h2>Praxisteil</h2><p>Übungsaufgaben mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
+  <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button></div>
+  <div class="hausaufgabe"><span class="tag">Hausaufgabe</span><h4>Bis zum nächsten Samstag</h4><p>Diese Aufgaben sind bis zum nächsten Kurstag dran, zusammen etwa 30 Minuten:</p><ol class="sp-l">${[...(pyOn&&pyCount(n+1).all?[`Im <a href="#labor-${Object.keys(CODE).find(j=>pyKap(j)===n+1)}">Python-Labor dieses Kapitels</a> alle ${pyCount(n+1).all} Aufgaben lösen.`]:[]),...d.w].map(x=>`<li>${docLink(tx(x))}</li>`).join('')}</ol><p class="sterne" id="kap-sterne" hidden></p></div></div></div>`;
   $('kap-kopf').innerHTML=`<div class="wrap">${spHinweis&&spNeu===n+1?`<p class="neu-k">Neu freigeschaltet</p>`:''}<div class="sp-g">
   <span class="tag">Samstag ${n+1} von ${SP.length} · 8 UE</span><h2 id="kap-titel">${spEsc(d.t)}</h2>
   ${d.f?`<p class="frage"><b>Zum Nachdenken, bevor es losgeht</b>${tx(d.f)}</p>`:''}
@@ -2535,9 +2540,7 @@ const spShow=()=>{const n=spSel,d=SP[n],done=spDone.includes(n);
   <h4>Ziel</h4><p>${tx(d.z)}</p>
   <h4>Herausforderungen</h4>${spList(d.i)}
   <h4>Aus dem Handout</h4>${spList(d.h)}
-  <h4>Praxisteil</h4><p>Übungsaufgaben mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
-  <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button></div>
-  <div class="hausaufgabe"><span class="tag">Hausaufgabe</span><h4>Bis zum nächsten Samstag</h4><p>Diese Aufgaben sind bis zum nächsten Kurstag dran, zusammen etwa 30 Minuten:</p><ol class="sp-l">${[...(pyOn&&pyCount(n+1).all?[`Im <a href="#labor-${Object.keys(CODE).find(j=>pyKap(j)===n+1)}">Python-Labor dieses Kapitels</a> alle ${pyCount(n+1).all} Aufgaben lösen.`]:[]),...d.w].map(x=>`<li>${docLink(tx(x))}</li>`).join('')}</ol><p class="sterne" id="kap-sterne" hidden></p></div></div></div>`;
+</div></div>`;
   $('kap-fuss').innerHTML=`<div class="wrap"><div class="btns">${n?`<button class="btn" type="button" id="sp-prev">← Samstag ${n}</button>`:''}<button class="btn" type="button" id="sp-ok" aria-pressed="${done}">${done?'Erledigt ✓':'Kapitel als erledigt markieren'}</button>${n+1<spFrei?`<button class="btn pri" type="button" id="sp-next">Samstag ${n+2} →</button>`:''}</div>${n+1>=spFrei&&n+1<SP.length?`<p class="note">Samstag ${n+2} wird nach dem nächsten Kurstag freigeschaltet.</p>`:''}</div>`;
   $('kap-inhalt').setAttribute('aria-labelledby','sp-t'+n);spStars();heroSet(n+1)};
 /* Ansichten: Übersicht (pfad), Kapitel (kap) oder Übungsaufgaben (training) */
@@ -2563,7 +2566,7 @@ addEventListener('hashchange',()=>spGo(spDec(location.hash.slice(1))));
 addEventListener('popstate',()=>spGo(spDec(location.hash.slice(1))));
 $('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){spSetView('kap');spPick(+b.id.slice(4),true)}});
 $('sp-days').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(spSel+k+spFrei)%spFrei;spPick(n);$('sp-t'+n).focus()});
-document.addEventListener('click',e=>{const b=e.target.closest('#kap-kopf button,#kap-fuss button');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('#kap-kopf button,#kap-praxis button,#kap-fuss button');if(!b)return;
   if(b.id==='sp-prev')spPick(spSel-1,true);else if(b.id==='sp-next')spPick(spSel+1,true);
   else if(b.id==='sp-ok'){spDone=spDone.includes(spSel)?spDone.filter(x=>x!==spSel):[...spDone,spSel].sort((a,b)=>a-b);store.set('gET.spDone',spDone);spDays();spShow();$('sp-ok').focus()}
   else if(b.id==='sp-go'){const d=SP[spSel];rtSetPool(d.g?d.g.map(t=>GEN.findIndex(f=>f().t===t)).filter(i=>i>=0):null,`Samstag ${spSel+1}: ${d.g?d.g.join(', '):'alle Themen'}`);
@@ -2597,7 +2600,7 @@ const HILFE=[
 ['#ls-box','Erzeugt einen Code ohne Namen mit deinem Lernstand. Die Kursleitung wertet alle Codes gemeinsam aus.'],
 ['.frage','Frage zum Einstieg. Überleg dir eine Antwort, bevor du weiterliest; im Kurs sprechen wir darüber.'],
 ['.wdh','Eine Aufgabe aus einem früheren Samstag. Ohne Hilfe gelöst, zählt sie als Nachweis im Lernstand.'],
-['#kap-kopf a[href*=".pdf"]','Öffnet die Formelsammlung als PDF auf der passenden Seite, in einem neuen Tab.'],
+['#kap-kopf a[href*=".pdf"],#kap-praxis a[href*=".pdf"]','Öffnet die Formelsammlung als PDF auf der passenden Seite, in einem neuen Tab.'],
 ['#sp-go','Startet die Übungsaufgaben nur mit den Themen dieses Samstags.'],
 ['.sterne','Sterne: gelöste Python-Aufgaben in diesem Kapitel.'],
 ['.hausaufgabe','Das ist bis zum nächsten Kurstag zu tun. Die Links führen direkt zum passenden Abschnitt.'],
