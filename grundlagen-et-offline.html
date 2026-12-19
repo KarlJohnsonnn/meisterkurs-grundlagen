@@ -207,8 +207,8 @@ button:disabled{opacity:.45;cursor:default}
 .f{display:flex;align-items:center;flex-wrap:wrap;column-gap:.3em;box-sizing:border-box;width:100%;min-height:var(--fh,68px);font-size:18px;padding:8px 14px;border-radius:0;background:var(--card);border:1px solid var(--line);margin:0;max-width:100%;overflow-x:auto}
 p:has(>.f){display:flex;flex-direction:column;gap:8px}
 .alt .f{background:var(--bg)}
-.ex{font-size:15px;color:var(--mute);margin-top:14px}.ex b{color:var(--ink)}
-.note{font-size:14px;color:var(--mute);margin-top:10px}
+.ex{font-size:16px;color:var(--ink);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.ex b{color:var(--ink)}
+.note{font-size:15px;color:var(--ink);margin-top:10px}
 .ok{color:var(--b)}.bad{color:var(--red)}
 .rows{display:grid;gap:10px;margin-top:12px}
 .row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:15px}
@@ -273,7 +273,7 @@ footer a{color:var(--ink);text-underline-offset:2px}
 #sp-d h3{margin-top:10px}#sp-d h4{font:700 18px 'Barlow Condensed',Barlow,sans-serif;margin:16px 0 6px}
 .sp-l{margin:0 0 8px;padding-left:20px}.sp-l li{margin:3px 0}
 .sp-links{display:flex;flex-wrap:wrap;gap:6px}
-.sp-a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.sp-a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
 .sp-a:hover{border-color:var(--ink)}
 .rt-th{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .rt-th-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}.rt-th-k b{font:700 20px 'Barlow Condensed',Barlow,sans-serif}.rt-th-k span{font-size:14px;color:var(--mute)}
@@ -319,6 +319,10 @@ footer a{color:var(--ink);text-underline-offset:2px}
 .sp-days button.zu span{display:block;color:var(--mute)}
 nav a[aria-current]{background:var(--y);color:#151515}
 .kap-kopf h2{margin-top:10px}
+#kap-kopf .sp-g>h4{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+#kap-kopf .sp-g>p:not(.frage){max-width:none}
+.hausaufgabe{margin-top:26px;padding:16px 18px;border:2px solid var(--ink);border-left-width:8px;background:var(--bg);max-width:46em}
+.hausaufgabe h4{margin:8px 0 6px!important}.hausaufgabe .sp-l{margin-bottom:4px}.hausaufgabe .sterne{margin:10px 0 0}
 .frage{background:var(--y);color:#151515;padding:14px 16px;font-size:18px;line-height:1.45;max-width:46em}
 .frage b{display:block;font:700 15px Barlow,sans-serif;margin-bottom:4px}
 .neu-k{display:inline-block;margin:0 0 8px;padding:4px 12px;background:var(--b);color:var(--onb);font-weight:700}
@@ -773,6 +777,8 @@ const KX=window.katex;
 const plain=t=>t.replace(/\\(?:mathrm|text|operatorname)\{([^}]*)\}/g,'$1').replace(/\\[dt]?frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/($2)').replace(/\{,\}/g,',').replace(/\\[,;:! ]/g,' ').replace(/\\cdot/g,'·').replace(/\\Omega/g,'Ω').replace(/\\varphi/g,'φ').replace(/\\tau/g,'τ').replace(/\\Delta/g,'Δ').replace(/\\%/g,'%').replace(/\^\\circ/g,'°').replace(/\\sqrt/g,'√').replace(/\\overline\{([^}]*)\}/g,'¬($1)').replace(/\\wedge/g,'∧').replace(/\\vee/g,'∨').replace(/\\oplus/g,'⊕').replace(/\\pi/g,'π').replace(/\\gamma/g,'γ').replace(/\\eta/g,'η').replace(/\\alpha/g,'α').replace(/\\vartheta/g,'ϑ').replace(/\\hat\s*\{?u\}?/g,'û').replace(/\\ddot\s*\{?u\}?/g,'ü').replace(/\\(cos|sin|tan|ln|log)\b/g,'$1 ').replace(/\\Phi/g,'Φ').replace(/\\rho/g,'ρ').replace(/\\omega/g,'ω').replace(/\\quad/g,'  ').replace(/\\(left|right)/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'');
 const T=(t,d)=>KX?KX.renderToString(t,{throwOnError:false,strict:'ignore',displayMode:!!d}):esc(plain(t));
 const tx=s=>s.replace(/\\\((.+?)\\\)/g,(m,t)=>T(t));
+/* Aufgabentext: die abschließende Frage in eine eigene Zeile */
+const qnl=q=>{const m=String(q).match(/^([\s\S]*[.!:])\s+([^.!?]*\?)\s*$/);return m?tx(m[1])+'<br>'+tx(m[2]):tx(q)};
 const put=(id,t)=>{$(id).innerHTML=T(t)};
 const nf=(x,d=2)=>Number.isFinite(x)?((+x.toFixed(d))||0).toLocaleString('de-DE',{maximumFractionDigits:d}):'–';
 const sig=(x,s=3)=>Number.isFinite(x)?Number(x.toPrecision(s)).toLocaleString('de-DE',{maximumFractionDigits:12}):'–';
@@ -1579,7 +1585,7 @@ const rtSol=()=>rt.s.split(/;\\quad\s*/).map(x=>T(x,true)).join('');
 const rtAns=()=>T((rt.x?String(rt.a):rt.m?NT(rt.a.toFixed(2).replace('.',',')):s3(rt.a))+ut(rt.u));
 const rtTipBtn=()=>{const n=rt&&rt.h?rt.h.length:0,b=$('rt-tip');b.disabled=rtTip>=n;b.textContent=rtTip>=n&&n?'Keine weiteren Tipps':rtTip?'Noch ein Tipp':'Tipp'};
 const rtNew=()=>{let i;const pool=rtPool||rtBase();do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===rtLast&&pool.length>1);rtLast=i;rt=GEN[i]();rtDone=false;rtTip=0;if(stL){stL=null;stUI(false)}
-  $('rt-tag').textContent=rt.t;$('rt-q').innerHTML=tx(rt.q);$('rt-u').innerHTML=rt.u?T(ut(rt.u).replace(/^\\,/,'')):'';$('rt-in').value='';$('rt-fb').innerHTML='';$('rt-hint').innerHTML='';$('rt-sol').innerHTML='';rtTipBtn()};
+  $('rt-tag').textContent=rt.t;$('rt-q').innerHTML=qnl(rt.q);$('rt-u').innerHTML=rt.u?T(ut(rt.u).replace(/^\\,/,'')):'';$('rt-in').value='';$('rt-fb').innerHTML='';$('rt-hint').innerHTML='';$('rt-sol').innerHTML='';rtTipBtn()};
 const rtFirst=(ok,cat)=>{if(rtDone)return;rtDone=true;rtT++;rtLog('n');if(!ok&&cat)rtLog('falsch',cat);zaehle(`rt/${rt.id}/${ok?(rtTip?'richtig-mit-tipp':'richtig'):'falsch-'+(cat||'ohne')}`,1);if(ok){rtR++;rtS++;if(!rtTip)rtLog('ok1');if(rtS>rtB){rtB=rtS;store.set('gET.rtBest',rtB)}}else rtS=0;rtScore()};
 /* Rückfrage passend zum Fehler: bekannter Fehlwert, sonst Zehnerpotenz, sonst allgemein. Liefert [Text, Fehlerart]; die Fehlerart (w0, w1, zehn, sonst) geht in den Lernstand */
 const rtWhy=x=>{const near=(p,q)=>Math.abs(p-q)<=0.02*Math.abs(q);
@@ -1610,7 +1616,7 @@ const stInfo=()=>{const r=stRuns();$('st-last').textContent=r.length?'Bisher: '+
 const stUI=on=>{$('rt-tip').hidden=on;$('rt-show').hidden=on;$('rt-next').textContent=on?'Weiß ich nicht':'Nächste Aufgabe';document.querySelector('#training .rt-th').hidden=on;$('st-go').disabled=on;
   document.querySelector('#training .score').hidden=on;if(!on)$('rt-pool').hidden=!rtPool};
 const stShow=()=>{rt=stL.items[stL.i];rtDone=false;rtTip=0;
-  $('rt-tag').textContent=`Standortbestimmung · Aufgabe ${stL.i+1} von ${stL.items.length}`;$('rt-q').innerHTML=tx(rt.q);$('rt-u').innerHTML=rt.u?T(ut(rt.u).replace(/^\\,/,'')):'';
+  $('rt-tag').textContent=`Standortbestimmung · Aufgabe ${stL.i+1} von ${stL.items.length}`;$('rt-q').innerHTML=qnl(rt.q);$('rt-u').innerHTML=rt.u?T(ut(rt.u).replace(/^\\,/,'')):'';
   $('rt-in').value='';$('rt-fb').innerHTML='';$('rt-hint').innerHTML='';$('rt-sol').innerHTML='';$('rt-in').focus({preventScroll:true})};
 const stNext=(ok,cat)=>{stL.res.push([rt.id,ok?1:0,ok?'':cat||'sonst']);stL.i++;if(stL.i<stL.items.length){stShow();return}
   const runs=stRuns(),k=stL.res.filter(x=>x[1]).length;runs.push({t:Date.now(),r:stL.res});store.set('gET.st',runs);zaehle(`st/${runs.length===1?'erste':'weitere'}/${k}-von-${stL.res.length}`,1);
@@ -1632,78 +1638,78 @@ $('ls-copy').addEventListener('click',async()=>{const ta=$('ls-code');try{await 
 /* ---------- Samstagspfad: Daten ---------- */
 const FREIGABE=2; /* FREIGABE: Kapitel bis zu diesem Samstag sind sichtbar. tools/publish-site.sh setzt den Wert für die Kursseite. */
 const SP=[
-{k:'Start',f:'Eine Glühlampe und ein Wasserkocher hängen an derselben Steckdose. Warum fließt durch den Wasserkocher viel mehr Strom?',t:'Ankommen und Rechenhandwerk',z:'Jeder weiß, wo er steht, und bedient den Taschenrechner sicher.',
+{k:'Start',f:'Eine Glühlampe und ein Wasserkocher hängen an derselben Steckdose. Warum fließt durch den Wasserkocher viel mehr Strom?',t:'Ankommen und Rechenhandwerk',z:'Jeder weiß, wo er steht, und bedient den Taschenrechner sicher.<br>Grundregel: Erst überschlagen, dann rechnen. Ein Ergebnis ohne Einheit zählt nicht.',
  i:['Eingangstest: 30 Minuten, 15 Aufgaben aus Formelsammlung 1 und 2','Brüche, Dreisatz, Prozentrechnung','Zehnerpotenzen und Vorsätze: \\(\\mathrm{k}\\), \\(\\mathrm{M}\\), \\(\\mathrm{m}\\), \\(\\text{µ}\\)','Taschenrechner: EXP-Taste, Klammern, Speicher; Python als Taschenrechner','Einstieg mit dem Ohmschen Gesetz \\(U = R \\cdot I\\)'],
- s:['start'],h:['Formelsammlung 1: Allgemeines Rechnen'],g:['Ohmsches Gesetz'],
- w:['Python-Labor: beide Aufgaben lösen','Selbsttest von Formelsammlung 1']},
-{k:'Umstellen',f:'Du kennst \\(U = R \\cdot I\\). Wie kommst du an \\(I\\), ohne eine neue Formel auswendig zu lernen?',t:'Formeln umstellen',z:'Jede Formel nach jeder Größe auflösen, auch mit Bruch und Quadrat.',
- i:['Grundregel: Was links passiert, passiert auch rechts','Gesuchte Größe im Nenner, im Quadrat, unter der Wurzel','Größe kommt zweimal vor: ausklammern','Leiterwiderstand \\(R = \\dfrac{l}{\\gamma \\cdot A}\\) und warmer Widerstand \\(R_\\mathrm{w} = R_{20} \\cdot (1 + \\alpha \\cdot \\Delta\\vartheta)\\)','Lösungsschema: Gegeben, Gesucht, Formel, umstellen, einsetzen, prüfen'],
- s:['umstellen'],h:['Formelsammlung 2: Gleichungen'],g:['Leiterwiderstand','Ohmsches Gesetz'],
- w:['Formelspiel, bis 10 Runden in Folge stimmen','Selbsttest von Formelsammlung 2']},
-{k:'Leistung',f:'Ein Heizlüfter mit \\(2\\,\\mathrm{kW}\\) läuft eine Stunde, ein Ladegerät mit \\(5\\,\\mathrm{W}\\) ein ganzes Jahr im Standby. Was kostet mehr? Erst schätzen.',t:'Arbeit, Leistung, Wirkungsgrad',z:'Leistung und Energie berechnen und in Euro umrechnen.',
+ s:['start'],h:['Formelsammlung 1 (Allgemeines Rechnen): Vorzeichen, Brüche, Runden, Dreisatz, Prozent, Klammern, Potenzen, Zehnerpotenzen, Wurzeln'],g:['Ohmsches Gesetz'],
+ w:['Den Selbsttest von Formelsammlung 1 rechnen und mit den Lösungen vergleichen.']},
+{k:'Umstellen',f:'Du kennst \\(U = R \\cdot I\\). Wie leitest du daraus die Formel für \\(I\\) ab?',t:'Formeln umstellen',z:'Jede Formel nach jeder Größe auflösen.<br>Grundregel: Was links passiert, passiert auch rechts.',
+ i:['Gesuchte Größe im Nenner, im Quadrat, unter der Wurzel','Größe kommt mehrfach vor: ausklammern','Leiterwiderstand \\(R = \\dfrac{l}{\\gamma \\cdot A}\\) und warmer Widerstand \\(R_\\mathrm{w} = R_{20} \\cdot (1 + \\alpha \\cdot \\Delta\\vartheta)\\)','Lösungsschema: Gegeben, Gesucht, Formel, Umstellen, Einsetzen, Prüfen'],
+ s:['umstellen'],h:['Formelsammlung 2 (Gleichungen): die Waage und die Umkehrrechnungen, fünf Schritte zum Umstellen, Gesuchte im Nenner, Gesuchte kommt mehrfach vor (Spannungsteiler), Quadrat und Wurzel, Einheitenprobe'],g:['Leiterwiderstand','Ohmsches Gesetz'],
+ w:['Das <a href="#umstellen">Formelspiel unter „Formeln umstellen“</a> spielen, bis 10 Formeln in Folge auf Anhieb stimmen.','Den Selbsttest von Formelsammlung 2 rechnen und mit den Lösungen vergleichen.']},
+{k:'Leistung',f:'Ein Heizlüfter mit \\(2\\,\\mathrm{kW}\\) läuft eine Stunde, ein Ladegerät mit \\(5\\,\\mathrm{W}\\) ein ganzes Jahr im Standby. Was kostet mehr? Erst schätzen.',t:'Arbeit, Leistung, Wirkungsgrad',z:'Leistung und Energie berechnen und in Euro umrechnen.<br>Grundregel: Energie ist Leistung mal Zeit, \\(W = P \\cdot t\\); abgerechnet wird in \\(\\mathrm{kWh}\\).',
  i:['\\(P = U \\cdot I = I^2 \\cdot R = \\dfrac{U^2}{R}\\)','Arbeit in \\(\\mathrm{kWh}\\), Energiekosten, Standby','Wirkungsgrad und Wirkungsgradkette \\(\\eta = \\eta_1 \\cdot \\eta_2\\)','Drehzahl, Drehmoment, \\(P = 2\\pi \\cdot n \\cdot M\\) mit \\(n\\) in \\(\\mathrm{s}^{-1}\\): \\(\\mathrm{min}^{-1}\\) vom Typenschild durch 60 teilen','Flächen und Leiterquerschnitte'],
- s:['start'],h:['Formelsammlung 5: Technisches Rechnen'],g:['Wirkungsgrad','Energiekosten'],
- w:['Die eigene Stromrechnung nachrechnen: Verbrauch mal Preis','Aufgaben von Formelsammlung 5']},
-{k:'Gleichstrom',f:'Zu einer Lampe kommt eine zweite parallel dazu. Wird der Gesamtwiderstand größer oder kleiner, und warum?',t:'Gleichstromkreise',z:'Reihen-, Parallel- und gemischte Schaltungen sicher berechnen.',
+ s:['start'],h:['Formelsammlung 5 (Technisches Rechnen): Einheitenvorsätze, Flächen, Drehbewegung, Drehmoment','Formelsammlung 5, Seite 2: Arbeit, Leistung, Wirkungsgrad, Energiekosten'],g:['Wirkungsgrad','Energiekosten'],
+ w:['Die eigene Stromrechnung nachrechnen: Verbrauch in kWh mal Preis, dann mit dem Rechnungsbetrag vergleichen.','Die Aufgaben von Formelsammlung 5 rechnen.']},
+{k:'Gleichstrom',f:'Zu einer Lampe kommt eine zweite parallel dazu. Wird der Gesamtwiderstand größer oder kleiner, und warum?',t:'Gleichstromkreise',z:'Reihen-, Parallel- und gemischte Schaltungen sicher berechnen.<br>Grundregel: In Reihe fließt überall derselbe Strom, parallel liegt überall dieselbe Spannung.',
  i:['Reihe, parallel, gemischt: Gesamtwiderstand','Kirchhoff: Knotenregel und Maschenregel','Spannungsteiler und Stromteiler, belasteter Spannungsteiler','Richtig messen: Innenwiderstand des Messgeräts'],
- s:['schaltungen'],h:['Formelsammlung 6: Anwendung in der E-Technik'],g:['Ohmsches Gesetz'],
- w:['Auf der Seite erst das Ergebnis schätzen, dann den Schieber prüfen','Eine gemischte Schaltung aus dem Handout rechnen']},
-{k:'Leitung',f:'Warum leuchtet eine Lampe am Ende einer langen, dünnen Leitung dunkler als direkt am Verteiler?',t:'Leitungen: Widerstand und Spannungsfall',z:'Den Spannungsfall einer Leitung berechnen und bewerten.',
+ s:['schaltungen'],h:['Formelsammlung 2 (Gleichungen): Parallelschaltung zweier Widerstände umstellen, Spannungsteiler nach \\(R_2\\) auflösen'],g:['Ohmsches Gesetz'],
+ w:['Im Abschnitt <a href="#schaltungen">Reihen- und Parallelschaltung</a> bei drei Einstellungen erst das Ergebnis schätzen, dann mit dem Schieber prüfen.','Eine gemischte Schaltung aus dem Handout durchrechnen und die Probe machen.']},
+{k:'Leitung',f:'Warum leuchtet eine Lampe am Ende einer langen, dünnen Leitung dunkler als direkt am Verteiler?',t:'Leitungen: Widerstand und Spannungsfall',z:'Den Spannungsfall einer Leitung berechnen und bewerten.<br>Grundregel: Der Strom fließt hin und zurück, die Leitungslänge zählt deshalb doppelt.',
  i:['Hin- und Rückleiter: der Faktor 2','Wechselstrom mit ohmscher Last, \\(\\cos\\varphi = 1\\); Drehstrom folgt beim Bemessen','In Prozent umrechnen, Grenzwerte: \\(3\\,\\%\\) ab Zähler (DIN 18015-1)','Mindestquerschnitt rechnen und auf den Normquerschnitt aufrunden','Verlustleistung in der Leitung'],
- s:['spannungsfall'],h:['Formelsammlung 6: Anwendung in der E-Technik','Formelsammlung 7, Seite 2: Spannungsfall'],g:['Spannungsfall','Leiterwiderstand'],
- w:['Drei Leitungen aus dem eigenen Betrieb nachrechnen','Rechentrainer: Spannungsfall']},
-{k:'Kondensator',f:'Ein Kondensator wird über einen Widerstand geladen. Warum wird das Laden zum Ende hin immer langsamer?',t:'Kondensator und Magnetfeld',z:'Laden und Entladen verstehen, Induktion qualitativ erklären.',
+ s:['spannungsfall'],h:['Formelsammlung 6 (Anwendung in der E-Technik): Spannungsfall auf Leitungen','Formelsammlung 7, Seite 2: Spannungsfall bei Wechsel- und Drehstrom'],g:['Spannungsfall','Leiterwiderstand'],
+ w:['Drei Leitungen aus dem eigenen Betrieb nachrechnen: Länge, Querschnitt, Strom, Spannungsfall in Prozent.','In den <a href="#training">Übungsaufgaben</a> das Thema Spannungsfall wählen und 10 Aufgaben lösen.']},
+{k:'Kondensator',f:'Ein Kondensator wird über einen Widerstand geladen. Warum wird das Laden zum Ende hin immer langsamer?',t:'Kondensator und Magnetfeld',z:'Laden und Entladen verstehen, Induktion qualitativ erklären.<br>Grundregel: Nach \\(1\\,\\tau\\) sind \\(63\\,\\%\\) erreicht, nach \\(5\\,\\tau\\) gilt der Vorgang als abgeschlossen.',
  i:['Kapazität, Reihen- und Parallelschaltung, gespeicherte Energie','Laden und Entladen: \\(\\tau = R \\cdot C\\), \\(63\\,\\%\\) nach \\(1\\,\\tau\\), fertig nach \\(5\\,\\tau\\)','e-Funktion auf dem Taschenrechner','Magnetfeld, Induktion, Lenzsche Regel (ohne Rechnung)','Selbstinduktion: Abschaltspannung, Freilaufdiode'],
- s:['kondensator'],h:['Formelsammlung 6: e-Funktion'],g:['Kondensator'],
- w:['Auf der Seite \\(R\\) und \\(C\\) ändern und \\(\\tau\\) vorher ausrechnen','Aufgaben zur e-Funktion aus Formelsammlung 6']},
-{k:'Sinus',f:'Auf dem Typenschild steht \\(230\\,\\mathrm{V}\\). Liegt im Scheitel der Sinuskurve mehr oder weniger an, und warum?',t:'Wechselstrom: Sinus und Zeiger',z:'Sinusgrößen lesen und R, L, C im Zeigerbild darstellen.',
+ s:['kondensator'],h:['Formelsammlung 6 (Anwendung in der E-Technik): Kondensator laden und entladen, Zeitkonstante, e-Funktion'],g:['Kondensator'],
+ w:['Im Abschnitt <a href="#kondensator">Kondensator laden und entladen</a> \\(R\\) und \\(C\\) ändern und \\(\\tau\\) jeweils vorher ausrechnen.','Die Aufgaben zur e-Funktion aus Formelsammlung 6 rechnen.']},
+{k:'Sinus',f:'Auf dem Typenschild steht \\(230\\,\\mathrm{V}\\). Liegt im Scheitel der Sinuskurve mehr oder weniger an, und warum?',t:'Wechselstrom: Sinus und Zeiger',z:'Sinusgrößen lesen und R, L, C im Zeigerbild darstellen.<br>Grundregel: Der Effektivwert ist der Scheitelwert geteilt durch \\(\\sqrt{2}\\).',
  i:['Scheitelwert, Effektivwert, \\(f\\), \\(T\\), \\(\\omega\\)','Rechtwinkliges Dreieck: \\(\\sin\\), \\(\\cos\\), \\(\\tan\\), Pythagoras','\\(X_L = 2\\pi f L\\), \\(X_C = \\dfrac{1}{2\\pi f C}\\), Scheinwiderstand \\(Z\\)','Phasenverschiebung bei R, L und C','R-L-Reihenschaltung: Motor, Vorschaltgerät'],
- s:['sinus'],h:['Formelsammlung 3: Trigonometrie','Formelsammlung 6: Wechselstrom'],g:['Effektivwert'],
- w:['Selbsttest von Formelsammlung 3','Zeigerbild für einen Motor mit \\(\\cos\\varphi = 0{,}8\\) skizzieren']},
-{k:'Drehstrom',f:'Zwischen zwei Außenleitern misst du \\(400\\,\\mathrm{V}\\), zwischen Außenleiter und N \\(230\\,\\mathrm{V}\\). Warum nicht \\(460\\,\\mathrm{V}\\)?',t:'Drehstrom: Stern und Dreieck',z:'Strang- und Leitergrößen in Stern und Dreieck sicher unterscheiden.',
+ s:['sinus'],h:['Formelsammlung 3 (Trigonometrie): rechtwinkliges Dreieck, Pythagoras, Sinus, Kosinus, Tangens, Bogenmaß, Sinusfunktion im Liniendiagramm','Formelsammlung 6 (Anwendung in der E-Technik): Zeigerdiagramme und Leistung im Wechselstromkreis'],g:['Effektivwert'],
+ w:['Den Selbsttest von Formelsammlung 3 rechnen und mit den Lösungen vergleichen.','Ein Zeigerbild für einen Motor mit \\(\\cos\\varphi = 0{,}8\\) skizzieren und mitbringen.']},
+{k:'Drehstrom',f:'Zwischen zwei Außenleitern misst du \\(400\\,\\mathrm{V}\\), zwischen Außenleiter und N \\(230\\,\\mathrm{V}\\). Warum nicht \\(460\\,\\mathrm{V}\\)?',t:'Drehstrom: Stern und Dreieck',z:'Strang- und Leitergrößen in Stern und Dreieck sicher unterscheiden.<br>Grundregel: Zwischen zwei Außenleitern liegt das \\(\\sqrt{3}\\)-fache der Strangspannung.',
  i:['Erzeugung, \\(120^\\circ\\), Außenleiter- und Strangspannung, \\(\\sqrt{3}\\)','Stern: \\(U = \\sqrt{3} \\cdot U_\\mathrm{Str}\\); Dreieck: \\(I = \\sqrt{3} \\cdot I_\\mathrm{Str}\\)','\\(P = \\sqrt{3} \\cdot U \\cdot I \\cdot \\cos\\varphi\\), \\(P_\\Delta = 3 \\cdot P_\\mathrm{Y}\\)','Unsymmetrische Last und Neutralleiterstrom (Überblick)'],
- s:['drehstrom'],h:['Formelsammlung 6: Drehstrom'],g:['Drehstrom','Stern und Dreieck'],
- w:['Auf der Seite zwischen Stern und Dreieck wechseln und die Leistung vorher schätzen','Rechentrainer: Stern und Dreieck']},
-{k:'Blindleistung',f:'Ein Motor nimmt Blindleistung auf, die er gar nicht in Arbeit umsetzt. Warum stört das den Netzbetreiber trotzdem?',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen, eine typische Prüfungsaufgabe.',
+ s:['drehstrom'],h:['Formelsammlung 6 (Anwendung in der E-Technik): Leistung im Wechsel- und Drehstromkreis'],g:['Drehstrom','Stern und Dreieck'],
+ w:['Im Abschnitt <a href="#drehstrom">Drehstrom</a> zwischen Stern und Dreieck wechseln und die Leistung jeweils vorher schätzen.','In den <a href="#training">Übungsaufgaben</a> das Thema Stern und Dreieck wählen und 10 Aufgaben lösen.']},
+{k:'Blindleistung',f:'Ein Motor nimmt Blindleistung auf, die er gar nicht in Arbeit umsetzt. Warum stört das den Netzbetreiber trotzdem?',t:'Leistung im Wechselstrom und Kompensation',z:'Leistungsdreieck und Kompensation rechnen.<br>Grundregel: Kompensieren verkleinert die Blindleistung, die Wirkleistung bleibt gleich.',
  i:['Schein-, Wirk- und Blindleistung, \\(\\cos\\varphi\\)','Blindstrom belastet Leitungen und Trafo','\\(Q_C = P \\cdot (\\tan\\varphi_1 - \\tan\\varphi_2)\\)','Kondensator je Strang in Stern und Dreieck, mit \\(U = 400\\,\\mathrm{V}\\)','Einzel-, Gruppen-, Zentralkompensation; Selbsterregung bei Einzelkompensation'],
- s:['kompensation'],h:['Formelsammlung 6: Kompensation'],g:['Kompensation'],
- w:['Typenschild eines Motors fotografieren, \\(\\cos\\varphi\\) und \\(Q\\) ausrechnen','Rechentrainer: Kompensation']},
-{k:'Motor',f:'Ein Vierpolmotor dreht an \\(50\\,\\mathrm{Hz}\\) mit \\(1455\\) statt \\(1500\\) Umdrehungen pro Minute. Wo bleiben die \\(45\\)?',t:'Motor und Transformator',z:'Ein Typenschild lesen und daraus Strom und Kurzschlussstrom abschätzen.',
+ s:['kompensation'],h:['Formelsammlung 6, Seite 2: Blindleistungskompensation'],g:['Kompensation'],
+ w:['Das Typenschild eines Motors fotografieren, \\(\\cos\\varphi\\) und \\(Q\\) ausrechnen und mitbringen.','In den <a href="#training">Übungsaufgaben</a> das Thema Kompensation wählen und 10 Aufgaben lösen.']},
+{k:'Motor',f:'Ein Vierpolmotor dreht an \\(50\\,\\mathrm{Hz}\\) mit \\(1455\\) statt \\(1500\\) Umdrehungen pro Minute. Wo bleiben die \\(45\\)?',t:'Motor und Transformator',z:'Ein Typenschild lesen und daraus Strom und Kurzschlussstrom abschätzen.<br>Grundregel: Auf dem Typenschild steht die abgegebene Leistung; aus dem Netz nimmt der Motor mehr auf.',
  i:['Drehfeld, \\(n_\\mathrm{s} = \\dfrac{60 \\cdot f}{p}\\) in \\(\\mathrm{min}^{-1}\\) mit \\(p\\) = Polpaarzahl, Schlupf','Typenschild: Wellenleistung, \\(\\eta\\), \\(\\cos\\varphi\\), Bemessungsstrom','Anlaufstrom, Stern-Dreieck-Anlauf, Sanftanlauf, Frequenzumrichter (Prinzip)','Transformator: Übersetzung, Verluste, \\(u_\\mathrm{k}\\) und Kurzschlussstrom','Kennlinien und logarithmische Skalen lesen'],
- s:['drehstrom'],h:['Formelsammlung 4: Diagramme','Formelsammlung 7, Seite 2: Kurzschlussstrom'],g:['Drehstrom','Wirkungsgrad'],
- w:['Ein Motortypenschild aus dem Betrieb: Strom aus \\(P\\), \\(\\eta\\) und \\(\\cos\\varphi\\) nachrechnen','Selbsttest von Formelsammlung 4']},
-{k:'Bemessen',f:'Eine Leitung hält den Strom gut aus und ist trotzdem zu dünn. Wie kann das sein?',t:'Leitungen bemessen',z:'Einen Querschnitt mit dem Tabellenbuch nach Strombelastbarkeit, Überlastschutz und Spannungsfall festlegen.',
+ s:['drehstrom'],h:['Formelsammlung 4 (Diagramme): Koordinatensysteme, Kennlinien, logarithmische Skalen','Formelsammlung 7, Seite 2: Kurzschlussstrom'],g:['Drehstrom','Wirkungsgrad'],
+ w:['Ein Motortypenschild aus dem Betrieb: den Strom aus \\(P\\), \\(\\eta\\) und \\(\\cos\\varphi\\) nachrechnen.','Den Selbsttest von Formelsammlung 4 rechnen und mit den Lösungen vergleichen.']},
+{k:'Bemessen',f:'Eine Leitung hält den Strom gut aus und ist trotzdem zu dünn. Wie kann das sein?',t:'Leitungen bemessen',z:'Einen Querschnitt mit dem Tabellenbuch festlegen.<br>Grundregel: \\(I_\\mathrm{b} \\le I_\\mathrm{n} \\le I_\\mathrm{z}\\), und der Spannungsfall muss passen.',
  i:['Verlegearten A1, B2, C, E','Strombelastbarkeit aus dem Tabellenbuch, Umrechnung für Temperatur und Häufung','\\(I_\\mathrm{b} \\le I_\\mathrm{n} \\le I_\\mathrm{z}\\) und \\(I_2 \\le 1{,}45 \\cdot I_\\mathrm{z}\\)','Leitungsschutzschalter B, C, D','Spannungsfall bei Drehstrom mit \\(\\sqrt{3}\\) und \\(\\cos\\varphi\\)','Der Ablauf an einem Beispiel; die Abschaltbedingung kommt am nächsten Samstag dazu'],
- s:['spannungsfall'],h:['Formelsammlung 7: Leitungen bemessen und schützen'],g:['Spannungsfall','Drehstrom'],
- w:['Selbsttest von Formelsammlung 7, Aufgaben 1, 2 und 5','Mit dem eigenen Tabellenbuch die Tabelle auf Formelsammlung 7 vergleichen']},
-{k:'Schutz',f:'Warum löst ein LS-Schalter bei einem Körperschluss am Ende einer sehr langen Leitung womöglich nicht rechtzeitig aus?',t:'Schutz durch Abschaltung',z:'Die Abschaltbedingung rechnen und einen Messwert richtig bewerten.',
+ s:['spannungsfall'],h:['Formelsammlung 7 (Leitungen bemessen und schützen): Bemessungsablauf, Strombelastbarkeit, Umrechnungsfaktoren, Überlast- und Kurzschlussschutz'],g:['Spannungsfall','Drehstrom'],
+ w:['Im Selbsttest von Formelsammlung 7 die Aufgaben 1, 2 und 5 rechnen.','Die Tabelle auf Formelsammlung 7 mit dem eigenen Tabellenbuch vergleichen.']},
+{k:'Schutz',f:'Warum löst ein LS-Schalter bei einem Körperschluss am Ende einer sehr langen Leitung womöglich nicht rechtzeitig aus?',t:'Schutz durch Abschaltung',z:'Die Abschaltbedingung rechnen und einen Messwert richtig bewerten.<br>Grundregel: \\(Z_\\mathrm{S} \\cdot I_\\mathrm{a} \\le U_0\\); einen gemessenen Wert vergleichst du mit \\(\\tfrac{2}{3}\\) des Grenzwerts.',
  i:['Netzsysteme TN-C, TN-S, TN-C-S, TT, IT','\\(Z_\\mathrm{S} \\cdot I_\\mathrm{a} \\le U_0\\), \\(0{,}4\\,\\mathrm{s}\\) und \\(5\\,\\mathrm{s}\\)','Auslösekennlinie mit logarithmischer Skala lesen','Messwert: \\(Z_\\mathrm{S(m)} \\le \\tfrac{2}{3} \\cdot \\dfrac{U_0}{I_\\mathrm{a}}\\), maximale Leitungslänge','TT-System: \\(R_\\mathrm{A} \\cdot I_{\\Delta\\mathrm{n}} \\le 50\\,\\mathrm{V}\\); RCD, Potentialausgleich, Überspannungsschutz'],
- s:['abschaltung'],h:['Formelsammlung 7, Seite 1: Schutz durch Abschaltung','Formelsammlung 4: logarithmische Skalen'],g:['Leiterwiderstand'],
- w:['Selbsttest von Formelsammlung 7, Aufgaben 3 und 4','Auf der Seite die Länge suchen, bei der die Messung gerade noch besteht']},
-{k:'Messen',f:'Dein Multimeter zeigt \\(229\\,\\mathrm{V}\\). Im Datenblatt steht \\(\\pm(1\\,\\% + 2\\,\\text{Digit})\\). Welche Spannung liegt wirklich an?',t:'Messen und Prüfen',z:'Messwerte der Erstprüfung bewerten und dokumentieren.',
+ s:['abschaltung'],h:['Formelsammlung 7, Seite 1: Schutz durch Abschaltung, Schleifenimpedanz, Messwert mit dem Faktor \\(\\tfrac{2}{3}\\)','Formelsammlung 4 (Diagramme): logarithmische Skalen und Kennlinien'],g:['Leiterwiderstand'],
+ w:['Im Selbsttest von Formelsammlung 7 die Aufgaben 3 und 4 rechnen.','Im Abschnitt <a href="#abschaltung">Abschaltbedingung</a> die Leitungslänge suchen, bei der die Messung gerade noch besteht.']},
+{k:'Messen',f:'Dein Multimeter zeigt \\(229\\,\\mathrm{V}\\). Im Datenblatt steht \\(\\pm(1\\,\\% + 2\\,\\text{Digit})\\). Welche Spannung liegt wirklich an?',t:'Messen und Prüfen',z:'Messwerte der Erstprüfung bewerten und dokumentieren.<br>Grundregel: Zu jedem Messwert gehören die Messabweichung des Geräts und der Grenzwert.',
  i:['Messgeräte, Messfehler (Prozent vom Messwert plus Digits), Genauigkeitsklasse','Erstprüfung nach DIN VDE 0100-600: Isolationswiderstand, Schutzleiter, Schleifenimpedanz, RCD','Geräteprüfung: DIN EN 50678 (VDE 0701) und DIN EN 50699 (VDE 0702)','Prüfprotokoll: Messwerte bewerten und erläutern','Sensoren: \\(4\\)–\\(20\\,\\mathrm{mA}\\), Pt100, Drahtbruch; Oszilloskop ablesen'],
  s:['abschaltung','sinus'],h:['Praxisblatt 1, Fall 4: Sensor 4–20 mA'],g:['Leiterwiderstand','Ohmsches Gesetz'],
- w:['Ein Prüfprotokoll aus dem Betrieb mitbringen und jeden Wert bewerten','Einen \\(4\\)–\\(20\\)-mA-Messwert in die Messgröße umrechnen']},
-{k:'Elektronik',f:'Warum darf man eine LED nicht direkt an \\(12\\,\\mathrm{V}\\) anschließen, ein \\(12\\)-V-Glühlämpchen aber schon?',t:'Elektronik: Diode bis Transistor',z:'Gleichrichter, Vorwiderstände und Schalttransistoren verstehen und rechnen.',
+ w:['Ein Prüfprotokoll aus dem Betrieb mitbringen und jeden Wert bewerten.','Einen \\(4\\)–\\(20\\)-mA-Messwert in die Messgröße umrechnen.']},
+{k:'Elektronik',f:'Warum darf man eine LED nicht direkt an \\(12\\,\\mathrm{V}\\) anschließen, ein \\(12\\)-V-Glühlämpchen aber schon?',t:'Elektronik: Diode bis Transistor',z:'Gleichrichter, Vorwiderstände und Schalttransistoren verstehen und rechnen.<br>Grundregel: Eine LED braucht immer etwas, das ihren Strom begrenzt.',
  i:['Halbleiter, PN-Übergang (ohne Rechnung)','Diode, Gleichrichter Einweg, B2, B6, Glättungskondensator','Z-Diode und LED mit Vorwiderstand, E12-Reihe','Transistor und MOSFET als Schalter, Freilaufdiode, Optokoppler','Dimmer: Phasenanschnitt und Phasenabschnitt, LED-Retrofits; Netzteile'],
- s:['led'],h:['Praxisblatt 2: nur der Abschnitt MOSFET als Schalter'],g:['LED-Vorwiderstand'],
- w:['Auf der Seite Vorwiderstände für 12 V und 24 V vorher ausrechnen','Rechentrainer: LED-Vorwiderstand']},
-{k:'Digital',f:'Mit \\(8\\) Schaltern lassen sich wie viele verschiedene Zustände einstellen? Und was bringt ein neunter?',t:'Zahlen und Logik',z:'Mit Dualzahlen rechnen und Logikfunktionen aus Wahrheitstabellen bauen.',
+ s:['led'],h:['Praxisblatt 2 (Chips und Bauteile im Modell): der Abschnitt „MOSFET als Schalter“'],g:['LED-Vorwiderstand'],
+ w:['Im Abschnitt <a href="#led">LED und Vorwiderstand</a> Vorwiderstände für 12 V und 24 V vorher ausrechnen, dann mit dem Schieber prüfen.','In den <a href="#training">Übungsaufgaben</a> das Thema LED-Vorwiderstand wählen und 10 Aufgaben lösen.']},
+{k:'Digital',f:'Mit \\(8\\) Schaltern lassen sich wie viele verschiedene Zustände einstellen? Und was bringt ein neunter?',t:'Zahlen und Logik',z:'Mit Dualzahlen rechnen und Logikfunktionen aus Wahrheitstabellen bauen.<br>Grundregel: \\(n\\) Bit ergeben \\(2^n\\) Zustände.',
  i:['Dual, Hexadezimal, BCD; Bit und Byte','Auflösung eines A/D-Wandlers: \\(\\dfrac{U}{2^n}\\)','UND, ODER, NICHT, NAND, NOR, XOR mit Schaltzeichen','Wahrheitstabelle, Funktion, Schaltung; De Morgan','Logik als Kontaktplan'],
- s:['dual','logik'],h:['Praxisblatt 3: nur die Auflösung des A/D-Wandlers'],g:['Dualzahl'],
- w:['Dualzahlen-Spiel: 20 Treffer','Wechselschaltung im Flur als Wahrheitstabelle aufschreiben']},
-{k:'Steuerung',f:'Warum nimmt man für den Aus-Taster einen Öffner und keinen Schließer?',t:'Speichern, Steuern, Regeln',z:'Schützschaltungen als Logik lesen und SPS-Grundbegriffe kennen.',
+ s:['dual','logik'],h:['Praxisblatt 3 (Radar und Lidar): der Abschnitt zur Auflösung des A/D-Wandlers'],g:['Dualzahl'],
+ w:['Im <a href="#dual">Dualzahlen-Spiel</a> 20 Treffer erreichen.','Die Wechselschaltung im Flur als Wahrheitstabelle aufschreiben.']},
+{k:'Steuerung',f:'Warum nimmt man für den Aus-Taster einen Öffner und keinen Schließer?',t:'Speichern, Steuern, Regeln',z:'Schützschaltungen als Logik lesen und SPS-Grundbegriffe kennen.<br>Grundregel: Aus-Taster sind Öffner, damit auch ein Drahtbruch abschaltet.',
  i:['Selbsthaltung, RS-Speicher, Vorrang','Zeitglieder und Zähler','Wendeschaltung, Verriegelung, Stern-Dreieck-Steuerung','SPS: Ein- und Ausgänge, Zyklus, FUP, KOP, ST; Öffner und Drahtbruchsicherheit','Steuern und Regeln, Zweipunktregler mit Hysterese; Bussysteme im Überblick'],
  s:['selbsthaltung','logik'],h:['Praxisblatt 1, Fall 4: Zweipunktregler'],g:['Dualzahl'],
- w:['Eine Schützschaltung aus dem Betrieb als Logikplan zeichnen','Auf der Seite ausprobieren, was bei beiden Tastern passiert']},
-{k:'Anwendung',f:'Eine PV-Anlage erzeugt im Jahr mehr Strom, als das Haus braucht. Warum kommt trotzdem Strom aus dem Netz?',t:'Energie im Gebäude',z:'Die Grundlagen an aktuellen Anlagen anwenden.',
+ w:['Eine Schützschaltung aus dem Betrieb als Logikplan zeichnen.','Im Abschnitt <a href="#selbsthaltung">Selbsthaltung</a> ausprobieren, was bei beiden Tastern gleichzeitig passiert, und es begründen.']},
+{k:'Anwendung',f:'Eine PV-Anlage erzeugt im Jahr mehr Strom, als das Haus braucht. Warum kommt trotzdem Strom aus dem Netz?',t:'Energie im Gebäude',z:'Die Grundlagen an aktuellen Anlagen anwenden.<br>Grundregel: Erst den Energiefluss skizzieren, dann rechnen.',
  i:['PV: kWp, Ertrag, Eigenverbrauch, Strangauslegung mit Kältefaktor','Wallbox, Lastmanagement, RCD-Typ','Wärmepumpe: Jahresarbeitszahl, Leistungsbedarf','Licht: \\(\\mathrm{lm}\\), \\(\\mathrm{lx}\\), Anzahl der Leuchten','Wärme: \\(Q = m \\cdot c \\cdot \\Delta\\vartheta\\), Aufheizzeit; Lastgang und Spitzenlast'],
- s:['spannungsfall','kompensation'],h:['Praxisblatt 1: Anwendungen aus Handwerk und Industrie'],g:['Energiekosten','Wirkungsgrad','Drehstrom'],
- w:['Eine Anlage aus dem eigenen Betrieb vorstellen: Zahlen mitbringen','Rechentrainer: gemischt']},
-{k:'Prüfung',f:'Welche Rechnung aus den letzten 17 Samstagen traust du dir noch nicht zu? Genau mit der fängst du heute an.',t:'Fallaufgabe im Prüfungsstil',z:'Eine ganze Aufgabe in einem Durchgang lösen, Lücken nacharbeiten.',
+ s:['spannungsfall','kompensation'],h:['Praxisblatt 1 (Anwendungen aus Handwerk und Industrie): sieben Fälle, in denen Formeln, Datenanalyse und Programmieren zusammenkommen'],g:['Energiekosten','Wirkungsgrad','Drehstrom'],
+ w:['Eine Anlage aus dem eigenen Betrieb vorstellen: Zahlen mitbringen.','In den <a href="#training">Übungsaufgaben</a> alle Themen gemischt: 15 Aufgaben lösen.']},
+{k:'Prüfung',f:'Welche Rechnung aus den letzten 17 Samstagen traust du dir noch nicht zu? Genau mit der fängst du heute an.',t:'Fallaufgabe im Prüfungsstil',z:'Eine ganze Aufgabe in einem Durchgang lösen, Lücken nacharbeiten.<br>Grundregel: Gegeben, Gesucht, Formel, Umstellen, Einsetzen, Prüfen.',
  i:['Werkstatt versorgen: Motor \\(7{,}5\\,\\mathrm{kW}\\), Wallbox, PV-Anlage','Querschnitt, Spannungsfall, Abschaltbedingung, Kompensation in einem Durchgang','Rechenweg sauber dokumentieren: das Lösungsschema zählt','Puffer: Themen nacharbeiten, die noch nicht sitzen'],
  s:['spannungsfall','abschaltung','kompensation','training'],h:['Formelsammlungen 1 bis 7'],g:null,
- w:['Bis zur Prüfung jede Woche zweimal 15 Minuten Rechentrainer','Alte Prüfungsaufgaben mit Zeitlimit rechnen']}
+ w:['Bis zur Prüfung jede Woche zweimal 15 Minuten <a href="#training">Übungsaufgaben</a>.','Alte Prüfungsaufgaben mit Zeitlimit rechnen.']}
 ];
 
 /* CODE-BEGIN (generated by tools/embed-code.py, edit web/code/ instead) */
@@ -2349,7 +2355,7 @@ const labFill=box=>{const id=box.dataset.sec,c=CODE[id],l=c.st?codeLang:'py';
 const labAll=()=>document.querySelectorAll('.lab').forEach(labFill);
 
 Object.keys(CODE).forEach(id=>{const c=CODE[id],pid='lab-'+id;let host=document.getElementById(id),box;
-  if(host){const col=host.querySelector('.wrap');box=document.createElement('details');box.className='code lab';
+  if(host){const col=host.querySelector('.wrap');box=document.createElement('details');box.className='code lab';box.id='labor-'+id;
     box.innerHTML=`<summary>Python-Labor: selbst rechnen ${pyBadge(id)}</summary>`+labHTML(id,pid);
     col.appendChild(box);
     box.addEventListener('toggle',()=>{if(box.open&&pyOn)pyStart().catch(()=>{})})}
@@ -2436,14 +2442,20 @@ const spNeu=FREIGABE>spSeen&&!spVorschau?Math.min(FREIGABE,SP.length):0;
 if(spNeu){spSel=spSeen>0||FREIGABE<SP.length?spNeu-1:0;store.set('gET.spSeen',spNeu)}
 const spHinweis=spNeu&&spSeen>0;
 const spEsc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const spList=a=>'<ul class="sp-l">'+a.map(x=>`<li>${tx(x)}</li>`).join('')+'</ul>';
+/* Verweise auf die Formelsammlungen und Praxisblätter: Link auf die PDF der Kursseite, mit Seitenzahl (Formelsammlung n beginnt auf Seite 2n-1, Praxisblatt n auf Seite 11+2n) */
+const DOCURL='https://karljohnsonnn.github.io/meisterkurs-grundlagen/',DOC16='mathematik-formelsammlungen-und-praxisblaetter.pdf',DOC7='formelsammlung-7-leitungen.pdf';
+const docLink=h=>h.replace(/(Formelsammlung(?:en)?) ([1-7])(, Seite ([12]))?|Praxisblatt ([1-3])/g,(m,w,n,sp,sn,pb)=>{const pg=pb?11+2*pb:n==='7'?(+sn||1):2*n-1+(sn?sn-1:0),f=pb||n!=='7'?DOC16:DOC7;
+  return `<a href="${DOCURL}${f}#page=${pg}" target="_blank" rel="noopener">${m}</a>`});
+const spList=a=>'<ul class="sp-l">'+a.map(x=>`<li>${docLink(tx(x))}</li>`).join('')+'</ul>';
 const LOCK='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1.5v8h-11V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>';
+let spMode='';
 const spDays=()=>{$('sp-days').innerHTML=SP.map((d,n)=>n<spFrei
     ?`<button type="button" role="tab" id="sp-t${n}" aria-controls="kap-inhalt" aria-selected="${n===spSel}" tabindex="${n===spSel?0:-1}" class="${spDone.includes(n)?'done':''}" title="Samstag ${n+1}: ${spEsc(d.t)}" aria-label="Samstag ${n+1}: ${spEsc(d.t)}${spDone.includes(n)?', erledigt':''}"><b>${n+1}</b><span>${spEsc(d.k)}</span></button>`
     :`<button type="button" role="tab" id="sp-t${n}" class="zu" disabled tabindex="-1" aria-selected="false" aria-label="Samstag ${n+1}, noch nicht freigegeben" title="Kommt nach dem Kurstag"><b>${n+1}</b><span>${LOCK}</span></button>`).join('');
   const c=spDone.length;$('sp-c').textContent=`${c} von ${SP.length} Samstagen erledigt, ${spFrei} freigegeben`;$('sp-bar').style.width=(c/SP.length*100).toFixed(1)+'%';
   $('nav-kap').innerHTML='<a href="#pfad">Übersicht</a>'+SP.slice(0,spFrei).map((d,n)=>`<a href="#samstag-${n+1}"${n===spSel?' aria-current="true"':''}>${n+1} · ${spEsc(d.k)}</a>`).join('')+'<a href="#training">Übungsaufgaben</a>';
-  const cur=document.querySelector('#nav-kap [aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-60};
+  const cur=document.querySelector('#nav-kap [aria-current]');if(spMode&&spMode!=='kap'){$('nav-kap').querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute('aria-current'));const a=$('nav-kap').querySelector(`a[href="#${spMode}"]`);a&&a.setAttribute('aria-current','page')}
+  if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-60};
 /* Wiederholung: eine Aufgabe aus einem früheren Kapitel, das am längsten nicht dran war */
 let wdh=store.get('gET.wdh',{});if(!wdh||typeof wdh!=='object')wdh={};let spW=null;
 const spWdh=()=>{if(spW&&spW.sel===spSel)return spW;spW=null;
@@ -2501,40 +2513,41 @@ const spShow=()=>{const n=spSel,d=SP[n],done=spDone.includes(n);
   const w=spWdh();
   document.querySelectorAll('#kap-inhalt > [data-kap]').forEach(e=>{e.hidden=+e.dataset.kap!==n+1});
   let alt=false;document.querySelectorAll('#kap-inhalt > section:not([hidden]):not(.kap-kopf)').forEach(s=>{s.classList.toggle('alt',alt);alt=!alt});
-  const own=[...document.querySelectorAll(`#kap-inhalt > [data-kap="${n+1}"]`)].map(e=>e.id);
-  const lk=(id,pre)=>`<a class="sp-a" href="#${id}">${pre}${spEsc(SPN[id]||id)}${SPQ[id]?` · Frage ${SPQ[id]}`:''}</a>`;
-  const links=own.map(id=>lk(id,'')).join('')+d.s.filter(id=>!own.includes(id)).map(id=>{const k=kapOf(id);return k&&k<=spFrei?lk(id,`Aus Samstag ${k}: `):k?'':lk(id,'')}).join('');
   const topics=d.g?d.g.join(', '):'alle Aufgaben';
   $('kap-kopf').innerHTML=`<div class="wrap">${spHinweis&&spNeu===n+1?`<p class="neu-k">Neu freigeschaltet</p>`:''}<div class="sp-g">
   <span class="tag">Samstag ${n+1} von ${SP.length} · 8 UE</span><h2 id="kap-titel">${spEsc(d.t)}</h2>
-  ${d.f?`<p class="frage"><b>Zum Nachdenken, bevor es losgeht</b>${tx(d.f)}</p>`:''}<p><b>Ziel:</b> ${tx(d.z)}</p>
-  ${w?`<div class="wdh"><h4>Kurz wiederholt: aus Samstag ${w.k}</h4><p>${tx(w.p.q)}</p><form id="wdh-f" class="ans"><input id="wdh-in" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"><span>${w.p.u?T(ut(w.p.u).replace(/^\\,/,'')):''}</span><button class="btn" type="submit">Prüfen</button></form><p class="fb" id="wdh-fb" aria-live="polite"></p></div>`:''}
-  <h4>Inhalte</h4>${spList(d.i)}
-  <h4>In diesem Kapitel</h4><div class="sp-links">${links}</div>
+  ${d.f?`<p class="frage"><b>Zum Nachdenken, bevor es losgeht</b>${tx(d.f)}</p>`:''}
+  ${w?`<div class="wdh"><h4>Kurz wiederholt: aus Samstag ${w.k}</h4><p>${qnl(w.p.q)}</p><form id="wdh-f" class="ans"><input id="wdh-in" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"><span>${w.p.u?T(ut(w.p.u).replace(/^\\,/,'')):''}</span><button class="btn" type="submit">Prüfen</button></form><p class="fb" id="wdh-fb" aria-live="polite"></p></div>`:''}
+  <h4>Ziel</h4><p>${tx(d.z)}</p>
+  <h4>Herausforderungen</h4>${spList(d.i)}
   <h4>Aus dem Handout</h4>${spList(d.h)}
-  <h4>Üben</h4><p>Übungsaufgaben mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
+  <h4>Praxisteil</h4><p>Übungsaufgaben mit den Themen dieses Samstags: ${spEsc(topics)}.</p>
   <div class="btns"><button class="btn pri" type="button" id="sp-go" data-g="${spEsc((d.g||[]).join('|'))}">Training starten</button></div>
-  <h4>Bis zum nächsten Samstag</h4><p class="sterne" id="kap-sterne" hidden></p><p class="note" style="margin-top:0">Zweimal 15 Minuten reichen, wenn du dranbleibst.</p>${spList(d.w)}</div></div>`;
+  <div class="hausaufgabe"><span class="tag">Hausaufgabe</span><h4>Bis zum nächsten Samstag</h4><p>Diese Aufgaben sind bis zum nächsten Kurstag dran, zusammen etwa 30 Minuten:</p><ol class="sp-l">${[...(pyOn&&pyCount(n+1).all?[`Im <a href="#labor-${Object.keys(CODE).find(j=>pyKap(j)===n+1)}">Python-Labor dieses Kapitels</a> alle ${pyCount(n+1).all} Aufgaben lösen.`]:[]),...d.w].map(x=>`<li>${docLink(tx(x))}</li>`).join('')}</ol><p class="sterne" id="kap-sterne" hidden></p></div></div></div>`;
   $('kap-fuss').innerHTML=`<div class="wrap"><div class="btns">${n?`<button class="btn" type="button" id="sp-prev">← Samstag ${n}</button>`:''}<button class="btn" type="button" id="sp-ok" aria-pressed="${done}">${done?'Erledigt ✓':'Kapitel als erledigt markieren'}</button>${n+1<spFrei?`<button class="btn pri" type="button" id="sp-next">Samstag ${n+2} →</button>`:''}</div>${n+1>=spFrei&&n+1<SP.length?`<p class="note">Samstag ${n+2} wird nach dem nächsten Kurstag freigeschaltet.</p>`:''}</div>`;
   $('kap-inhalt').setAttribute('aria-labelledby','sp-t'+n);spStars();heroSet(n+1)};
-const rtView=on=>{const tr=$('training'),a=document.querySelector('#nav-kap a[href="#training"]');if(on===!tr.hidden)return;
-  tr.hidden=!on;$('kap-inhalt').hidden=on;$('pfad').hidden=on;
-  if(on){zaehle('/uebungsaufgaben');document.querySelectorAll('#nav-kap a[aria-current]').forEach(x=>x.removeAttribute('aria-current'));a&&a.setAttribute('aria-current','page');heroSet(0)}
-  else{a&&a.removeAttribute('aria-current');spDays();spShow()}};
+/* Ansichten: Übersicht (pfad), Kapitel (kap) oder Übungsaufgaben (training) */
+const spSetView=m=>{if(m===spMode)return;spMode=m;
+  $('training').hidden=m!=='training';$('kap-inhalt').hidden=m!=='kap';$('pfad').hidden=m!=='pfad';
+  if(m==='training')zaehle('/uebungsaufgaben');
+  spDays();if(m==='kap')spShow();else heroSet(0)};
+const rtView=on=>{if(on)spSetView('training');else if(spMode!=='kap')spSetView('kap')};
 const rtOpen=()=>{rtView(true);spHash('training');requestAnimationFrame(()=>$('training').scrollIntoView({behavior:RM?'auto':'smooth'}))};
 const spHash=h=>{try{if(location.hash!=='#'+h)history.pushState(null,'','#'+h)}catch(e){}};
 const spDec=h=>{try{return decodeURIComponent(h)}catch(e){return h}};
 const spPick=(n,scroll)=>{spSel=n;store.set('gET.spSel',n);spDays();spShow();if(scroll){spHash('samstag-'+(n+1));$('kap-kopf').scrollIntoView({behavior:RM?'auto':'smooth'})}};
 /* #samstag-5 oder #spannungsfall öffnet das passende Kapitel; #vorschau zeigt alle Kapitel (für die Kursleitung, nur in diesem Tab) */
-const spGo=h=>{if(h==='training'){rtView(true);requestAnimationFrame(()=>$('training').scrollIntoView({behavior:RM?'auto':'smooth'}));return true}rtView(false);if(h==='vorschau'){try{sessionStorage.setItem('gET.vorschau','1')}catch(e){}spVorschau=true;spFrei=SP.length;spPick(spSel);return true}
+const spGo=h=>{if(h==='training'){rtView(true);requestAnimationFrame(()=>$('training').scrollIntoView({behavior:RM?'auto':'smooth'}));return true}
+  if(h==='pfad'){spSetView('pfad');requestAnimationFrame(()=>$('pfad').scrollIntoView({behavior:RM?'auto':'smooth'}));return true}rtView(false);if(h==='vorschau'){try{sessionStorage.setItem('gET.vorschau','1')}catch(e){}spVorschau=true;spFrei=SP.length;spPick(spSel);return true}
   const m=h.match(/^samstag-(\d+)$/),k=m?+m[1]:kapOf(h);if(!k||k>spFrei)return false;
-  spPick(k-1);const el=m?$('kap-kopf'):$(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:RM?'auto':'smooth'}));return true};
+  spPick(k-1);const el=m?$('kap-kopf'):$(h);if(el&&el.matches('details'))el.open=true;if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:RM?'auto':'smooth'}));return true};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=spDec(a.getAttribute('href').slice(1));
-  if(h==='training'){e.preventDefault();rtOpen();return}rtView(false);
+  if(h==='training'){e.preventDefault();rtOpen();return}
+  if(h==='pfad'){e.preventDefault();spHash('pfad');spGo('pfad');return}rtView(false);
   if(h&&kapOf(h)!==0||/^samstag-\d+$/.test(h)){if(spGo(h)){e.preventDefault();spHash(h)}}});
 addEventListener('hashchange',()=>spGo(spDec(location.hash.slice(1))));
 addEventListener('popstate',()=>spGo(spDec(location.hash.slice(1))));
-$('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)spPick(+b.id.slice(4),true)});
+$('sp-days').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){spSetView('kap');spPick(+b.id.slice(4),true)}});
 $('sp-days').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(spSel+k+spFrei)%spFrei;spPick(n);$('sp-t'+n).focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('#kap-kopf button,#kap-fuss button');if(!b)return;
   if(b.id==='sp-prev')spPick(spSel-1,true);else if(b.id==='sp-next')spPick(spSel+1,true);
@@ -2554,7 +2567,7 @@ $('rt-chips').addEventListener('click',e=>{const b=e.target.closest('button');if
   rtSetPool(p);const f=$('rt-chips').querySelector(`[data-k="${k}"]`);f&&f.focus()});
 $('rt-all').addEventListener('click',()=>rtSetPool(null));
 rtChips();
-spDays();spShow();
+spSetView('kap');
 {const h=spDec(location.hash.slice(1));if(h)spGo(h);else try{history.replaceState(null,'','#samstag-'+(spSel+1))}catch(e){}}
 
 /* ---------- loop ---------- */
