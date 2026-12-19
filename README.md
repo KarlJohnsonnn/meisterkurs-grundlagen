@@ -4,8 +4,8 @@ Begleitmaterial für die Teilnehmer des Meisterkurses Elektrotechniker (Teile I 
 
 - Kursseite: https://karljohnsonnn.github.io/meisterkurs-grundlagen/
 - Die Kursseite als Datei für unterwegs, ohne Internet: `grundlagen-et-offline.html`
-- Cheat-Sheets 1–6 und Praxisblätter: `mathematik-cheat-sheets-und-praxisblaetter.pdf`
-- Cheat-Sheet 7 „Leitungen bemessen und schützen“: `cheat-sheet-7-leitungen.pdf`
+- Formelsammlungen 1–6 und Praxisblätter: `mathematik-formelsammlungen-und-praxisblaetter.pdf`
+- Formelsammlung 7 „Leitungen bemessen und schützen“: `formelsammlung-7-leitungen.pdf`
 
 Die Offline-Datei auf Laptop oder Handy speichern und im Browser öffnen. Auf dem iPhone über die App „Dateien“ in Safari öffnen.
 
