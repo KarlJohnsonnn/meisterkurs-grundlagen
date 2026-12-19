@@ -374,6 +374,18 @@ nav a[aria-current]{background:var(--y);color:#151515}
 @keyframes neu{0%{background:var(--y)}100%{background:var(--bg)}}
 .py-tasks li.neu{animation:neu 1.6s ease-out}
 @media(prefers-reduced-motion:reduce){.py-tasks li.neu{animation:none}}
+
+/* Hilfemodus */
+nav{display:flex;align-items:center}nav .scroll{flex:1}
+#hilfe-btn{flex:none;margin:0 max(5vw,16px) 0 8px;min-height:40px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+#hilfe-btn[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--onb)}
+#hilfe-tip{position:fixed;z-index:30;max-width:min(36ch,calc(100vw - 24px));padding:10px 12px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.45;box-shadow:0 4px 18px rgb(0 0 0/.25);pointer-events:none}
+#hilfe-tip[hidden]{display:none}#hilfe-tip b{display:block;margin-bottom:2px}#hilfe-tip ul{margin:4px 0 0;padding-left:18px}#hilfe-tip li{margin:2px 0}
+#hilfe-tip .katex{font-size:1em}
+#hilfe-bar{position:fixed;z-index:29;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(5vw,16px);background:var(--y);color:#151515;font-size:15px;border-top:2px solid #151515}
+#hilfe-bar[hidden]{display:none}#hilfe-bar button{min-height:40px;padding:0 14px;border:1.5px solid #151515;background:#fff;color:#151515}
+body.hilfe-an{padding-bottom:64px}
+@media(prefers-reduced-motion:no-preference){#hilfe-tip{transition:opacity .12s}}
 </style>
 </head>
 <body>
@@ -422,7 +434,9 @@ nav a[aria-current]{background:var(--y);color:#151515}
 </div>
 </header>
 
-<nav aria-label="Samstage"><div class="scroll" id="nav-kap"><a href="#pfad">Übersicht</a><a href="#training">Übungsaufgaben</a></div></nav>
+<nav aria-label="Samstage"><div class="scroll" id="nav-kap"><a href="#pfad">Übersicht</a><a href="#training">Übungsaufgaben</a></div><button type="button" id="hilfe-btn" aria-pressed="false" aria-keyshortcuts="h" title="Hilfemodus (Taste H)">? Hilfe</button></nav>
+<div id="hilfe-tip" role="tooltip" hidden></div>
+<div id="hilfe-bar" role="status" hidden><span><b>Hilfemodus:</b> Zeig auf ein markiertes Element oder tipp es an, auch auf Formeln. Taste <b>H</b> oder <b>Esc</b> beendet ihn.</span><button type="button" id="hilfe-aus">Hilfe beenden</button></div>
 
 <section class="band alt" id="pfad"><div class="wrap">
 <h2>Unterrichtsblöcke</h2>
@@ -2570,6 +2584,89 @@ $('rt-all').addEventListener('click',()=>rtSetPool(null));
 rtChips();
 spSetView('kap');
 {const h=spDec(location.hash.slice(1));if(h)spGo(h);else try{history.replaceState(null,'','#samstag-'+(spSel+1))}catch(e){}}
+
+/* ---------- Hilfemodus: Taste H oder Knopf „Hilfe“. Erklärt markierte Elemente beim Zeigen, Antippen oder Ansteuern mit Tab; bei Formeln die Formelzeichen ---------- */
+const HILFE=[
+['#hilfe-btn','Schaltet den Hilfemodus ein und aus, auch mit der Taste H.'],
+['#nav-kap a[href="#pfad"]','Übersicht: alle Unterrichtsblöcke, dein Lernstand und „Lernstand teilen“.'],
+['#nav-kap a[href^="#samstag-"]','Springt zu diesem Samstag. Ein neuer Samstag erscheint jeweils nach dem Kurstag.'],
+['#nav-kap a[href="#training"]','Übungsaufgaben zu allen freigegebenen Themen, mit Tipps und der Standortbestimmung.'],
+['#sp-days button.zu','Noch nicht freigegeben. Dieser Samstag erscheint nach dem Kurstag.'],
+['#sp-days button','Öffnet das Kapitel dieses Samstags. Gelb heißt: von dir als erledigt markiert.'],
+['.sp-prog','Wie viele Samstage du als erledigt markiert hast.'],
+['#sp-map .mrow','Lernstand je Samstag. Der Balken wächst nur mit Nachweisen: Quizfrage auf Anhieb richtig, Python-Aufgaben gelöst, Wiederholung später ohne Hilfe richtig.'],
+['#ls-box','Erzeugt einen Code ohne Namen mit deinem Lernstand. Die Kursleitung wertet alle Codes gemeinsam aus.'],
+['.frage','Frage zum Einstieg. Überleg dir eine Antwort, bevor du weiterliest; im Kurs sprechen wir darüber.'],
+['.wdh','Eine Aufgabe aus einem früheren Samstag. Ohne Hilfe gelöst, zählt sie als Nachweis im Lernstand.'],
+['#kap-kopf a[href*=".pdf"]','Öffnet die Formelsammlung als PDF auf der passenden Seite, in einem neuen Tab.'],
+['#sp-go','Startet die Übungsaufgaben nur mit den Themen dieses Samstags.'],
+['.sterne','Sterne: gelöste Python-Aufgaben in diesem Kapitel.'],
+['.hausaufgabe','Das ist bis zum nächsten Kurstag zu tun. Die Links führen direkt zum passenden Abschnitt.'],
+['#kap-fuss #sp-ok','Markiert diesen Samstag als erledigt. Das ist nur für dich; der Lernstand zählt Nachweise.'],
+['#tri','Formeldreieck: Tipp auf die gesuchte Größe, darunter erscheint die umgestellte Formel.'],
+['#fg-k','Wählt die Formelgruppe für das Umstell-Spiel.'],
+['#fg-o','Wähl die richtig umgestellte Formel. Nach dem ersten Fehler kommt eine Frage, nach dem zweiten der Lösungsweg.'],
+['#fg-n','Nächste Formel im Umstell-Spiel.'],
+['.lab .py-guess','Erst schätzen, dann rechnen lassen. Danach zeigt die Seite, wie nah du warst.'],
+['.lab .py-tasks .py-tip','Zeigt den nächsten Tipp zu dieser Aufgabe.'],
+['.lab .py-tasks li','Aufgabe zum Python-Code. Gelöst ist sie, wenn dein geänderter Code das Gefragte liefert; dann gibt es einen Stern.'],
+['.lab .ed','Python-Code zum Ändern. Strg+Enter oder „Ausführen“ startet ihn im Browser.'],
+['.lab .py-run','Führt den Code aus. Beim ersten Mal lädt der Browser Python, etwa 12 MB.'],
+['.lab .py-reset','Setzt den Code auf das Original zurück.'],
+['.lab .code-copy','Kopiert den Code, zum Beispiel für ein eigenes Python oder die SPS.'],
+['.lab .code-out','Ausgabe des Programms.'],
+['.lab summary','Python-Labor auf- oder zuklappen. Die Sterne zeigen, wie viele Aufgaben gelöst sind.'],
+['#rt-chips','Themen für die Übungsaufgaben wählen. „Alle“ mischt alle freigegebenen Themen.'],
+['#rt-in','Ergebnis als Zahl eintippen, mit Komma oder Punkt. Die Einheit steht daneben; bis 2 % Abweichung zählen als richtig.'],
+['#rt-tip','Tipp: zuerst eine Frage zum Nachdenken, beim zweiten Klick der Lösungsweg.'],
+['#rt-show','Zeigt den ganzen Lösungsweg. Die Aufgabe zählt dann als nicht gelöst.'],
+['#rt-next','Nächste Aufgabe. In der Standortbestimmung heißt der Knopf „Weiß ich nicht“.'],
+['#training .score','Auf Anhieb richtig, aktuelle Serie und deine beste Serie in diesem Browser.'],
+['#st-box','Standortbestimmung: zwölf Aufgaben ohne Tipps, am ersten und am letzten Samstag. Der Vergleich zeigt, was dazugekommen ist.'],
+['#bn-bits','Jedes Feld ist ein Bit. Antippen schaltet es zwischen 0 und 1.'],
+['.push','Taster: gedrückt halten wie in echt.'],
+['.tog','Schalter: antippen schaltet den Eingang um.'],
+['#o-svg','Stromkreis: Die Punkte zeigen den Strom. Je schneller sie laufen, desto größer ist er.'],
+['#hero-scene','Animation zum Samstag. Beobachte sie und beantworte die Frage daneben.'],
+['.herk summary','Woher die Formel kommt: Geschichte und Fragen, mit denen du sie selbst herleitest.'],
+['.mc .opts','Kurz gefragt: eine Antwort wählen. Es zählt die erste Antwort, die Erklärung erscheint sofort.'],
+['.ex','Prüfungsbezug: wo dieses Thema in der Meisterprüfung vorkommt.'],
+['.sl','Schieberegler: ziehen oder mit den Pfeiltasten verstellen. Rechts steht der aktuelle Wert.'],
+['.seg','Umschalter: wählt eine Variante; Grafik und Werte passen sich an.'],
+['.read > div','Ergebnis, live aus den eingestellten Werten berechnet.']];
+/* Formelzeichen: [Muster im TeX-Quelltext, Erklärung]; Einheiten in \mathrm{} und \text{} werden vorher entfernt */
+const HGL=[[/\\hat\s*\{?u/,'\\(\\hat u\\): Scheitelwert der Spannung'],[/\\Delta\s*U/,'\\(\\Delta U\\): Spannungsfall in V'],[/\\Delta\s*u/,'\\(\\Delta u\\): Spannungsfall in %'],[/\\Delta\s*\\vartheta/,'\\(\\Delta\\vartheta\\): Temperaturänderung in K'],
+ [/\\varphi/,'\\(\\varphi\\): Phasenwinkel; \\(\\cos\\varphi\\) ist der Leistungsfaktor'],[/\\eta/,'\\(\\eta\\): Wirkungsgrad, ohne Einheit'],[/\\gamma/,'\\(\\gamma\\): Leitfähigkeit, Kupfer \\(56\\,\\tfrac{\\mathrm{m}}{\\Omega\\,\\mathrm{mm}^2}\\)'],[/\\rho/,'\\(\\rho\\): spezifischer Widerstand in \\(\\Omega\\,\\mathrm{mm}^2/\\mathrm{m}\\)'],
+ [/\\tau/,'\\(\\tau\\): Zeitkonstante in s'],[/\\omega/,'\\(\\omega\\): Kreisfrequenz \\(2\\pi f\\)'],[/\\alpha/,'\\(\\alpha\\): Temperaturbeiwert in \\(1/\\mathrm{K}\\)'],[/\\Phi/,'\\(\\Phi\\): Lichtstrom in lm'],
+ [/Z_S/,'\\(Z_\\mathrm{S}\\): Schleifenimpedanz in \\(\\Omega\\)'],[/I_a\b/,'\\(I_\\mathrm{a}\\): Strom, bei dem die Schutzeinrichtung rechtzeitig abschaltet'],[/U_0/,'\\(U_0\\): Spannung gegen Erde, \\(230\\,\\mathrm{V}\\)'],
+ [/X_\{?C/,'\\(X_C\\): Blindwiderstand des Kondensators in \\(\\Omega\\)'],[/X_\{?L/,'\\(X_L\\): Blindwiderstand der Spule in \\(\\Omega\\)'],
+ [/(^|[^\\a-zA-Z_])U(?![a-zA-Z])/,'\\(U\\): Spannung in V'],[/(^|[^\\a-zA-Z_])I(?![a-zA-Z])/,'\\(I\\): Strom in A'],[/(^|[^\\a-zA-Z_])R(?![a-zA-Z])/,'\\(R\\): Widerstand in \\(\\Omega\\)'],
+ [/(^|[^\\a-zA-Z_])P(?![a-zA-Z])/,'\\(P\\): Wirkleistung in W'],[/(^|[^\\a-zA-Z_])Q(?![a-zA-Z])/,'\\(Q\\): Blindleistung in var (beim Kondensator auch Ladung)'],[/(^|[^\\a-zA-Z_])S(?![a-zA-Z])/,'\\(S\\): Scheinleistung in VA'],
+ [/(^|[^\\a-zA-Z_])W(?![a-zA-Z])/,'\\(W\\): Arbeit oder Energie in J oder kWh'],[/(^|[^\\a-zA-Z_])Z(?![a-zA-Z_])/,'\\(Z\\): Scheinwiderstand in \\(\\Omega\\)'],[/(^|[^\\a-zA-Z_])C(?![a-zA-Z])/,'\\(C\\): Kapazität in F'],
+ [/(^|[^\\a-zA-Z_])L(?![a-zA-Z])/,'\\(L\\): Induktivität in H'],[/(^|[^\\a-zA-Z_])A(?![a-zA-Z])/,'\\(A\\): Leiterquerschnitt in \\(\\mathrm{mm}^2\\)'],[/(^|[^\\a-zA-Z_])l(?![a-zA-Z])/,'\\(l\\): Leitungslänge in m'],
+ [/(^|[^\\a-zA-Z_])f(?![a-zA-Z])/,'\\(f\\): Frequenz in Hz'],[/(^|[^\\a-zA-Z_])T(?![a-zA-Z])/,'\\(T\\): Periodendauer in s'],[/(^|[^\\a-zA-Z_])n(?![a-zA-Z])/,'\\(n\\): Drehzahl, oder Anzahl der Bit'],[/(^|[^\\a-zA-Z_])M(?![a-zA-Z])/,'\\(M\\): Drehmoment in Nm']];
+const hTex=el=>[...el.querySelectorAll('annotation[encoding="application/x-tex"]')].map(a=>a.textContent).join(' ');
+const hGloss=el=>{const t=hTex(el).replace(/_\{?\\mathrm\{(\w+)\}\}?/g,'_$1').replace(/\\(?:mathrm|text|operatorname)\{[^}]*\}/g,' ');if(!t.trim())return'';
+  let u=t;const l=[];for(const[r,x]of HGL)if(r.test(u)){l.push(x);if(!r.source.startsWith('(^|'))u=u.replace(new RegExp(r.source,'g'),' ')}return l.length?`<b>Formelzeichen</b><ul>${l.slice(0,8).map(x=>`<li>${tx(x)}</li>`).join('')}</ul>`:''};
+let hilfe=false,hCur=null;
+const hFind=t=>{if(!(t instanceof Element)||t.closest('#hilfe-tip,#hilfe-bar'))return null;
+  const kx=t.closest('.f,.katex');if(kx&&!kx.closest('#hilfe-tip')){const g=hGloss(kx.closest('.f')||kx);if(g)return{el:kx.closest('.f')||kx,html:g}}
+  for(let e=t;e&&e!==document.body;e=e.parentElement)for(const[sel,txt]of HILFE)if(e.matches(sel))return{el:e,html:tx(txt)};
+  return null};
+const hShow=h=>{const tip=$('hilfe-tip');if(!h){tip.hidden=true;hCur=null;return}if(hCur===h.el&&!tip.hidden)return;hCur=h.el;
+  tip.innerHTML=h.html;tip.hidden=false;const r=h.el.getBoundingClientRect(),w=tip.offsetWidth,ht=tip.offsetHeight,vw=innerWidth,vh=innerHeight;
+  const bar=$('hilfe-bar'),bh=bar.hidden?0:bar.offsetHeight;let y=r.bottom+8;if(y+ht>vh-bh-8)y=Math.max(8,r.top-ht-8);const x=Math.min(Math.max(8,r.left),vw-w-8);tip.style.left=x+'px';tip.style.top=y+'px'};
+const hMark=on=>{let st=$('hilfe-css');if(!st){st=document.createElement('style');st.id='hilfe-css';document.head.appendChild(st)}
+  st.textContent=on?`body.hilfe-an :is(${HILFE.map(x=>x[0]).filter(x=>x!=='#hilfe-btn').join(',')}){outline:2px dashed var(--b);outline-offset:2px;cursor:help}body.hilfe-an .f,body.hilfe-an .katex{cursor:help}`:''};
+const hSet=on=>{hilfe=on;document.body.classList.toggle('hilfe-an',on);$('hilfe-btn').setAttribute('aria-pressed',on);$('hilfe-bar').hidden=!on;hMark(on);if(!on)hShow(null);if(on)zaehle('hilfe/an',1)};
+$('hilfe-btn').addEventListener('click',()=>hSet(!hilfe));$('hilfe-aus').addEventListener('click',()=>hSet(false));
+document.addEventListener('keydown',e=>{const t=e.target,edit=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if(e.key==='Escape'&&hilfe){hSet(false);return}
+  if((e.key==='h'||e.key==='H')&&!edit&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();hSet(!hilfe)}});
+document.addEventListener('mouseover',e=>{if(hilfe)hShow(hFind(e.target))});
+document.addEventListener('focusin',e=>{if(hilfe)hShow(hFind(e.target))});
+document.addEventListener('click',e=>{if(!hilfe||e.target.closest('#hilfe-btn,#hilfe-bar'))return;const h=hFind(e.target);if(!h)return;e.preventDefault();e.stopPropagation();hShow(null);hShow(h)},true);
+addEventListener('scroll',()=>{if(hilfe)hShow(null)},{passive:true});
 
 /* ---------- loop ---------- */
 let last=performance.now();
